@@ -173,7 +173,18 @@ def build_pack(db_path: Path) -> dict[str, int]:
             conn.execute("SELECT citation_key, id FROM normative_units").fetchall()
         )
 
-        for from_key, to_key, rel, excerpt, conf in deterministic_edges:
+        pending_edge_rows = [
+            (
+                edge["from_citation_key"],
+                edge["to_citation_key"],
+                edge["relation_type"],
+                edge.get("evidence_excerpt"),
+                edge["confidence"],
+            )
+            for edge in pending_edges
+        ]
+
+        for from_key, to_key, rel, excerpt, conf in [*deterministic_edges, *pending_edge_rows]:
             conn.execute(
                 """
                 INSERT INTO edges (
@@ -182,24 +193,6 @@ def build_pack(db_path: Path) -> dict[str, int]:
                 ) VALUES (?, ?, ?, ?, ?, ?)
                 """,
                 (key_to_id[from_key], key_to_id[to_key], rel, excerpt, conf, now_iso),
-            )
-
-        for edge in pending_edges:
-            conn.execute(
-                """
-                INSERT INTO edges (
-                    from_unit_id, to_unit_id, relation_type,
-                    evidence_excerpt, confidence, created_at
-                ) VALUES (?, ?, ?, ?, ?, ?)
-                """,
-                (
-                    key_to_id[edge["from_citation_key"]],
-                    key_to_id[edge["to_citation_key"]],
-                    edge["relation_type"],
-                    edge.get("evidence_excerpt"),
-                    edge["confidence"],
-                    now_iso,
-                ),
             )
 
         conn.commit()
