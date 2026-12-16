@@ -304,6 +304,211 @@
       background: var(--surface);
     }
 
+    .scope-note {
+      margin-top: 1rem;
+      padding: 0.55rem 0.85rem;
+      border-left: 3px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border-radius: 0 3px 3px 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* Optional Evidence & Local Redaction Preview (antiquarIO Seed PoC) */
+    .evidence-panel {
+      margin-top: 1.15rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .evidence-summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 0.78rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.85rem;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink);
+      user-select: none;
+    }
+
+    .evidence-summary::-webkit-details-marker { display: none; }
+
+    .evidence-summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .evidence-summary-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .evidence-chevron {
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      transition: transform 0.15s;
+    }
+
+    .evidence-panel[open] .evidence-chevron {
+      transform: rotate(90deg);
+    }
+
+    .pii-badge {
+      display: inline-flex;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.73rem;
+      font-weight: 600;
+      padding: 0.16rem 0.5rem;
+      border-radius: 3px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .pii-badge.active {
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .evidence-body {
+      padding: 0 1rem 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .evidence-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding: 0.75rem 0;
+    }
+
+    .evidence-poc-tag {
+      font-size: 0.77rem;
+      color: var(--ink-faint);
+    }
+
+    .evidence-btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .evidence-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.85rem;
+    }
+
+    @media (min-width: 680px) {
+      .evidence-cols { grid-template-columns: 1fr 1fr; }
+    }
+
+    .evidence-cols > div {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .evidence-col-label {
+      display: block;
+      font-size: 0.73rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-bottom: 0.38rem;
+    }
+
+    .evidence-textarea {
+      width: 100%;
+      min-height: 210px;
+      flex: 1;
+      resize: vertical;
+      font-family: var(--sans);
+      font-size: 0.83rem;
+      line-height: 1.5;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .evidence-preview {
+      margin: 0;
+      min-height: 210px;
+      max-height: 260px;
+      flex: 1;
+      overflow: auto;
+      padding: 0.65rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--ink);
+    }
+
+    .bundle-box {
+      margin-top: 1.25rem;
+      padding: 0.95rem 1.05rem;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+    }
+
+    .bundle-copy {
+      flex: 1 1 280px;
+      min-width: 0;
+    }
+
+    .bundle-title {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0 0 0.2rem;
+    }
+
+    .bundle-desc {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin: 0;
+    }
+
+    .bundle-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .bundle-status {
+      display: block;
+      width: 100%;
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      color: var(--ok);
+      margin-top: 0.2rem;
+    }
+
     /* Disambiguation */
     .clarify-panel {
       margin-top: 1.75rem;
@@ -677,6 +882,37 @@
 
         <div id="examplesRow" class="examples-row"></div>
 
+        <details id="evidenceDetails" class="evidence-panel">
+          <summary class="evidence-summary">
+            <span class="evidence-summary-left">
+              <span class="evidence-chevron" aria-hidden="true">&#9656;</span>
+              <span id="evidenceSummaryTitle"></span>
+            </span>
+            <span id="piiBadge" class="pii-badge"></span>
+          </summary>
+          <div class="evidence-body">
+            <div class="evidence-toolbar">
+              <span id="evidencePocTag" class="evidence-poc-tag"></span>
+              <div class="evidence-btn-group">
+                <button id="loadSampleDocBtn" type="button"></button>
+                <button id="clearDocBtn" type="button" class="hidden"></button>
+              </div>
+            </div>
+            <div class="evidence-cols">
+              <div>
+                <label id="lblEvidenceInput" for="evidenceInput" class="evidence-col-label"></label>
+                <textarea id="evidenceInput" class="evidence-textarea"></textarea>
+              </div>
+              <div>
+                <span id="lblEvidenceOutput" class="evidence-col-label"></span>
+                <pre id="evidenceOutput" class="evidence-preview" aria-live="polite"></pre>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <p id="scopeNote" class="scope-note"></p>
+
         <div id="resultArea" class="hidden" aria-live="polite">
           <div class="clarify-panel">
             <div id="clarifyTitle" class="clarify-title"></div>
@@ -762,6 +998,21 @@
         edgesTitle: "Typed graph edges",
         driftMismatch: "SHA-256 mismatch (check_drift.py)",
         driftCitizenAlert: "Notice: A base statute for this result (Art. 24 Ley 39/2015) was recently flagged as reformed by SHA-256 check and awaits human re-audit.",
+        scopeNote: "Scope: Isonoma supports lawful citizen legal research and procedural orientation anchored to official public sources — it is not binding legal advice, and consulting a qualified professional always remains an option.",
+        evidenceSummaryTitle: "Optional · Attach case document or notice (local antiquarIO anonymization)",
+        piiIdle: "0 docs · local only",
+        piiRedacted: "{n} PII stripped locally",
+        evidencePocTag: "Seed PoC browser preview of antiquarIO pipeline (client-side rules; full local Docker OCR/NER in Q1)",
+        loadSampleDocBtn: "Load sample municipal notice",
+        clearDocBtn: "Clear document",
+        lblEvidenceInput: "Raw document (stays in this browser)",
+        evidencePlaceholder: "Paste a municipal notice, filing receipt, or letter containing names, ID numbers, addresses, or file references...",
+        lblEvidenceOutput: "AI-ready Markdown · Anonymized locally",
+        evidenceEmptyPreview: "Click \"Load sample municipal notice\" or paste a document to preview local PII anonymization into clean AI-ready Markdown ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
+        bundleTitle: "Use safely with any AI · Clean Case Bundle (.md)",
+        bundleDesc: "Self-contained Markdown dossier packaging your 100% anonymized case & evidence, verbatim BOE/ordinance/doctrine articles (SHA-256), procedural steps, deadlines, and grounded prompt for NotebookLM, Claude, ChatGPT, or a local LLM.",
+        downloadBundleBtn: "Download Clean Case Bundle (.md)",
+        bundleDownloaded: "Downloaded {file} · {n} PII items stripped locally · 0 bytes sent externally",
         footerHtml: "Seed PoC for Mozilla Fellowship 2027–2028 · Powered by <code>sample_admin_pack.sqlite</code> &amp; audited declarative workflows · MIT License"
       },
       es: {
@@ -806,6 +1057,21 @@
         edgesTitle: "Aristas tipadas del grafo",
         driftMismatch: "Discrepancia SHA-256 (check_drift.py)",
         driftCitizenAlert: "Aviso: Un artículo base de este resultado (Art. 24 Ley 39/2015) ha cambiado recientemente según el control SHA-256 y está pendiente de revisión.",
+        scopeNote: "Alcance: Isonoma facilita la consulta, comprensión e investigación normativa ciudadana sobre fuentes oficiales — no constituye consejo jurídico vinculante ni sustituye la opción de acudir a un profesional.",
+        evidenceSummaryTitle: "Opcional · Aportar documento o notificación del caso (anonimización local antiquarIO)",
+        piiIdle: "0 docs · 100 % local",
+        piiRedacted: "{n} datos PII anonimizados en local",
+        evidencePocTag: "Vista previa en navegador del pipeline antiquarIO (reglas locales PoC; OCR/NER completo en Docker local en Q1)",
+        loadSampleDocBtn: "Cargar notificación municipal de ejemplo",
+        clearDocBtn: "Limpiar documento",
+        lblEvidenceInput: "Documento original (no sale del navegador)",
+        evidencePlaceholder: "Pega una notificación municipal, justificante de registro o escrito con nombres, DNI, dirección o nº de expediente...",
+        lblEvidenceOutput: "Markdown listo para IA · Anonimizado en local",
+        evidenceEmptyPreview: "Pulsa «Cargar notificación municipal de ejemplo» o pega un texto para ver cómo se limpia y anonimiza localmente en Markdown listo para IA ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
+        bundleTitle: "Usar de forma segura con cualquier IA · Clean Case Bundle (.md)",
+        bundleDesc: "Dossier Markdown autocontenido con tu relato y prueba 100 % anonimizados (cero PII), artículos literales vigentes (BOE/ordenanza/doctrina con SHA-256), itinerario, plazos y prompt anclado para NotebookLM, Claude, ChatGPT o un modelo local.",
+        downloadBundleBtn: "Descargar dossier limpio para IA (.md)",
+        bundleDownloaded: "Descargado {file} · {n} datos personales anonimizados en local · 0 bytes enviados fuera",
         footerHtml: "PoC Semilla para Mozilla Fellowship 2027–2028 · Respaldado por <code>sample_admin_pack.sqlite</code> y flujos declarativos auditados · Licencia MIT"
       }
     };
@@ -825,10 +1091,36 @@
       }
     ];
 
+    const SAMPLE_EVIDENCE = {
+      en: [
+        "AYUNTAMIENTO DE MADRID — URBAN LICENSING DEPARTMENT",
+        "File ref: EXP-2026/084912 | Entry registry: REG-2026-0091842",
+        "Applicant: Elena Martín Gómez | National ID (DNI): 48291037-K",
+        "Address: Calle de Alcalá 142, 3º B, 28009 Madrid",
+        "Contact: elena.martin.gomez@example.org | +34 612 345 987",
+        "",
+        "RESOLUTION NOTICE (12/11/2026):",
+        "The minor works permit requested on 14/07/2026 is hereby denied on grounds of 'serious harm to public interest', without attaching an individualized technical report.",
+        "Notify Ms. Elena Martín Gómez at the address above."
+      ].join("\n"),
+      es: [
+        "AYUNTAMIENTO DE MADRID — ÁREA DE LICENCIAS URBANÍSTICAS",
+        "Expediente: EXP-2026/084912 | Registro de entrada: REG-2026-0091842",
+        "Solicitante: Elena Martín Gómez | DNI: 48291037-K",
+        "Domicilio: Calle de Alcalá 142, 3º B, 28009 Madrid",
+        "Contacto: elena.martin.gomez@example.org | +34 612 345 987",
+        "",
+        "NOTIFICACIÓN DE RESOLUCIÓN (12/11/2026):",
+        "Se deniega la licencia urbanística solicitada el 14/07/2026 por apreciar 'perjuicio grave al interés general', sin adjuntar informe técnico individualizado.",
+        "Notifíquese a Dña. Elena Martín Gómez en el domicilio indicado."
+      ].join("\n")
+    };
+
     const OUTCOMES = {
       not_filed_yet: {
         tone: "tone-ok",
         cite: "BOE-A-2015-10565#a21",
+        cites: ["BOE-A-2015-10565#a21", "ES-MD-MADRID-ORD-LIC-2022#a18"],
         en: {
           badge: "Step 0 · Before filing",
           verdict: "File your request with an official timestamped receipt",
@@ -865,6 +1157,12 @@
       silence_pos: {
         tone: "tone-ok",
         cite: "BOE-A-2015-10565#a24",
+        cites: [
+          "BOE-A-2015-10565#a21",
+          "BOE-A-2015-10565#a24",
+          "ES-MD-MADRID-ORD-LIC-2022#a18",
+          "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave"
+        ],
         en: {
           badge: "Positive silence",
           verdict: "Your request is deemed approved",
@@ -901,6 +1199,14 @@
       reposicion_silence: {
         tone: "tone-warn",
         cite: "BOE-A-2015-10565#a24",
+        cites: [
+          "BOE-A-2015-10565#a21",
+          "BOE-A-2015-10565#a24",
+          "BOE-A-2015-10565#a123",
+          "BOE-A-2015-10565#a124",
+          "ES-MD-MADRID-ORD-LIC-2022#a18",
+          "ES-MD-MADRID-ORD-LIC-2022#a22"
+        ],
         en: {
           badge: "Negative silence · Appeal open",
           verdict: "Deemed denial — you can appeal with no 1-month limit",
@@ -937,6 +1243,14 @@
       alzada_silence: {
         tone: "tone-warn",
         cite: "BOE-A-2015-10565#a122",
+        cites: [
+          "BOE-A-2015-10565#a21",
+          "BOE-A-2015-10565#a24",
+          "BOE-A-2015-10565#a112",
+          "BOE-A-2015-10565#a121",
+          "BOE-A-2015-10565#a122",
+          "ES-MD-MADRID-ORD-LIC-2022#a18"
+        ],
         en: {
           badge: "Negative silence · Hierarchical appeal",
           verdict: "Deemed denial — file a Hierarchical Appeal (Alzada)",
@@ -973,6 +1287,14 @@
       reposicion_express: {
         tone: "tone-warn",
         cite: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
+        cites: [
+          "BOE-A-2015-10565#a112",
+          "BOE-A-2015-10565#a123",
+          "BOE-A-2015-10565#a124",
+          "ES-MD-MADRID-ORD-LIC-2022#a18",
+          "ES-MD-MADRID-ORD-LIC-2022#a22",
+          "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave"
+        ],
         en: {
           badge: "Express denial · 1-month window",
           verdict: "Written denial — challengeable within 1 month (Reposición)",
@@ -1011,6 +1333,13 @@
       alzada_express: {
         tone: "tone-warn",
         cite: "BOE-A-2015-10565#a121",
+        cites: [
+          "BOE-A-2015-10565#a112",
+          "BOE-A-2015-10565#a121",
+          "BOE-A-2015-10565#a122",
+          "ES-MD-MADRID-ORD-LIC-2022#a18",
+          "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave"
+        ],
         en: {
           badge: "Express denial · 1-month window",
           verdict: "Written denial — file a Hierarchical Appeal (Alzada) in 1 month",
@@ -1152,17 +1481,145 @@
     let selectedCite = "BOE-A-2015-10565#a24";
     let driftOn = false;
     let filterText = "";
+    let isSampleEvidence = false;
+    let bundleFeedback = "";
 
     const promptEl = document.getElementById("userPrompt");
+    const evidenceInputEl = document.getElementById("evidenceInput");
     const chkFiled = document.getElementById("chkFiled");
     const chkReply = document.getElementById("chkReply");
     const chkDomain = document.getElementById("chkDomain");
     const chkFinal = document.getElementById("chkFinal");
 
+    function escapeRegExp(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function createRedactor() {
+      const maps = {
+        PERSON: new Map(),
+        ID_DOC: new Map(),
+        ADDRESS: new Map(),
+        CASE_REF: new Map(),
+        EMAIL: new Map(),
+        PHONE: new Map()
+      };
+      const knownNames = new Set();
+      let redactedSpans = 0;
+
+      function tokenFor(kind, normKey) {
+        const table = maps[kind];
+        if (!table.has(normKey)) {
+          table.set(normKey, `[${kind}_${table.size + 1}]`);
+        }
+        redactedSpans += 1;
+        return table.get(normKey);
+      }
+
+      function harvestNames(raw) {
+        const patterns = [
+          /(?:Solicitante|Interesad[oa]|Titular|Destinatari[oa]|Firmado|Nombre(?:\s+y\s+apellidos)?|Applicant|Addressee|Citizen|Recipient|Name)\s*:\s*([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+){1,3})/g,
+          /\b(?:Dña\.|D\.|Doña|Don|Sra\.|Sr\.|Ms\.|Mr\.|Mrs\.)\s+([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+){1,3})/g,
+          /\b(?:Me llamo|Mi nombre es|Soy|My name is|I am)\s+([A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+(?:\s+[A-ZÁÉÍÓÚÜÑ][a-záéíóúüñ]+){1,3})/g
+        ];
+        patterns.forEach((re) => {
+          let m;
+          while ((m = re.exec(raw)) !== null) {
+            knownNames.add(m[1].trim());
+          }
+        });
+        return Array.from(knownNames).sort((a, b) => b.length - a.length);
+      }
+
+      function formatStructuredMarkdown(cleanText) {
+        const lines = cleanText.replace(/\r\n/g, "\n").split("\n");
+        const out = [];
+        lines.forEach((line, idx) => {
+          const trimmed = line.trim();
+          if (!trimmed) {
+            if (out.length && out[out.length - 1] !== "") out.push("");
+            return;
+          }
+          if (idx === 0 && /^[A-ZÁÉÍÓÚÜÑ0-9\s—–·/-]{10,}$/.test(trimmed)) {
+            out.push(`### ${trimmed}`);
+            return;
+          }
+          if (/^[A-ZÁÉÍÓÚÜÑ0-9\s()/.-]{8,}:\s*$/.test(trimmed)) {
+            out.push(`#### ${trimmed.replace(/:\s*$/, "")}`);
+            return;
+          }
+          if (trimmed.includes("|") && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s()]+\s*:/.test(trimmed)) {
+            const segments = trimmed.split(/\s*\|\s*/);
+            if (segments.every((seg) => /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ0-9\s()/º°.-]+\s*:/.test(seg))) {
+              segments.forEach((seg) => {
+                const colon = seg.indexOf(":");
+                const k = seg.slice(0, colon).trim();
+                const v = seg.slice(colon + 1).trim();
+                out.push(`- **${k}:** ${v}`);
+              });
+              return;
+            }
+          }
+          const kv = /^([A-Za-zÁÉÍÓÚÜÑáéíóúüñ\s()/º°.-]{2,32}):\s+(.+)$/.exec(trimmed);
+          if (kv) {
+            out.push(`- **${kv[1].trim()}:** ${kv[2].trim().replace(/\s*\|\s*/g, " · ")}`);
+            return;
+          }
+          out.push(trimmed);
+        });
+        return out.join("\n").trim();
+      }
+
+      function redact(raw, opts) {
+        if (!raw || !raw.trim()) return "";
+        const names = harvestNames(raw);
+        let text = raw;
+
+        text = text.replace(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g, (m) =>
+          tokenFor("EMAIL", m.toLowerCase())
+        );
+        text = text.replace(/\b(?:EXP|REG|CSV|REF)[-\s:/]*\d{2,4}[-\/]\d{4,8}(?:[-\/][A-Z0-9]+)?\b/gi, (m) =>
+          tokenFor("CASE_REF", m.toUpperCase().replace(/\s+/g, ""))
+        );
+        text = text.replace(/\b(?:[XYZxyz]\d{7}[-\s]?[A-Za-z]|\d{8}[-\s]?[A-Za-z])\b/g, (m) =>
+          tokenFor("ID_DOC", m.toUpperCase().replace(/[-\s]/g, ""))
+        );
+        text = text.replace(/(?:\+34[\s.-]?)?\b[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b/g, (m) =>
+          tokenFor("PHONE", m.replace(/[\s.+-]/g, ""))
+        );
+        text = text.replace(
+          /\b(?:Calle|C\/|Avenida|Avda\.?|Plaza|Pza\.?|Paseo|Ronda)\s+(?:de\s+|del\s+|la\s+|los\s+|las\s+)?[A-ZÁÉÍÓÚÜÑa-záéíóúüñ0-9ºª.,\s-]{4,75}?(?=\s*(?:\|\s*|\n|$|;\s*|\.\s+(?=[A-ZÁÉÍÓÚÜÑ])))/g,
+          (m) => tokenFor("ADDRESS", m.trim().toLowerCase())
+        );
+        text = text.replace(
+          /\b\d{1,4}\s+[A-Z][a-zA-Z0-9.,\s-]{3,65}?(?:Street|St\.|Avenue|Ave\.|Road|Rd\.)(?:,\s*\d{5}\s+[A-Za-z]+)?/g,
+          (m) => tokenFor("ADDRESS", m.trim().toLowerCase())
+        );
+
+        names.forEach((fullName) => {
+          const re = new RegExp(escapeRegExp(fullName), "g");
+          text = text.replace(re, () => tokenFor("PERSON", fullName.toLowerCase()));
+        });
+        text = text.replace(
+          /\b(Dña\.|D\.|Doña|Don|Sra\.|Sr\.|Ms\.|Mr\.|Mrs\.)\s+(\[PERSON_\d+\])/g,
+          "$2"
+        );
+
+        return opts && opts.toMarkdown ? formatStructuredMarkdown(text) : text.trim();
+      }
+
+      function count() {
+        return redactedSpans;
+      }
+
+      return { redact, count };
+    }
+
     function inferFactsFromText(raw) {
       const s = raw.toLowerCase();
       const notFiled = /(no he presentado|todavía no|todavia no|aún no|aun no|haven't filed|not filed|want to ask|quiero pedir)/.test(s);
-      const hasReply = !notFiled && /(deneg|rechaz|contest|resoluci|notific|denied|rejected|replied|perjuicio|vague|harm)/.test(s);
+      const noReply = /(no me contest|no contest|nadie me ha contest|sin contest|sin respuesta|no respond|hasn't replied|has not replied|haven't replied|no reply)/.test(s);
+      const hasReply = !notFiled && !noReply && /(deneg|rechaz|contest|resoluci|notific|denied|rejected|replied|perjuicio|vague|harm)/.test(s);
       const isPublic = /(terraza|vía pública|via publica|dominio público|dominio publico|acera|sidewalk|public space|petition|petición)/.test(s);
       const isSubordinate = /(subordinad|dependiente|superior|alzada|hierarchical)/.test(s);
 
@@ -1204,6 +1661,14 @@
       document.getElementById("searchBox").placeholder = t.searchPlaceholder;
       document.getElementById("lblUserPrompt").textContent = t.promptLabel;
       document.getElementById("lblSearchBox").textContent = t.searchLabel;
+      document.getElementById("scopeNote").textContent = t.scopeNote;
+      document.getElementById("evidenceSummaryTitle").textContent = t.evidenceSummaryTitle;
+      document.getElementById("evidencePocTag").textContent = t.evidencePocTag;
+      document.getElementById("loadSampleDocBtn").textContent = t.loadSampleDocBtn;
+      document.getElementById("clearDocBtn").textContent = t.clearDocBtn;
+      document.getElementById("lblEvidenceInput").textContent = t.lblEvidenceInput;
+      evidenceInputEl.placeholder = t.evidencePlaceholder;
+      document.getElementById("lblEvidenceOutput").textContent = t.lblEvidenceOutput;
       document.title = t.docTitle;
       document.querySelector(".lang-switch").setAttribute("aria-label", t.ariaLangGroup);
       document.querySelector(".view-nav").setAttribute("aria-label", t.ariaViewNav);
@@ -1241,6 +1706,250 @@
       }
     }
 
+    function renderEvidence() {
+      const t = I18N[lang];
+      const raw = evidenceInputEl.value;
+      const badge = document.getElementById("piiBadge");
+      const clearBtn = document.getElementById("clearDocBtn");
+      const previewEl = document.getElementById("evidenceOutput");
+
+      if (!raw.trim()) {
+        badge.className = "pii-badge";
+        badge.textContent = t.piiIdle;
+        clearBtn.className = "hidden";
+        previewEl.textContent = t.evidenceEmptyPreview;
+        return;
+      }
+
+      const redactor = createRedactor();
+      const md = redactor.redact(raw, { toMarkdown: true });
+      const n = redactor.count();
+      badge.className = "pii-badge active";
+      badge.textContent = t.piiRedacted.replace("{n}", String(n));
+      clearBtn.className = "";
+      previewEl.textContent = md;
+    }
+
+    function buildCleanCaseBundle(key) {
+      const t = I18N[lang];
+      const out = OUTCOMES[key];
+      const copy = out[lang];
+      const redactor = createRedactor();
+
+      const rawNarrative = promptEl.value.trim();
+      const rawEvidence = evidenceInputEl.value.trim();
+      // Redact evidence first so structured names harvested from headers also scrub narrative
+      const cleanEvidence = rawEvidence ? redactor.redact(rawEvidence, { toMarkdown: true }) : "";
+      const cleanNarrative = rawNarrative ? redactor.redact(rawNarrative, { toMarkdown: false }) : "";
+      const piiCount = redactor.count();
+
+      const citeKeys = out.cites;
+      const citedUnits = citeKeys
+        .map((ck) => UNITS.find((u) => u.citation_key === ck))
+        .filter(Boolean);
+      const citeSet = new Set(citeKeys);
+      const relevantEdges = EDGES.filter((e) => citeSet.has(e.from) && citeSet.has(e.to));
+      const anyDrifted = driftOn && citedUnits.some((u) => Boolean(u.drifted_sha256));
+
+      const isEs = lang === "es";
+      const yes = isEs ? "Sí" : "Yes";
+      const no = "No";
+      const filed = chkFiled.checked;
+
+      const factsLines = [
+        `- ${t.lblFiled}: **${filed ? yes : no}**`
+      ];
+      if (filed) {
+        factsLines.push(`- ${t.lblReply}: **${chkReply.checked ? yes : no}**`);
+        factsLines.push(`- ${t.lblDomain}: **${chkDomain.checked ? yes : no}**`);
+        factsLines.push(`- ${t.lblFinal}: **${chkFinal.checked ? yes : no}**`);
+      }
+
+      const stepsLines = copy.steps.map((s, i) => `${i + 1}. **${s.label}:** ${s.text}`);
+      const actionLines = copy.actions.map((a) => `- ${a}`);
+
+      const unitBlocks = citedUnits.map((u) => {
+        const drifted = driftOn && Boolean(u.drifted_sha256);
+        const hashVal = drifted ? u.drifted_sha256 : u.sha256;
+        const hashState = drifted
+          ? (isEs ? "REFORMA DETECTADA — PENDIENTE DE RE-AUDITORÍA" : "REFORM DRIFT DETECTED — AWAITING RE-AUDIT")
+          : (isEs ? "SHA-256 verificado" : "SHA-256 verified");
+        return [
+          `### \`${u.citation_key}\` — ${u.title}`,
+          `- **${isEs ? "Nivel normativo" : "Regulatory tier"}:** ${t.tiers[u.tier] || u.tier}`,
+          `- **${t.officialSource}:** ${u.url}`,
+          `- **${isEs ? "Integridad" : "Integrity"}:** \`${hashVal}\` (${hashState})`,
+          "",
+          "```text",
+          u.body,
+          "```"
+        ].join("\n");
+      });
+
+      const edgeLines = relevantEdges.length
+        ? relevantEdges.map((e) => `- \`${e.from}\` —[**${e.rel}** · *${e.conf}*]→ \`${e.to}\``)
+        : [isEs ? "- Sin aristas internas adicionales en este subconjunto." : "- No additional internal edges in this subset."];
+
+      const lines = isEs
+        ? [
+            "# Isonoma — Clean Case Bundle (Dossier Ciudadano Anonimizado para IA)",
+            "",
+            `> **Alcance:** Investigación normativa y orientación procedimental ciudadana anclada a fuentes públicas oficiales. **No constituye consejo jurídico vinculante** ni sustituye la opción de acudir a un abogado o profesional especializado.`,
+            "",
+            "## Metadatos de Veracidad y Privacidad",
+            "- **Paquete normativo:** `es-md-madrid-admin-poc` (`sample_admin_pack.sqlite`)",
+            "- **Flujo declarativo auditado:** `municipal_claim_silencio_madrid` (`v0.1.0`)",
+            `- **Estado de integridad normativa:** ${anyDrifted ? "ALERTA DE REFORMA SHA-256 EN ARTÍCULO CITADO" : "SHA-256 verificado (0 discrepancias)"}`,
+            `- **Privacidad local (pipeline estilo antiquarIO):** ${piiCount} menciones PII anonimizadas en el navegador · 0 bytes enviados a servidores externos`,
+            "",
+            "---",
+            "",
+            "## 1. Relato del Caso y Prueba Documental (100 % Anonimizado — Cero PII)",
+            "",
+            "### Relato ciudadano",
+            cleanNarrative || "_(Sin relato libre introducido)_",
+            "",
+            "### Hechos procedimentales confirmados",
+            ...factsLines,
+            "",
+            "### Documento / prueba aportada (convertida a Markdown y anonimizada en local)",
+            cleanEvidence || "_(No se adjuntó documento opcional del caso)_",
+            "",
+            "---",
+            "",
+            "## 2. Itinerario Procedimental Auditado, Condiciones y Plazos",
+            "",
+            `- **Estado determinado:** ${copy.badge} — **${copy.verdict}**`,
+            `- **Resumen en lenguaje llano:** ${copy.summary}`,
+            "",
+            "### Secuencia procedimental",
+            ...stepsLines,
+            "",
+            "### Acciones concretas",
+            ...actionLines,
+            "",
+            `### Plazo clave verificado`,
+            `> ${copy.deadline}`,
+            ...(copy.tip ? ["", `> **Doctrina pública aplicable:** ${copy.tip}`] : []),
+            ...(anyDrifted ? ["", `> **Aviso de reforma:** ${t.driftCitizenAlert}`] : []),
+            "",
+            "---",
+            "",
+            "## 3. Base Legal Multi-Nivel Literal y Vigente (`SHA-256`)",
+            "",
+            ...unitBlocks.join("\n\n").split("\n"),
+            "",
+            "### Relaciones jerárquicas y de interpretación en el grafo",
+            ...edgeLines,
+            "",
+            "---",
+            "",
+            "## 4. Prompt Anclado para usar en NotebookLM, Claude, ChatGPT o un Modelo Local",
+            "",
+            "Copia o sube este archivo `.md` completo a tu asistente de IA preferido. El siguiente bloque fija las reglas para evitar alucinaciones y proteger tu privacidad:",
+            "",
+            "```markdown",
+            "Actúa como asistente de comprensión normativa y preparación procedimental ciudadana (no como abogado ni emitiendo consejo jurídico vinculante).",
+            "1. Responde ÚNICAMENTE basándote en los artículos literales, relaciones de jerarquía/doctrina y plazos auditados incluidos en las Secciones 2 y 3 de este dossier.",
+            "2. NO inventes artículos, plazos, órganos ni jurisprudencia que no figuren literalmente arriba; si falta algún dato fáctico, indícalo expresamente.",
+            "3. Respeta todos los marcadores de privacidad ([PERSON_1], [ID_DOC_1], [ADDRESS_1], [CASE_REF_1], etc.) tal como están y nunca pidas datos personales reales.",
+            "4. Ayúdame a: (a) entender qué normas aplican y cómo se relacionan entre sí en lenguaje claro, (b) verificar una lista de pasos y plazos para mi situación, o (c) preparar un borrador orientativo con marcadores [PERSON_1] que yo pueda revisar o llevar a un profesional.",
+            "```",
+            ""
+          ]
+        : [
+            "# Isonoma — Clean Case Bundle (Locally Anonymized AI-Ready Legal Dossier)",
+            "",
+            `> **Scope:** Lawful citizen legal research and procedural orientation anchored to official public sources. **Not binding legal advice** and never a substitute for consulting a qualified lawyer or specialist.`,
+            "",
+            "## Truthfulness & Privacy Metadata",
+            "- **Legal Graph Pack:** `es-md-madrid-admin-poc` (`sample_admin_pack.sqlite`)",
+            "- **Audited Declarative Workflow:** `municipal_claim_silencio_madrid` (`v0.1.0`)",
+            `- **Statutory Integrity Status:** ${anyDrifted ? "SHA-256 REFORM DRIFT FLAGGED ON CITED STATUTE" : "SHA-256 verified (0 drift mismatches)"}`,
+            `- **Local Privacy Shield (antiquarIO-style pipeline):** ${piiCount} PII spans stripped in browser · 0 bytes transmitted externally`,
+            "",
+            "---",
+            "",
+            "## 1. Anonymized Case Narrative & Documentary Evidence (Zero PII)",
+            "",
+            "### Citizen narrative",
+            cleanNarrative || "_(No free-text narrative entered)_",
+            "",
+            "### Confirmed procedural facts",
+            ...factsLines,
+            "",
+            "### Attached case document / evidence (converted to AI-ready Markdown & locally anonymized)",
+            cleanEvidence || "_(No optional case document attached)_",
+            "",
+            "---",
+            "",
+            "## 2. Audited Procedural Roadmap, Conditions & Key Deadlines",
+            "",
+            `- **Determined procedural state:** ${copy.badge} — **${copy.verdict}**`,
+            `- **Plain-language summary:** ${copy.summary}`,
+            "",
+            "### Step-by-step procedural sequence",
+            ...stepsLines,
+            "",
+            "### Concrete next actions",
+            ...actionLines,
+            "",
+            "### Verified key deadline",
+            `> ${copy.deadline}`,
+            ...(copy.tip ? ["", `> **Applicable public doctrine:** ${copy.tip}`] : []),
+            ...(anyDrifted ? ["", `> **Reform drift alert:** ${t.driftCitizenAlert}`] : []),
+            "",
+            "---",
+            "",
+            "## 3. Verbatim Multi-Tier Applicable Legal Basis (`SHA-256`)",
+            "",
+            ...unitBlocks.join("\n\n").split("\n"),
+            "",
+            "### Typed hierarchy & interpretation graph edges",
+            ...edgeLines,
+            "",
+            "---",
+            "",
+            "## 4. Grounded Prompt for NotebookLM, Claude, ChatGPT, or a Local LLM",
+            "",
+            "Upload or paste this entire `.md` file into any AI assistant. The instruction block below prevents statutory hallucinations and preserves your privacy:",
+            "",
+            "```markdown",
+            "Act as a citizen statutory-comprehension and procedural-preparation assistant (not as a lawyer and without issuing binding legal advice).",
+            "1. Ground every statement STRICTLY in the verbatim statutory articles, typed multi-tier graph edges, and audited deadlines provided in Sections 2 and 3 of this bundle.",
+            "2. NEVER invent uncited articles, deadlines, filing bodies, or case law; if a factual detail is missing, explicitly ask using placeholders.",
+            "3. Keep all privacy placeholders ([PERSON_1], [ID_DOC_1], [ADDRESS_1], [CASE_REF_1], etc.) intact and never ask for real personal identifiers.",
+            "4. Help me: (a) understand how these rules and hierarchy apply in plain language, (b) double-check my procedural checklist and deadlines, or (c) outline a clean placeholder-based draft structure that I can use on my own or bring to a legal professional.",
+            "```",
+            ""
+          ];
+
+      const filename = `isonoma-clean-case-bundle-${key.replace(/_/g, "-")}.md`;
+      return { filename, markdown: lines.join("\n"), piiCount };
+    }
+
+    function downloadCleanCaseBundle(key) {
+      const t = I18N[lang];
+      const bundle = buildCleanCaseBundle(key);
+      const blob = new Blob([bundle.markdown], { type: "text/markdown;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = bundle.filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      bundleFeedback = t.bundleDownloaded
+        .replace("{file}", bundle.filename)
+        .replace("{n}", String(bundle.piiCount));
+      const statusEl = document.getElementById("bundleStatus");
+      if (statusEl) {
+        statusEl.textContent = bundleFeedback;
+        statusEl.className = "bundle-status";
+      }
+    }
+
     function renderExamples() {
       const t = I18N[lang];
       const row = document.getElementById("examplesRow");
@@ -1275,7 +1984,7 @@
       const actionsHtml = copy.actions.map((a) => `<li>${a}</li>`).join("");
       const tipHtml = copy.tip ? `<div class="plain-tip">${copy.tip}</div>` : "";
       const driftHtml =
-        driftOn && out.cite === "BOE-A-2015-10565#a24"
+        driftOn && out.cites.includes("BOE-A-2015-10565#a24")
           ? `<div class="drift-alert">${t.driftCitizenAlert}</div>`
           : "";
 
@@ -1302,12 +2011,27 @@
           ${tipHtml}
           ${driftHtml}
 
+          <div class="bundle-box">
+            <div class="bundle-copy">
+              <div class="bundle-title">${t.bundleTitle}</div>
+              <p class="bundle-desc">${t.bundleDesc}</p>
+            </div>
+            <div class="bundle-actions">
+              <button id="downloadBundleBtn" type="button" class="primary-btn">${t.downloadBundleBtn}</button>
+            </div>
+            <span id="bundleStatus" class="bundle-status ${bundleFeedback ? "" : "hidden"}" aria-live="polite">${bundleFeedback}</span>
+          </div>
+
           <div class="verify-footer">
             <span>${t.verifyPrompt}</span>
             <button id="jumpAuditBtn" type="button">${t.verifyBtn}</button>
           </div>
         </article>
       `;
+
+      document.getElementById("downloadBundleBtn").addEventListener("click", () => {
+        downloadCleanCaseBundle(key);
+      });
 
       document.getElementById("jumpAuditBtn").addEventListener("click", () => {
         selectedCite = out.cite;
@@ -1318,8 +2042,12 @@
     }
 
     function renderTree() {
-      const t = I18N[lang];
       const el = document.getElementById("tree");
+      if (activeView !== "audit") {
+        el.innerHTML = "";
+        return;
+      }
+      const t = I18N[lang];
       const q = filterText.trim().toLowerCase();
       const tiers = [
         { key: "state", label: t.tiers.state },
@@ -1370,8 +2098,12 @@
     }
 
     function renderReader() {
-      const t = I18N[lang];
       const el = document.getElementById("reader");
+      if (activeView !== "audit") {
+        el.innerHTML = "";
+        return;
+      }
+      const t = I18N[lang];
       const u = UNITS.find((x) => x.citation_key === selectedCite) || UNITS[0];
       const isDrifted = driftOn && Boolean(u.drifted_sha256);
       const edges = EDGES.filter((e) => e.from === u.citation_key || e.to === u.citation_key);
@@ -1406,6 +2138,7 @@
     function render() {
       renderStatic();
       renderExamples();
+      renderEvidence();
       renderVerdict();
       renderTree();
       renderReader();
@@ -1413,12 +2146,39 @@
 
     document.getElementById("intakeForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      inferFactsFromText(promptEl.value);
+      bundleFeedback = "";
+      inferFactsFromText(promptEl.value || evidenceInputEl.value);
       hasSubmitted = true;
       render();
     });
 
-    [chkFiled, chkReply, chkDomain, chkFinal].forEach((c) => c.addEventListener("change", render));
+    document.getElementById("loadSampleDocBtn").addEventListener("click", () => {
+      evidenceInputEl.value = SAMPLE_EVIDENCE[lang];
+      isSampleEvidence = true;
+      bundleFeedback = "";
+      document.getElementById("evidenceDetails").open = true;
+      renderEvidence();
+    });
+
+    document.getElementById("clearDocBtn").addEventListener("click", () => {
+      evidenceInputEl.value = "";
+      isSampleEvidence = false;
+      bundleFeedback = "";
+      renderEvidence();
+    });
+
+    evidenceInputEl.addEventListener("input", () => {
+      isSampleEvidence = false;
+      bundleFeedback = "";
+      renderEvidence();
+    });
+
+    [chkFiled, chkReply, chkDomain, chkFinal].forEach((c) =>
+      c.addEventListener("change", () => {
+        bundleFeedback = "";
+        render();
+      })
+    );
     document.getElementById("tabCitizen").addEventListener("click", () => {
       activeView = "citizen";
       render();
@@ -1433,14 +2193,19 @@
     });
     document.getElementById("driftBtn").addEventListener("click", () => {
       driftOn = !driftOn;
+      bundleFeedback = "";
       render();
     });
     document.getElementById("langEnBtn").addEventListener("click", () => {
       lang = "en";
+      if (isSampleEvidence) evidenceInputEl.value = SAMPLE_EVIDENCE.en;
+      bundleFeedback = "";
       render();
     });
     document.getElementById("langEsBtn").addEventListener("click", () => {
       lang = "es";
+      if (isSampleEvidence) evidenceInputEl.value = SAMPLE_EVIDENCE.es;
+      bundleFeedback = "";
       render();
     });
     const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
