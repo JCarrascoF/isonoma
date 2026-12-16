@@ -307,7 +307,7 @@
     .scope-note {
       margin-top: 1rem;
       padding: 0.55rem 0.85rem;
-      border-left: 2px solid var(--border-strong);
+      border-left: 3px solid var(--border-strong);
       background: var(--bg-subtle);
       border-radius: 0 3px 3px 0;
       font-size: 0.8rem;
@@ -1008,7 +1008,7 @@
         lblEvidenceInput: "Raw document (stays in this browser)",
         evidencePlaceholder: "Paste a municipal notice, filing receipt, or letter containing names, ID numbers, addresses, or file references...",
         lblEvidenceOutput: "AI-ready Markdown · Anonymized locally",
-        evidenceEmptyPreview: "Click \"Load sample municipal notice\" or paste a document on the left to preview local PII anonymization into clean AI-ready Markdown ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
+        evidenceEmptyPreview: "Click \"Load sample municipal notice\" or paste a document to preview local PII anonymization into clean AI-ready Markdown ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
         bundleTitle: "Use safely with any AI · Clean Case Bundle (.md)",
         bundleDesc: "Self-contained Markdown dossier packaging your 100% anonymized case & evidence, verbatim BOE/ordinance/doctrine articles (SHA-256), procedural steps, deadlines, and grounded prompt for NotebookLM, Claude, ChatGPT, or a local LLM.",
         downloadBundleBtn: "Download Clean Case Bundle (.md)",
@@ -1067,7 +1067,7 @@
         lblEvidenceInput: "Documento original (no sale del navegador)",
         evidencePlaceholder: "Pega una notificación municipal, justificante de registro o escrito con nombres, DNI, dirección o nº de expediente...",
         lblEvidenceOutput: "Markdown listo para IA · Anonimizado en local",
-        evidenceEmptyPreview: "Pulsa «Cargar notificación municipal de ejemplo» o pega un texto a la izquierda para ver cómo se limpia y anonimiza localmente en Markdown listo para IA ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
+        evidenceEmptyPreview: "Pulsa «Cargar notificación municipal de ejemplo» o pega un texto para ver cómo se limpia y anonimiza localmente en Markdown listo para IA ([PERSON_1], [ID_DOC_1], [ADDRESS_1]...).",
         bundleTitle: "Usar de forma segura con cualquier IA · Clean Case Bundle (.md)",
         bundleDesc: "Dossier Markdown autocontenido con tu relato y prueba 100 % anonimizados (cero PII), artículos literales vigentes (BOE/ordenanza/doctrina con SHA-256), itinerario, plazos y prompt anclado para NotebookLM, Claude, ChatGPT o un modelo local.",
         downloadBundleBtn: "Descargar dossier limpio para IA (.md)",
@@ -1743,7 +1743,7 @@
       const cleanNarrative = rawNarrative ? redactor.redact(rawNarrative, { toMarkdown: false }) : "";
       const piiCount = redactor.count();
 
-      const citeKeys = out.cites || [out.cite];
+      const citeKeys = out.cites;
       const citedUnits = citeKeys
         .map((ck) => UNITS.find((u) => u.citation_key === ck))
         .filter(Boolean);
@@ -1984,7 +1984,7 @@
       const actionsHtml = copy.actions.map((a) => `<li>${a}</li>`).join("");
       const tipHtml = copy.tip ? `<div class="plain-tip">${copy.tip}</div>` : "";
       const driftHtml =
-        driftOn && (out.cites || [out.cite]).includes("BOE-A-2015-10565#a24")
+        driftOn && out.cites.includes("BOE-A-2015-10565#a24")
           ? `<div class="drift-alert">${t.driftCitizenAlert}</div>`
           : "";
 
