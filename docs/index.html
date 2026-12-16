@@ -6,52 +6,48 @@
   <title>isonoma — Citizen Legal Guide</title>
   <style>
     :root {
-      --bg: #f6f7f9;
-      --bg-subtle: #eef0f4;
+      --bg: #f8f7f4;
+      --bg-subtle: #f1efe9;
       --surface: #ffffff;
-      --ink: #111827;
-      --ink-muted: #4b5563;
-      --ink-faint: #6b7280;
-      --border: rgba(17, 24, 39, 0.09);
-      --border-strong: rgba(17, 24, 39, 0.16);
-      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
-      --shadow-md: 0 4px 16px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.03);
-      --accent: #1e40af;
-      --accent-hover: #1e3a8a;
-      --accent-soft: #eff6ff;
-      --accent-ring: rgba(30, 64, 175, 0.14);
-      --ok: #047857;
-      --ok-soft: #ecfdf5;
-      --warn: #b45309;
-      --warn-soft: #fffbeb;
-      --drift: #b91c1c;
-      --drift-soft: #fef2f2;
-      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      --serif: "Iowan Old Style", Georgia, serif;
+      --ink: #1c1917;
+      --ink-muted: #57534e;
+      --ink-faint: #78716c;
+      --border: #e2dfd7;
+      --border-strong: #c9c4b8;
+      --accent: #1e3a5f;
+      --accent-hover: color-mix(in srgb, var(--accent) 85%, #000);
+      --accent-soft: #edf2f7;
+      --accent-ring: color-mix(in srgb, var(--accent) 16%, transparent);
+      --ok: #276749;
+      --ok-soft: #f0fff4;
+      --warn: #975a16;
+      --warn-soft: #fefcbf;
+      --drift: #9b2c2c;
+      --drift-soft: #fff5f5;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
       --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
     [data-theme="dark"] {
-      --bg: #0c0e12;
-      --bg-subtle: #151921;
-      --surface: #13161d;
-      --ink: #f3f4f6;
-      --ink-muted: #9ca3af;
-      --ink-faint: #6b7280;
-      --border: rgba(255, 255, 255, 0.08);
-      --border-strong: rgba(255, 255, 255, 0.16);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
-      --accent: #60a5fa;
-      --accent-hover: #93c5fd;
-      --accent-soft: rgba(59, 130, 246, 0.12);
-      --accent-ring: rgba(96, 165, 250, 0.2);
-      --ok: #34d399;
-      --ok-soft: rgba(16, 185, 129, 0.12);
-      --warn: #fbbf24;
-      --warn-soft: rgba(245, 158, 11, 0.12);
-      --drift: #f87171;
-      --drift-soft: rgba(239, 68, 68, 0.12);
+      --bg: #141413;
+      --bg-subtle: #1c1b19;
+      --surface: #191816;
+      --ink: #e7e5e4;
+      --ink-muted: #a8a29e;
+      --ink-faint: #78716c;
+      --border: #2c2a26;
+      --border-strong: #44403c;
+      --accent: #93c5fd;
+      --accent-hover: color-mix(in srgb, var(--accent) 75%, #fff);
+      --accent-soft: #1e293b;
+      --accent-ring: color-mix(in srgb, var(--accent) 24%, transparent);
+      --ok: #68d391;
+      --ok-soft: #132a1e;
+      --warn: #f6e05e;
+      --warn-soft: #2c2411;
+      --drift: #fc8181;
+      --drift-soft: #2d1616;
     }
 
     * { box-sizing: border-box; }
@@ -139,9 +135,9 @@
       color: var(--ink);
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 0.42rem 0.8rem;
-      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      transition: background 0.15s, border-color 0.15s;
     }
 
     button:hover { background: var(--bg-subtle); }
@@ -156,10 +152,9 @@
     button.primary-btn {
       background: var(--accent);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--surface);
       font-weight: 600;
       padding: 0.52rem 1.15rem;
-      box-shadow: var(--shadow-sm);
     }
 
     button.primary-btn:hover {
@@ -167,20 +162,20 @@
       border-color: var(--accent-hover);
     }
 
-    [data-theme="dark"] button.primary-btn { color: #0c0e12; }
+    [data-theme="dark"] button.primary-btn { color: var(--bg); }
 
     .lang-switch {
       display: inline-flex;
       background: var(--bg-subtle);
       padding: 2px;
-      border-radius: 8px;
+      border-radius: 4px;
       border: 1px solid var(--border);
     }
 
     .lang-switch button {
       border: none;
       background: transparent;
-      border-radius: 6px;
+      border-radius: 4px;
       padding: 0.25rem 0.55rem;
       font-size: 0.78rem;
       color: var(--ink-muted);
@@ -190,7 +185,6 @@
       background: var(--surface);
       color: var(--ink);
       font-weight: 600;
-      box-shadow: var(--shadow-sm);
     }
 
     .view-nav {
@@ -243,15 +237,14 @@
     .prompt-form {
       background: var(--surface);
       border: 1px solid var(--border-strong);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 1rem 1.1rem;
-      box-shadow: var(--shadow-md);
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s;
     }
 
     .prompt-form:focus-within {
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-md);
+      box-shadow: 0 0 0 3px var(--accent-ring);
     }
 
     .prompt-textarea {
@@ -293,11 +286,10 @@
     .example-chip {
       border: 1px solid var(--border);
       background: var(--surface);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 0.3rem 0.65rem;
       font-size: 0.8rem;
       color: var(--ink-muted);
-      box-shadow: var(--shadow-sm);
     }
 
     .example-chip:hover {
@@ -312,8 +304,7 @@
       padding: 1rem 1.2rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      box-shadow: var(--shadow-sm);
+      border-radius: 4px;
     }
 
     .clarify-title {
@@ -351,10 +342,9 @@
     .verdict-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 4px;
       padding: 1.5rem;
       margin-top: 1rem;
-      box-shadow: var(--shadow-md);
     }
 
     .verdict-pill {
@@ -364,7 +354,7 @@
       font-size: 0.76rem;
       font-weight: 600;
       padding: 0.22rem 0.6rem;
-      border-radius: 6px;
+      border-radius: 3px;
       margin-bottom: 0.65rem;
     }
 
@@ -398,7 +388,7 @@
       gap: 0.65rem;
       padding: 0.85rem;
       background: var(--bg-subtle);
-      border-radius: 8px;
+      border-radius: 4px;
       margin-bottom: 1.35rem;
     }
 
@@ -442,7 +432,7 @@
     .deadline-callout {
       background: var(--accent-soft);
       color: var(--ink);
-      border-radius: 8px;
+      border-radius: 4px;
       padding: 0.85rem 1rem;
       font-size: 0.87rem;
     }
@@ -450,7 +440,7 @@
     .plain-tip {
       margin-top: 1rem;
       padding: 0.8rem 1rem;
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--warn-soft);
       font-size: 0.85rem;
     }
@@ -458,7 +448,7 @@
     .drift-alert {
       margin-top: 1rem;
       padding: 0.8rem 1rem;
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--drift-soft);
       color: var(--drift);
       font-size: 0.85rem;
@@ -506,7 +496,7 @@
       font-family: inherit;
       font-size: 0.85rem;
       border: 1px solid var(--border-strong);
-      border-radius: 8px;
+      border-radius: 4px;
       background: var(--surface);
       color: var(--ink);
     }
@@ -515,9 +505,8 @@
       margin-bottom: 1rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 4px;
       padding: 0.65rem;
-      box-shadow: var(--shadow-sm);
     }
 
     .tier-name {
@@ -539,7 +528,7 @@
       width: 100%;
       text-align: left;
       border: none;
-      border-radius: 6px;
+      border-radius: 4px;
       background: transparent;
       padding: 0.48rem 0.55rem;
       display: flex;
@@ -574,8 +563,7 @@
       padding: 1.25rem 1.35rem;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: var(--shadow-md);
+      border-radius: 4px;
     }
 
     .article-view h3 {
@@ -599,7 +587,7 @@
       white-space: pre-wrap;
       padding: 0.9rem 1rem;
       background: var(--bg-subtle);
-      border-radius: 8px;
+      border-radius: 3px;
       margin: 0.75rem 0 1rem;
     }
 
@@ -620,7 +608,7 @@
       padding: 0.75rem;
       white-space: pre-wrap;
       margin: 0.75rem 0;
-      border-radius: 8px;
+      border-radius: 3px;
     }
 
     button.drift-on {
