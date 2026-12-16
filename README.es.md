@@ -1,61 +1,80 @@
-# Isonoma
+# Isonoma: Hacer las leyes accesibles y comprensibles para cualquier ciudadano
 
 > [English](README.md) | **Español**  
-> **Especificación de Arquitectura y PoC Semilla Funcional para Mozilla Fellowship 2027–2028**  
+> **Especificación de Arquitectura y PoC Semilla Funcional — Mozilla Fellowship 2027–2028**  
 > **Visor Interactivo en Vivo:** [https://jcarrascof.github.io/isonoma/](https://jcarrascof.github.io/isonoma/) *(publicación estática en GitHub Pages desde `docs/index.html`)*
 
-**Isonoma** *(del griego ἰσονομία + -νόμος)* es una infraestructura pública digital abierta, agnóstica del modelo y *self-hosted* que transforma normativa multi-nivel y procedimientos administrativos en **Open Legal Graph Packs (`.sqlite`)** verificables y sensibles a reformas.
+**Isonoma** *(del griego ἰσονομία + -νόμος)* es un sistema abierto, agnóstico del modelo y auto-hospedable que ayuda a cualquier persona sin formación jurídica a consultar y comprender qué normas y procedimientos administrativos aplican a una situación real, aportar y anonimizar localmente la documentación de su caso y apoyarse en cualquier IA con **máxima veracidad normativa** y **privacidad total**.
+
+Bajo el capó, Isonoma compila normativa multi-nivel solapada y procedimientos auditados en **Open Legal Graph Packs (`.sqlite`)** verificables y sensibles a reformas, evitando que los asistentes de IA o las guías ciudadanas inventen artículos, mezclen jurisdicciones o pasen por alto cambios en boletines oficiales.
 
 ---
 
-## Por qué existe Isonoma (Soberanía en dos modos)
+## Por qué existe Isonoma
 
-La ciudadanía y las pequeñas organizaciones civiles (asociaciones de consumidores, colectivos vecinales, sindicatos de inquilinos, clínicas jurídicas universitarias) sufren una triple asimetría:
+Revisar qué leyes aplican a tu situación, si siguen vigentes, qué jerarquía o solapamientos existen entre normas, qué dice la jurisprudencia y doctrina pública y qué trámites y plazos rigen un escrito es un ejercicio **100 % legal de autosuficiencia e iniciativa ciudadana** al que cualquier persona tiene derecho por sí misma. Sin embargo, en la práctica un ciudadano de a pie choca contra **tres barreras estructurales**:
 
-1. **Complejidad multi-territorio:** Un mismo problema cotidiano depende de cómo interactúan directivas europeas, leyes estatales, normativa autonómica, ordenanzas municipales y doctrina pública.
-2. **Opacidad procedimental:** Muchas personas pierden reclamaciones legítimas no por falta de razón, sino por desconocer el órgano competente, los plazos, el silencio administrativo o la vía de recurso.
-3. **Fallo de la IA actual:** Los chatbots legales con RAG plano inventan artículos, mezclan jurisdicciones y obligan a subir expedientes con datos personales sensibles a nubes comerciales opacas.
+1. **Léxico y forma jurídica:** Derechos, deberes y excepciones quedan ocultos tras redacciones técnicas densas, remisiones cruzadas y conceptos jurídicos indeterminados (*«perjuicio grave al interés general»*) difíciles de interpretar sin formación previa.
+2. **Jerarquía y solapamiento normativo multi-nivel:** Un mismo problema cotidiano depende de cómo interactúan directivas de la UE, leyes estatales, normativa autonómica, ordenanzas municipales y jurisprudencia o doctrina pública, mientras las reformas en boletines oficiales modifican artículos de base silenciosamente.
+3. **Asimetría de tiempo, recursos y fallos de la IA actual:** Muchas personas pierden reclamaciones legítimas por trampas procedimentales (órgano competente, plazos estrictos, silencio administrativo), mientras los chatbots genéricos inventan citas legales y obligan a subir expedientes con datos personales sensibles a nubes comerciales.
 
-Isonoma propone **dos modos complementarios sobre exactamente el mismo stack abierto**:
+### Autosuficiencia ciudadana — No es consejo jurídico vinculante
 
-- **Para *self-hosters* autónomos:** Levantar tu propia instancia en casa o en un servidor propio, sin intermediarios ni terceros, para contar con una base jurídica verificable sobre tus derechos, deberes y pasos a seguir.
-- **Para nodos independientes o descentralizados:** Asociaciones, clínicas jurídicas y colectivos mantienen nodos públicos para que cualquier persona sin conocimientos técnicos pueda consultar reglas y trámites desde el navegador, con limpieza local de datos personales (PII) antes de consultar ningún modelo externo.
+Isonoma ayuda a saltar las primeras barreras de **investigación normativa, comprensión procedimental y preparación inicial del ciudadano**. **No constituye consejo jurídico vinculante (*not legal advice*)** ni sustituye en ningún caso la opción de acudir a un abogado o profesional especializado cuando sea necesario; permite entender dónde estás parado, ordenar hechos verificables y actuar —o llegar a la consulta profesional— con claridad.
+
+### Quién opera Isonoma (el mismo stack abierto)
+
+- **Individuos (*self-hosters*):** Ejecutan Isonoma en su propio equipo o servidor doméstico sin terceros para investigar qué normas aplican, anonimizar sus documentos en local y preparar sus siguientes pasos.
+- **Asociaciones, colectivos, clínicas jurídicas e instancias públicas:** Sindicatos de inquilinos, asociaciones de consumidores, colectivos vecinales, clínicas jurídicas universitarias o instituciones orientadas al ciudadano pueden desplegar nodos compartidos para que personas sin conocimientos técnicos consulten trámites y descarguen dossieres limpios desde el navegador.
 
 ---
 
-## Arquitectura en 4 capas
+## Arquitectura en 4 capas y triple conexión con IA
 
 ```mermaid
 flowchart TB
-    subgraph L1["Capa 1 · Compilador y Paquetes Abiertos (.sqlite)"]
-        S1["Fuentes XML Oficiales\n(Akoma Ntoso / EUR-Lex / BOE)"]
+    subgraph L1["Capa 1 · Cimiento Verificable Anti-Alucinaciones (.sqlite)"]
+        S1["Boletines Oficiales XML\n(Akoma Ntoso / EUR-Lex / BOE)"]
         S2["Ordenanzas Locales PDF\n(Ingesta asistida y auditada)"]
-        S3["Precedentes y Doctrina Abierta\n(CURIA, Defensor del Pueblo, TS)"]
-        PACK[("Open Legal Graph Pack (.sqlite)\nTexto literal + FTS5 + Grafo tipado + SHA-256")]
+        S3["Jurisprudencia y Doctrina Pública\n(CURIA, Defensor del Pueblo, TS)"]
+        PACK[("Open Legal Graph Pack (.sqlite)\nTexto literal + FTS5 + Grafo jerarquía/solapamiento + SHA-256")]
         S1 & S2 & S3 --> PACK
     end
 
-    subgraph L2["Capa 2 · Mantenimiento y Flujos Declarativos"]
+    subgraph L2["Capa 2 · Monitor de Reformas, Jerarquía y Procedimientos"]
         DRIFT["Regulatory Drift Monitor\n(Detecta reformas en boletines por SHA-256)"]
-        FLOW["Motor Declarativo de Flujos\n(Máquinas de estado JSON/YAML auditadas + Golden Cases)"]
+        FLOW["Motor Declarativo de Jerarquía y Procedimientos\n(Máquinas de estado auditadas + Plazos + Golden Cases)"]
         PACK --> DRIFT
         PACK --> FLOW
     end
 
-    subgraph L3["Capa 3 · Escudo de Privacidad Integrado (antiquarIO)"]
-        PRIV["antiquarIO (Núcleo Linux / Docker)\nOCR local + Seudonimización NER/Regex + Redacción PDF"]
+    subgraph L3["Capa 3 · Preparación de Pruebas y Privacidad Local (antiquarIO)"]
+        DOCS["Pruebas y Documentos del Caso\n(Notificaciones, escritos, contratos, PDFs escaneados)"]
+        PRIV["antiquarIO (Núcleo Local Linux / Docker)\nConversión a Markdown óptimo para IA + Anonimización PII total"]
+        DOCS --> PRIV
     end
 
-    subgraph L4["Capa 4 · Hub Cívico Auto-hospedable (Docker + Web + MCP)"]
-        UI["Entrada Guiada sin Jerga y Explorador Visual\nÁrbol normativo multi-nivel + Hoja de ruta paso a paso"]
-        MCP["Servidor MCP / API REST Abierta\nAnclaje literal cero-alucinaciones para cualquier LLM"]
+    subgraph L4["Capa 4 · Interfaz Ciudadana sin Jerga y Triple Salida hacia IA"]
+        UI["Guía Ciudadana en Lenguaje Llano y Visor Verificable\nConsulta guiada + Base legal multi-nivel + Itinerario paso a paso"]
+        OUT1["1 · Modelo Local\n(Hardware propio, cero llamadas externas)"]
+        OUT2["2 · IA Externa vía API / Open MCP\n(Envía solo contexto anonimizado + artículos literales)"]
+        OUT3["3 · Clean Case Bundle portable (.md)\n(Relato y pruebas 100% anonimizados + ley literal y plazos\npara NotebookLM, ChatGPT, Claude — sin API keys)"]
     end
 
     FLOW & DRIFT --> UI
-    PACK --> MCP
-    PRIV -- "Hechos sin PII" --> UI
-    PRIV -- "Contexto limpio" --> MCP
+    PRIV -- "Pruebas anonimizadas listas para IA" --> UI
+    UI & PACK --> OUT1
+    UI & PACK --> OUT2
+    UI & PACK --> OUT3
 ```
+
+1. **Capa 1 — Open Legal Graph Packs (`.sqlite`):** El cimiento técnico verificable (`spec/pack_schema.sql`), que almacena texto oficial literal, hashes de integridad `SHA-256`, búsqueda `FTS5` y aristas multi-nivel tipadas (`implements`, `cites`, `interprets`, `supersedes`).
+2. **Capa 2 — Monitor de Reformas y Motor Procedimental:** Detección determinista por `SHA-256` de cambios en boletines oficiales (`poc/check_drift.py`) combinada con máquinas de estado auditadas por humanos, reglas de silencio administrativo y cómputo de plazos (`spec/workflow_schema.json`).
+3. **Capa 3 — Aportación de Pruebas y Privacidad Local (`antiquarIO`):** Permite adjuntar documentación real del caso (notificaciones municipales, justificantes de registro, contratos, PDFs escaneados), convertirla a Markdown limpio y estructurado óptimo para IA y **anonimizar por completo los datos personales en local** antes de salir hacia ningún tercero.
+4. **Capa 4 — Guía Ciudadana y Triple Vía de Conexión con IA:** Interfaz sin jerga jurídica conectada a tres salidas seguras hacia IA:
+   - **Modelo local:** Inferencia directa en hardware propio con autonomía offline completa.
+   - **Conexión por API / Open MCP:** Conecta modelos externos enviando *únicamente* hechos anonimizados junto con artículos literales vigentes y estados procedimentales auditados.
+   - **Descarga de *Clean Case Bundle* (`.md` / dossier portable autocontenido):** Empaqueta el relato y las pruebas ya convertidas y 100 % anonimizadas junto con los artículos literales aplicables, metadatos `SHA-256`, condiciones y plazos, listo para subir o pegar en NotebookLM, Claude, ChatGPT o cualquier servicio externo sin API keys ni pérdida de privacidad.
 
 ---
 
@@ -82,7 +101,7 @@ isonoma/
 │   ├── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
 │   └── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
 └── docs/
-    └── index.html                 # Visor interactivo autocontenido (EN / ES) para GitHub Pages (bloque UNITS/EDGES generado por el build)
+    └── index.html                 # Guía ciudadana autocontenida (EN / ES), vista previa de anonimización local, exportación Clean Case Bundle (.md) y grafo
 ```
 
 ---
@@ -113,7 +132,7 @@ cp poc/sample_admin_pack.sqlite /tmp/pack.sqlite
 python3 poc/check_drift.py --db /tmp/pack.sqlite --apply
 ```
 
-Para probar el prototipo visual en local, abre `docs/index.html` directamente en cualquier navegador.
+Para explorar el prototipo interactivo ciudadano en local —incluyendo **entrada guiada en lenguaje llano**, **vista previa local de anonimización de pruebas estilo `antiquarIO`** y **descarga en 1 clic del *Clean Case Bundle* (`.md`)**— abre `docs/index.html` directamente en cualquier navegador.
 
 ---
 
@@ -121,16 +140,16 @@ Para probar el prototipo visual en local, abre `docs/index.html` directamente en
 
 | Trimestre | Foco de Ingeniería | Entregables Verificables |
 |---|---|---|
-| **Q1** *(Jun–Ago 2027)* | **Núcleo de Privacidad Linux y Compilador `.sqlite`** | Desacoplar `antiquarIO` de macOS/MLX para Linux/CPU/Docker; publicar especificación v1.0 de *Open Legal Graph Pack*; conectores deterministas (`Akoma Ntoso`, `EUR-Lex`, `BOE`), ingesta asistida de ordenanzas PDF y monitor `sha256` de reformas. |
-| **Q2** *(Sep–Nov 2027)* | **Motor de Flujos Declarativos y Precedentes** | Evaluador determinista JSON/YAML de máquinas de estado procedimentales (plazos, silencio, jerarquía) con suites de *Golden Tests*; enlace con doctrina/precedentes públicos abiertos. |
-| **Q3** *(Dic 2027–Feb 2028)* | **Hub Cívico Auto-hospedable y Explorador Visual** | Stack `docker compose` llave en mano (Web UI + API REST + servidor MCP) con entrada guiada sin jerga jurídica, limpieza local de PII, árbol normativo interactivo y hoja de ruta paso a paso. |
-| **Q4** *(Mar–May 2028)* | **Pilotos con Sociedad Civil y Kit de Replicación** | 1–2 paquetes multi-nivel auditados (derechos de consumo UE/España y procedimiento administrativo local); pilotos reales de usabilidad con 2–3 clínicas jurídicas o asociaciones; guía abierta de replicación. |
+| **Q1** *(Jun–Ago 2027)* | **Anonimizador Local de Pruebas y Compilador `.sqlite` Multi-nivel** | Desacoplar `antiquarIO` de macOS/MLX para Linux/CPU/Docker (conversión de documentos/PDFs del caso a Markdown óptimo para IA con anonimización PII total en local); publicar especificación v1.0 de *Open Legal Graph Pack*; conectores XML deterministas (`Akoma Ntoso`, `EUR-Lex`, `BOE`), ingesta asistida de ordenanzas PDF y monitor `SHA-256` de reformas. |
+| **Q2** *(Sep–Nov 2027)* | **Jerarquías, Solapamientos, Jurisprudencia y Plazos Procedimentales** | Motor declarativo auditable para jerarquía/prioridades multi-nivel y solapamientos normativos; enlace con jurisprudencia pública y doctrina del Defensor del Pueblo para conceptos jurídicos indeterminados; máquinas de estado procedimentales con cómputo de plazos y suites de regresión (*Golden Tests*). |
+| **Q3** *(Dic 2027–Feb 2028)* | **Interfaz Ciudadana sin Jerga y Triple Salida de IA** | Stack `docker compose` llave en mano para individuos e instancias comunitarias/públicas con consulta guiada en lenguaje llano, subida y revisión local de pruebas anonimizadas, árbol interactivo de verificación normativa y **triple salida hacia IA**: modelo local, API / servidor Open MCP y exportación portable de *Clean Case Bundle (`.md`)*. |
+| **Q4** *(Mar–May 2028)* | **Validación Ciudadana Real y Guías de Adaptación** | 1–2 paquetes normativos multi-nivel auditados (derechos de consumo UE/España y procedimiento administrativo local); validación real de usabilidad con ciudadanía junto a 2–3 asociaciones, colectivos o clínicas jurídicas; guías abiertas de replicación y adaptación jurisdiccional. |
 
 ### Qué dejamos deliberadamente fuera
 
-- Sin Lean 4 ni «autoformalización mágica» desatendida con LLMs.
-- Sin *scraping* de portales cerrados o con CAPTCHA (solo boletines oficiales abiertos y doctrina pública reutilizable).
-- Sin asesoramiento legal vinculante: Isonoma ofrece navegación literal, visualización estructural y guías procedimentales auditadas.
+- **No es consejo jurídico vinculante ni sustituye acudir a un abogado:** Isonoma facilita la autosuficiencia legítima, comprensión normativa y preparación inicial del ciudadano sobre fuentes oficiales literales; acudir a asesoramiento profesional sigue siendo siempre una opción abierta.
+- **Sin Lean 4 ni «autoformalización mágica» desatendida** de códigos legales completos mediante LLMs.
+- **Sin *scraping* de portales cerrados o con CAPTCHA** (únicamente boletines oficiales abiertos y jurisprudencia/doctrina pública reutilizable).
 
 ---
 
