@@ -1,0 +1,93 @@
+{
+  "$schema": "https://tr.designtokens.org/format/",
+  "name": "Isonoma Design Tokens (Draft v0.1)",
+  "color": {
+    "primitive": {
+      "paper": { "$value": "#f8f7f4", "$type": "color" },
+      "paperAlt": { "$value": "#f1efe9", "$type": "color" },
+      "white": { "$value": "#ffffff", "$type": "color" },
+      "ink900": { "$value": "#1c1917", "$type": "color" },
+      "ink600": { "$value": "#57534e", "$type": "color" },
+      "ink500": { "$value": "#78716c", "$type": "color" },
+      "rule200": { "$value": "#e2dfd7", "$type": "color" },
+      "rule300": { "$value": "#c9c4b8", "$type": "color" },
+      "slateBg": { "$value": "#141413", "$type": "color" },
+      "slateAlt": { "$value": "#1c1b19", "$type": "color" },
+      "slateSurface": { "$value": "#191816", "$type": "color" },
+      "slateInk": { "$value": "#e7e5e4", "$type": "color" },
+      "slateMuted": { "$value": "#a8a29e", "$type": "color" },
+      "slateRule": { "$value": "#2c2a26", "$type": "color" },
+      "slateRuleStrong": { "$value": "#44403c", "$type": "color" },
+      "navy700": { "$value": "#1e3a5f", "$type": "color" },
+      "navy100": { "$value": "#edf2f7", "$type": "color" },
+      "sky300": { "$value": "#93c5fd", "$type": "color" },
+      "forest700": { "$value": "#276749", "$type": "color" },
+      "forest100": { "$value": "#f0fff4", "$type": "color" },
+      "ochre700": { "$value": "#975a16", "$type": "color" },
+      "ochre100": { "$value": "#fefcbf", "$type": "color" },
+      "crimson700": { "$value": "#9b2c2c", "$type": "color" },
+      "crimson100": { "$value": "#fff5f5", "$type": "color" }
+    },
+    "semantic": {
+      "light": {
+        "bgCanvas": { "$value": "{color.primitive.paper}", "$type": "color" },
+        "bgAlt": { "$value": "{color.primitive.paperAlt}", "$type": "color" },
+        "bgSurface": { "$value": "{color.primitive.white}", "$type": "color" },
+        "inkPrimary": { "$value": "{color.primitive.ink900}", "$type": "color" },
+        "inkMuted": { "$value": "{color.primitive.ink600}", "$type": "color" },
+        "inkFaint": { "$value": "{color.primitive.ink500}", "$type": "color" },
+        "borderSubtle": { "$value": "{color.primitive.rule200}", "$type": "color" },
+        "borderStrong": { "$value": "{color.primitive.rule300}", "$type": "color" },
+        "accentPrimary": { "$value": "{color.primitive.navy700}", "$type": "color" },
+        "accentSoft": { "$value": "{color.primitive.navy100}", "$type": "color" },
+        "statusOk": { "$value": "{color.primitive.forest700}", "$type": "color" },
+        "statusOkBg": { "$value": "{color.primitive.forest100}", "$type": "color" },
+        "statusWarn": { "$value": "{color.primitive.ochre700}", "$type": "color" },
+        "statusWarnBg": { "$value": "{color.primitive.ochre100}", "$type": "color" },
+        "statusDrift": { "$value": "{color.primitive.crimson700}", "$type": "color" },
+        "statusDriftBg": { "$value": "{color.primitive.crimson100}", "$type": "color" }
+      },
+      "dark": {
+        "bgCanvas": { "$value": "{color.primitive.slateBg}", "$type": "color" },
+        "bgAlt": { "$value": "{color.primitive.slateAlt}", "$type": "color" },
+        "bgSurface": { "$value": "{color.primitive.slateSurface}", "$type": "color" },
+        "inkPrimary": { "$value": "{color.primitive.slateInk}", "$type": "color" },
+        "inkMuted": { "$value": "{color.primitive.slateMuted}", "$type": "color" },
+        "inkFaint": { "$value": "{color.primitive.ink500}", "$type": "color" },
+        "borderSubtle": { "$value": "{color.primitive.slateRule}", "$type": "color" },
+        "borderStrong": { "$value": "{color.primitive.slateRuleStrong}", "$type": "color" },
+        "accentPrimary": { "$value": "{color.primitive.sky300}", "$type": "color" },
+        "accentSoft": { "$value": "#1e293b", "$type": "color" },
+        "statusOk": { "$value": "#68d391", "$type": "color" },
+        "statusOkBg": { "$value": "#132a1e", "$type": "color" },
+        "statusWarn": { "$value": "#f6e05e", "$type": "color" },
+        "statusWarnBg": { "$value": "#2c2411", "$type": "color" },
+        "statusDrift": { "$value": "#fc8181", "$type": "color" },
+        "statusDriftBg": { "$value": "#2d1616", "$type": "color" }
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "sans": { "$value": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif", "$type": "fontFamily" },
+      "serif": { "$value": "'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif", "$type": "fontFamily" },
+      "mono": { "$value": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace", "$type": "fontFamily" }
+    },
+    "fontSize": {
+      "verdict": { "$value": "1.45rem", "$type": "dimension" },
+      "heading": { "$value": "1.2rem", "$type": "dimension" },
+      "body": { "$value": "0.95rem", "$type": "dimension" },
+      "control": { "$value": "0.84rem", "$type": "dimension" },
+      "meta": { "$value": "0.75rem", "$type": "dimension" }
+    }
+  },
+  "radius": {
+    "sm": { "$value": "3px", "$type": "dimension" },
+    "md": { "$value": "4px", "$type": "dimension" }
+  },
+  "spacing": {
+    "containerMax": { "$value": "920px", "$type": "dimension" },
+    "padSection": { "$value": "1.5rem", "$type": "dimension" },
+    "padCard": { "$value": "1.25rem", "$type": "dimension" }
+  }
+}
