@@ -13,7 +13,6 @@ Este archivo es el registro de trabajo **actual**, no un catálogo de features n
 
 | Spec | Próximo paso |
 |---|---|
-| [`product/spec/design-system.md`](product/spec/design-system.md) | T1/T2/T3/T5 verificados en navegador (33/33 checks); T4 pendiente de decidir la cláusula de bordes R3 (tokens vs spec) para cerrar |
 
 ## Pendiente de especificar
 
