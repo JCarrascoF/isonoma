@@ -1,0 +1,348 @@
+{
+  "id": "municipal_claim_silencio_madrid",
+  "title": "Solicitud ciudadana y defensa frente a silencio o denegación municipal (Madrid / Ley 39/2015)",
+  "jurisdiction": "ES-MD-MADRID",
+  "version": "0.1.0",
+  "last_audited_at": "2026-12-15",
+  "audited_by": "Isonoma Seed PoC Audit",
+  "intake_triggers": [
+    {
+      "id": "no_reply_3_months",
+      "plain_prompt": "Presenté una solicitud en el Ayuntamiento hace más de 3 meses y no me han contestado.",
+      "default_facts": {
+        "has_filed": true,
+        "has_express_reply": false,
+        "months_elapsed": 4,
+        "involves_public_domain": false,
+        "ends_admin_way": true
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "involves_public_domain",
+          "question": "¿Tu solicitud implica ocupar dominio público (ej. terraza en acera, vado) o derecho de petición?",
+          "options": [
+            { "label": "No, es un trámite/licencia en espacio privado", "value": false },
+            { "label": "Sí, afecta a dominio público / vía pública", "value": true }
+          ]
+        },
+        {
+          "fact_key": "ends_admin_way",
+          "question": "¿El órgano municipal que debe resolver agota la vía administrativa (Junta de Gobierno / Alcaldía / órgano delegado)?",
+          "options": [
+            { "label": "Sí (órgano municipal principal / delegado)", "value": true },
+            { "label": "No, depende de un órgano superior jerárquico", "value": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "denied_vague_reason",
+      "plain_prompt": "Me han denegado la solicitud alegando 'perjuicio grave al interés general' sin explicarlo bien.",
+      "default_facts": {
+        "has_filed": true,
+        "has_express_reply": true,
+        "months_elapsed": 2,
+        "involves_public_domain": false,
+        "ends_admin_way": true,
+        "within_one_month_from_notice": true
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "within_one_month_from_notice",
+          "question": "¿Hace menos de 1 mes desde que recibiste la notificación oficial?",
+          "options": [
+            { "label": "Sí, estoy dentro del mes", "value": true },
+            { "label": "No, ya pasó más de 1 mes", "value": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "non_final_hierarchy",
+      "plain_prompt": "Un organismo dependiente rechazó mi petición o no responde, y tiene un superior jerárquico.",
+      "default_facts": {
+        "has_filed": true,
+        "has_express_reply": true,
+        "months_elapsed": 2,
+        "involves_public_domain": false,
+        "ends_admin_way": false,
+        "within_one_month_from_notice": true
+      }
+    }
+  ],
+  "initial_state": "intake_check",
+  "states": [
+    {
+      "id": "intake_check",
+      "title": "0. Comprobación inicial: ¿existe solicitud registrada?",
+      "plain_summary": "Antes de calcular plazos o recursos, confirmamos si ya presentaste un escrito con registro oficial de entrada.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a21"
+      ],
+      "required_documents": [],
+      "deadline_rule": "El reloj legal solo empieza a contar desde la fecha de registro oficial.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Todavía no se ha presentado solicitud",
+          "target_state": "not_filed_yet",
+          "condition": { "has_filed": false }
+        },
+        {
+          "label": "Ya existe solicitud registrada",
+          "target_state": "filing_written_claim",
+          "condition": { "default": true }
+        }
+      ]
+    },
+    {
+      "id": "not_filed_yet",
+      "title": "Paso 0: Presentar solicitud por registro oficial",
+      "plain_summary": "Mientras no exista una solicitud registrada por escrito (sede electrónica o registro presencial), la Administración no tiene obligación de resolver ni corre ningún plazo.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a21",
+        "ES-MD-MADRID-ORD-LIC-2022#a18"
+      ],
+      "required_documents": [
+        "Escrito claro exponiendo qué solicitas y tus datos de contacto",
+        "Documentación técnica o anexos exigidos por la ordenanza",
+        "Guardar el justificante de registro con fecha y hora"
+      ],
+      "deadline_rule": "A partir de la fecha de registro oficial empezará a contar el plazo máximo de 3 meses para resolver.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "filing_written_claim",
+      "title": "1. Presentación de solicitud con registro oficial",
+      "plain_summary": "Todo empieza con el justificante de registro de entrada. Sin fecha fehaciente de presentación no empieza a correr el reloj legal.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a21",
+        "ES-MD-MADRID-ORD-LIC-2022#a18"
+      ],
+      "required_documents": [
+        "Justificante de registro electrónico o presencial con fecha y hora",
+        "Copia íntegra de la solicitud y anexos presentados"
+      ],
+      "deadline_rule": "Plazo máximo de resolución: 3 meses desde la entrada completa (Art. 21.3 Ley 39/2015 y Art. 18 Ordenanza).",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Existe resolución expresa notificada",
+          "target_state": "express_resolution_received",
+          "condition": { "has_express_reply": true }
+        },
+        {
+          "label": "Han pasado más de 3 meses sin respuesta y afecta a dominio público",
+          "target_state": "administrative_silence_negative",
+          "condition": { "has_express_reply": false, "involves_public_domain": true }
+        },
+        {
+          "label": "Han pasado más de 3 meses sin respuesta (regla general)",
+          "target_state": "administrative_silence_positive",
+          "condition": { "has_express_reply": false, "involves_public_domain": false }
+        }
+      ]
+    },
+    {
+      "id": "express_resolution_received",
+      "title": "2. Resolución expresa recibida: revisión de motivación y vía",
+      "plain_summary": "Si la Administración responde denegando, debe motivar hechos concretos. Si usa fórmulas vagas como 'perjuicio grave', puedes impugnarla en 1 mes.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a112",
+        "ES-MD-MADRID-ORD-LIC-2022#a18",
+        "ES-MD-MADRID-ORD-LIC-2022#a22"
+      ],
+      "required_documents": [
+        "Resolución notificada con pie de recursos",
+        "Acuse de recibo o fecha de descarga en sede electrónica"
+      ],
+      "deadline_rule": "1 mes desde el día siguiente a la notificación para recurso administrativo (Art. 122 / Art. 124 Ley 39/2015).",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [
+        {
+          "term": "perjuicio grave al interés general",
+          "doctrine_citation_key": "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
+          "guidance": "La doctrina pública exige hechos concretos e informe técnico; una cláusula genérica es anulable por falta de motivación."
+        }
+      ],
+      "transitions": [
+        {
+          "label": "Agota vía administrativa -> Recurso potestativo de reposición",
+          "target_state": "recurso_reposicion",
+          "condition": { "ends_admin_way": true }
+        },
+        {
+          "label": "No agota vía administrativa -> Recurso de alzada",
+          "target_state": "recurso_alzada",
+          "condition": { "ends_admin_way": false }
+        }
+      ]
+    },
+    {
+      "id": "administrative_silence_positive",
+      "title": "2A. Silencio administrativo positivo (estimación por inactividad)",
+      "plain_summary": "Al superarse los 3 meses sin respuesta en un procedimiento ordinario a solicitud tuya, tu petición se entiende estimada por ley. Puedes exigir el certificado de acto presunto.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a24",
+        "ES-MD-MADRID-ORD-LIC-2022#a18",
+        "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave"
+      ],
+      "required_documents": [
+        "Justificante de registro inicial (> 3 meses)",
+        "Escrito solicitando certificado acreditativo del silencio positivo"
+      ],
+      "deadline_rule": "Sin plazo preclusivo mientras no haya resolución expresa; la Administración sigue obligada a resolver (solo en sentido confirmatorio).",
+      "silence_rule": "positive",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "administrative_silence_negative",
+      "title": "2B. Silencio administrativo negativo (desestimación presunta)",
+      "plain_summary": "Cuando la solicitud afecta al dominio público o servicio público, la falta de respuesta equivale a denegación presunta para poder recurrir, SIN límite de 1 mes mientras no contesten.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a24",
+        "BOE-A-2015-10565#a122",
+        "BOE-A-2015-10565#a124"
+      ],
+      "required_documents": [
+        "Justificante de registro inicial (> 3 meses)",
+        "Escrito de recurso indicando que se impugna desestimación por silencio"
+      ],
+      "deadline_rule": "Puedes recurrir en cualquier momento a partir del día siguiente a producirse el silencio (no aplica el límite de 1 mes del acto expreso).",
+      "silence_rule": "negative",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Agota vía administrativa -> Recurso potestativo de reposición",
+          "target_state": "recurso_reposicion",
+          "condition": { "ends_admin_way": true }
+        },
+        {
+          "label": "No agota vía administrativa -> Recurso de alzada",
+          "target_state": "recurso_alzada",
+          "condition": { "ends_admin_way": false }
+        }
+      ]
+    },
+    {
+      "id": "recurso_reposicion",
+      "title": "3A. Recurso potestativo de reposición (ante el mismo órgano)",
+      "plain_summary": "Se presenta ante el mismo órgano municipal que dictó (o calló ante) el acto. Es opcional antes de acudir al juzgado contencioso-administrativo.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a123",
+        "BOE-A-2015-10565#a124",
+        "ES-MD-MADRID-ORD-LIC-2022#a22"
+      ],
+      "required_documents": [
+        "Escrito de recurso potestativo de reposición",
+        "Copia de la resolución o justificante de silencio"
+      ],
+      "deadline_rule": "Interposición: 1 mes si es acto expreso (sin plazo si es silencio). Resolución del recurso: 1 mes.",
+      "silence_rule": "negative",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "recurso_alzada",
+      "title": "3B. Recurso de alzada (ante el superior jerárquico)",
+      "plain_summary": "Obligatorio antes de ir al juzgado cuando el órgano no agota la vía administrativa. Lo resuelve el superior jerárquico.",
+      "legal_basis": [
+        "BOE-A-2015-10565#a121",
+        "BOE-A-2015-10565#a122"
+      ],
+      "required_documents": [
+        "Escrito de recurso de alzada dirigido al órgano superior",
+        "Copia del acto o justificante de silencio"
+      ],
+      "deadline_rule": "Interposición: 1 mes si es acto expreso (sin plazo si es silencio). Resolución del recurso: 3 meses.",
+      "silence_rule": "negative",
+      "open_textured_nodes": [],
+      "transitions": []
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "gc_positive_silence_private_license",
+      "description": "Solicitud de licencia privada sin respuesta tras 4 meses -> Silencio positivo",
+      "input_facts": {
+        "has_express_reply": false,
+        "months_elapsed": 4,
+        "involves_public_domain": false,
+        "ends_admin_way": true
+      },
+      "expected_path": [
+        "intake_check",
+        "filing_written_claim",
+        "administrative_silence_positive"
+      ],
+      "expected_citations": [
+        "BOE-A-2015-10565#a21",
+        "BOE-A-2015-10565#a24",
+        "ES-MD-MADRID-ORD-LIC-2022#a18",
+        "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave"
+      ]
+    },
+    {
+      "id": "gc_negative_silence_public_domain_reposicion",
+      "description": "Ocupación de dominio público sin respuesta -> Silencio negativo -> Reposición",
+      "input_facts": {
+        "has_express_reply": false,
+        "months_elapsed": 4,
+        "involves_public_domain": true,
+        "ends_admin_way": true
+      },
+      "expected_path": [
+        "intake_check",
+        "filing_written_claim",
+        "administrative_silence_negative",
+        "recurso_reposicion"
+      ],
+      "expected_citations": [
+        "BOE-A-2015-10565#a24",
+        "BOE-A-2015-10565#a123",
+        "BOE-A-2015-10565#a124"
+      ]
+    },
+    {
+      "id": "gc_express_denial_alzada",
+      "description": "Resolución expresa de órgano no final -> Recurso de alzada",
+      "input_facts": {
+        "has_express_reply": true,
+        "months_elapsed": 2,
+        "involves_public_domain": false,
+        "ends_admin_way": false
+      },
+      "expected_path": [
+        "intake_check",
+        "filing_written_claim",
+        "express_resolution_received",
+        "recurso_alzada"
+      ],
+      "expected_citations": [
+        "BOE-A-2015-10565#a112",
+        "BOE-A-2015-10565#a121",
+        "BOE-A-2015-10565#a122"
+      ]
+    },
+    {
+      "id": "gc_not_filed_yet",
+      "description": "Ciudadano aún no ha presentado solicitud -> Paso 0: presentar por registro oficial",
+      "input_facts": {
+        "has_filed": false
+      },
+      "expected_path": [
+        "intake_check",
+        "not_filed_yet"
+      ],
+      "expected_citations": [
+        "BOE-A-2015-10565#a21",
+        "ES-MD-MADRID-ORD-LIC-2022#a18"
+      ]
+    }
+  ]
+}

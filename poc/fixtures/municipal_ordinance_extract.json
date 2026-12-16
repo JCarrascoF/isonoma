@@ -1,0 +1,58 @@
+{
+  "source": {
+    "id": "ES-MD-MADRID-ORD-LIC-2022",
+    "title": "Ordenanza de Licencias y Declaraciones Responsables Urbanísticas del Ayuntamiento de Madrid (Extracto PoC)",
+    "jurisdiction_level": "municipal",
+    "jurisdiction_code": "ES-MD-MADRID",
+    "official_uri": "https://sede.madrid.es/ordenanzas/oldu-2022",
+    "source_format": "pdf_assisted",
+    "published_at": "2022-05-17"
+  },
+  "units": [
+    {
+      "id": "ord_mad_a18",
+      "citation_key": "ES-MD-MADRID-ORD-LIC-2022#a18",
+      "article_number": "18",
+      "title": "Artículo 18. Plazo máximo de resolución y silencio en licencias municipales.",
+      "body_text": "El plazo máximo para resolver y notificar la concesión o denegación de licencia urbanística será de tres meses a contar desde la presentación completa de la documentación exigible. La denegación deberá motivarse de forma expresa cuando concurra perjuicio grave al interés general o afección al dominio público local, aplicándose supletoriamente el régimen de silencio de la Ley 39/2015.",
+      "effective_from": "2022-05-18",
+      "official_url": "https://sede.madrid.es/ordenanzas/oldu-2022#art18",
+      "open_textured_terms": [
+        "perjuicio grave al interés general",
+        "afección al dominio público local"
+      ],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2015-10565#a21",
+          "relation_type": "implements",
+          "evidence_excerpt": "El plazo máximo para resolver y notificar... será de tres meses... conforme al art. 21.2 de la Ley 39/2015.",
+          "confidence": "assisted_audited"
+        },
+        {
+          "to_citation_key": "BOE-A-2015-10565#a24",
+          "relation_type": "cites",
+          "evidence_excerpt": "aplicándose supletoriamente el régimen de silencio de la Ley 39/2015.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "ord_mad_a22",
+      "citation_key": "ES-MD-MADRID-ORD-LIC-2022#a22",
+      "article_number": "22",
+      "title": "Artículo 22. Fin de la vía administrativa en resoluciones municipales.",
+      "body_text": "Las resoluciones dictadas por la Junta de Gobierno u órganos delegados municipales en materia de licencias ponen fin a la vía administrativa, pudiendo interponerse contra ellas recurso potestativo de reposición o recurso contencioso-administrativo.",
+      "effective_from": "2022-05-18",
+      "official_url": "https://sede.madrid.es/ordenanzas/oldu-2022#art22",
+      "open_textured_terms": [],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2015-10565#a123",
+          "relation_type": "implements",
+          "evidence_excerpt": "ponen fin a la vía administrativa, pudiendo interponerse... recurso potestativo de reposición.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    }
+  ]
+}
