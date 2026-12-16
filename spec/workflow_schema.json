@@ -1,0 +1,158 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://isonoma.org/spec/workflow_schema.json",
+  "title": "Isonoma Declarative Legal Workflow Schema",
+  "description": "Human-audited declarative state machine for administrative and legal procedures, anchored to Open Legal Graph Pack normative units and validated with golden regression cases.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "jurisdiction",
+    "version",
+    "last_audited_at",
+    "audited_by",
+    "initial_state",
+    "states",
+    "golden_cases"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9_\\-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "description": "Jurisdiction code matching the target Open Legal Graph Pack (e.g. ES-MD-MADRID)."
+    },
+    "version": {
+      "type": "string"
+    },
+    "last_audited_at": {
+      "type": "string",
+      "format": "date"
+    },
+    "audited_by": {
+      "type": "string"
+    },
+    "intake_triggers": {
+      "type": "array",
+      "description": "Plain-language scenarios and clarifying questions for zero-jargon citizen routing.",
+      "items": {
+        "type": "object",
+        "required": ["id", "plain_prompt", "default_facts"],
+        "properties": {
+          "id": { "type": "string" },
+          "plain_prompt": { "type": "string" },
+          "clarifying_questions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["fact_key", "question", "options"],
+              "properties": {
+                "fact_key": { "type": "string" },
+                "question": { "type": "string" },
+                "options": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["label", "value"],
+                    "properties": {
+                      "label": { "type": "string" },
+                      "value": {}
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default_facts": { "type": "object" }
+        }
+      }
+    },
+    "initial_state": {
+      "type": "string"
+    },
+    "states": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "plain_summary", "legal_basis", "transitions"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "plain_summary": { "type": "string" },
+          "legal_basis": {
+            "type": "array",
+            "description": "Citation keys referencing normative_units.citation_key in the .sqlite pack.",
+            "items": { "type": "string" }
+          },
+          "required_documents": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "deadline_rule": {
+            "type": "string"
+          },
+          "silence_rule": {
+            "type": "string",
+            "enum": ["positive", "negative", "not_applicable"]
+          },
+          "open_textured_nodes": {
+            "type": "array",
+            "description": "Indeterminate legal concepts linked to open doctrine/precedents.",
+            "items": {
+              "type": "object",
+              "required": ["term", "doctrine_citation_key", "guidance"],
+              "properties": {
+                "term": { "type": "string" },
+                "doctrine_citation_key": { "type": "string" },
+                "guidance": { "type": "string" }
+              }
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["condition", "target_state", "label"],
+              "properties": {
+                "label": { "type": "string" },
+                "target_state": { "type": "string" },
+                "condition": {
+                  "type": "object",
+                  "description": "Deterministic fact predicates (all keys must match) or {\"default\": true}."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "golden_cases": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Regression test suite verifying deterministic state transitions and citations.",
+      "items": {
+        "type": "object",
+        "required": ["id", "description", "input_facts", "expected_path", "expected_citations"],
+        "properties": {
+          "id": { "type": "string" },
+          "description": { "type": "string" },
+          "input_facts": { "type": "object" },
+          "expected_path": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "expected_citations": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
