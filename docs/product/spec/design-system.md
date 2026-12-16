@@ -22,7 +22,7 @@ Convenciones: `R#` = requisito, `X#` = no-requisito (out of scope), `T#` = crite
 - **R2 (Paleta semántica sobria):** el color cromático se reserva exclusivamente para:
   - acento institucional (`navy700` `#1e3a5f` en claro, `sky300` `#93c5fd` en oscuro) en foco, pestaña activa y enlaces;
   - estados verificables: `statusOk` (silencio positivo / pack íntegro), `statusWarn` (plazos estrictos / concepto jurídico abierto) y `statusDrift` (reforma detectada por SHA-256).
-- **R3 (Contraste light/dark WCAG AA):** todo par texto/fondo principal cumple contraste ≥ 4.5:1 y todo borde/control interactivo ≥ 3:1 en ambos temas (`light` y `dark`).
+- **R3 (Contraste light/dark WCAG AA):** todo par texto/fondo principal cumple contraste ≥ 4.5:1 en ambos temas (`light` y `dark`). Los controles interactivos se identifican por su etiqueta de texto visible (contraste ≥ 4.5:1) y el anillo `:focus-visible` de R9, conforme a WCAG 1.4.11; los filetes neutros decorativos no requieren contraste 3:1.
 
 ## §2 Tipografía, forma y principio de revelación progresiva
 
