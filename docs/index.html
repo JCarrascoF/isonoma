@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>isonoma — Citizen Legal Guide</title>
+  <script>
+    (function () {
+      var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
   <style>
     :root {
       --bg: #f8f7f4;
@@ -1437,7 +1443,20 @@
       lang = "es";
       render();
     });
+    const themeMedia = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+    let userOverrodeTheme = false;
+
+    if (themeMedia && themeMedia.addEventListener) {
+      themeMedia.addEventListener("change", (e) => {
+        if (!userOverrodeTheme) {
+          document.documentElement.setAttribute("data-theme", e.matches ? "dark" : "light");
+          renderStatic();
+        }
+      });
+    }
+
     document.getElementById("themeBtn").addEventListener("click", () => {
+      userOverrodeTheme = true;
       const html = document.documentElement;
       const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
       html.setAttribute("data-theme", next);
