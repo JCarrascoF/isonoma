@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary / local test outputs
+*.tmp
+*.log
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
