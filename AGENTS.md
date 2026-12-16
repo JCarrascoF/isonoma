@@ -5,7 +5,7 @@ Infraestructura pública digital abierta, agnóstica del modelo y *self-hosted* 
 ## Convención de branching y commits
 
 - `main` solo se mueve vía merge de ramas. No se hace push directo a `main`.
-- Una spec `in-progress` = una rama:
+- Una spec `in-progress` = una rama (`feat/<scope>` o `feat/<scope>-<slug>`, p. ej. `feat/seed-poc`):
   - `feat/<scope>` — feature nueva (spec)
   - `fix/<scope>` — bug
   - `docs/<scope>` — solo docs
@@ -13,6 +13,7 @@ Infraestructura pública digital abierta, agnóstica del modelo y *self-hosted* 
 - Commits atómicos dentro de la rama: `<type>(<scope>): <desc>` (~50 chars, imperativo, minúsculas, sin punto final).
   - `<type>`: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`.
   - `<scope>`: `pack`, `drift`, `workflow`, `viewer`, `design`, `privacy`, `spec`, `repo`.
+- El PR/merge lleva el diff completo de la rama: código + tests + alineación documental.
 - **Idioma:**
   - Código, comentarios de código, mensajes de commit, nombres de rama, logs y errores se escriben en **inglés**.
   - La documentación pública de usuario (`README.md` y `README.es.md`) y la UI del visor (`docs/index.html`) mantienen **soporte paralelo en inglés y español** (`EN | ES`).
