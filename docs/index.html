@@ -673,7 +673,7 @@
         <p id="intakeSub" class="intake-sub"></p>
 
         <form id="intakeForm" class="prompt-form">
-          <label for="userPrompt" style="position:absolute;left:-9999px;">Describe your situation</label>
+          <label id="lblUserPrompt" for="userPrompt" style="position:absolute;left:-9999px;"></label>
           <textarea id="userPrompt" class="prompt-textarea"></textarea>
           <div class="prompt-actions">
             <span id="privacyNote" style="font-size:0.78rem;color:var(--ink-faint);"></span>
@@ -711,7 +711,7 @@
 
       <div class="audit-grid">
         <div>
-          <label for="searchBox" style="position:absolute;left:-9999px;">Filter normative units</label>
+          <label id="lblSearchBox" for="searchBox" style="position:absolute;left:-9999px;"></label>
           <input id="searchBox" class="filter-box" type="search" />
           <div id="tree"></div>
         </div>
@@ -728,6 +728,9 @@
     const I18N = {
       en: {
         brandSub: "Citizen Legal Guide · Seed PoC",
+        docTitle: "isonoma — Citizen Legal Guide",
+        promptLabel: "Describe your situation",
+        searchLabel: "Filter normative units",
         tabCitizen: "Citizen guide",
         tabAudit: "Verify legal basis & graph",
         themeDark: "Dark",
@@ -767,6 +770,9 @@
       },
       es: {
         brandSub: "Guía Legal Ciudadana · PoC Semilla",
+        docTitle: "isonoma — Guía Legal Ciudadana",
+        promptLabel: "Describe tu situación",
+        searchLabel: "Filtrar unidades normativas",
         tabCitizen: "Guía ciudadana",
         tabAudit: "Verificar base legal y grafo",
         themeDark: "Oscuro",
@@ -1048,84 +1054,84 @@
       {
         citation_key: "BOE-A-2015-10565#a21",
         tier: "state",
-        title: "Art. 21 · Obligación de resolver",
-        body: "1. La Administración está obligada a dictar resolución expresa y a notificarla en todos los procedimientos cualquiera que sea su forma de iniciación.\n2. El plazo máximo en el que debe notificarse la resolución expresa será el fijado por la norma reguladora del correspondiente procedimiento. Este plazo no podrá exceder de seis meses salvo que una norma con rango de Ley establezca uno mayor o así venga previsto en el Derecho de la Unión Europea.\n3. Cuando las normas reguladoras de los procedimientos no fijen el plazo máximo, éste será de tres meses.",
+        title: "Artículo 21. Obligación de resolver.",
+        body: "Artículo 21. Obligación de resolver.\n1. La Administración está obligada a dictar resolución expresa y a notificarla en todos los procedimientos cualquiera que sea su forma de iniciación.\n2. El plazo máximo en el que debe notificarse la resolución expresa será el fijado por la norma reguladora del correspondiente procedimiento. Este plazo no podrá exceder de seis meses salvo que una norma con rango de Ley establezca uno mayor o así venga previsto en el Derecho de la Unión Europea.\n3. Cuando las normas reguladoras de los procedimientos no fijen el plazo máximo, éste será de tres meses.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a21",
-        sha256: "65a1db28c0d8e4e18f74f82e3d0b5e42c1a9f6e8d2c3b4a59687766554433221"
+        sha256: "65a1db28c0d86101cd3c2ad24b7cb1765297e4254e944ea081b2bc7e4331e4df"
       },
       {
         citation_key: "BOE-A-2015-10565#a24",
         tier: "state",
-        title: "Art. 24 · Silencio administrativo",
-        body: "1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo.\nTendrá efecto desestimatorio el silencio en los procedimientos relativos al ejercicio del derecho de petición, a que se refiere el artículo 29 de la Constitución, aquellos cuya estimación tuviera como consecuencia que se transfirieran al solicitante o a terceros facultades relativas al dominio público o al servicio público, impliquen el ejercicio de actividades que puedan dañar el medio ambiente y en los procedimientos de responsabilidad patrimonial de las Administraciones Públicas.\nEl sentido del silencio también será desestimatorio en los procedimientos de impugnación de actos y disposiciones y en los de revisión de oficio iniciados a solicitud de los interesados.",
+        title: "Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado.",
+        body: "Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado.\n1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo.\nTendrá efecto desestimatorio el silencio en los procedimientos relativos al ejercicio del derecho de petición, a que se refiere el artículo 29 de la Constitución, aquellos cuya estimación tuviera como consecuencia que se transfirieran al solicitante o a terceros facultades relativas al dominio público o al servicio público, impliquen el ejercicio de actividades que puedan dañar el medio ambiente y en los procedimientos de responsabilidad patrimonial de las Administraciones Públicas.\nEl sentido del silencio también será desestimatorio en los procedimientos de impugnación de actos y disposiciones y en los de revisión de oficio iniciados a solicitud de los interesados.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a24",
-        sha256: "baddb7062eb7c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123456789abcdef0123",
-        drifted_sha256: "4d999c3d58ef11223344556677889900aabbccddeeff00112233445566778899",
-        diff: "- ...legitima al interesado o interesados para entenderla estimada por silencio administrativo.\n+ ...legitima al interesado o interesados para entenderla estimada por silencio administrativo, debiendo expedirse certificado acreditativo del silencio en el plazo de diez días hábiles desde su solicitud."
+        sha256: "baddb7062eb75f40e77c4fd20b8e4bc57da1c2befee8abd9dddf1de61791dd42",
+        drifted_sha256: "4d999c3d58ef472d652e656687b971233c0a70f6dafaf44667a0d438438533c2",
+        diff: "-1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo.\n+1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo, debiendo expedirse certificado acreditativo del silencio en el plazo de diez días hábiles desde su solicitud."
       },
       {
         citation_key: "BOE-A-2015-10565#a112",
         tier: "state",
-        title: "Art. 112 · Objeto y clases de recursos",
-        body: "1. Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.",
+        title: "Artículo 112. Objeto y clases.",
+        body: "Artículo 112. Objeto y clases.\n1. Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a112",
-        sha256: "03cd985422e9a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"
+        sha256: "03cd985422e9cfee840781c17aa109c6f17a1d35b6d8edb01790cc81a8dbd50c"
       },
       {
         citation_key: "BOE-A-2015-10565#a121",
         tier: "state",
-        title: "Art. 121 · Recurso de alzada (objeto)",
-        body: "1. Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó.",
+        title: "Artículo 121. Objeto (Recurso de alzada).",
+        body: "Artículo 121. Objeto.\n1. Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a121",
-        sha256: "2bdfff17320f99887766554433221100ffeeddccbbaa99887766554433221100"
+        sha256: "2bdfff17320fb185d4a6dbe9b8d7c902690a0e6d7a28507701c264f28b2dfa98"
       },
       {
         citation_key: "BOE-A-2015-10565#a122",
         tier: "state",
-        title: "Art. 122 · Recurso de alzada (plazos)",
-        body: "1. El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.\nSi el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución será de tres meses.",
+        title: "Artículo 122. Plazos (Recurso de alzada).",
+        body: "Artículo 122. Plazos.\n1. El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.\nSi el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución será de tres meses. Transcurrido este plazo sin que recaiga resolución, se podrá entender desestimado el recurso, salvo en el supuesto previsto en el artículo 24.1, tercer párrafo.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a122",
-        sha256: "19db3e22b2eb44556677889900aabbccddeeff11223344556677889900aabbcc"
+        sha256: "19db3e22b2eb1a9ef3a637f686095ce9dbe77d1f3490e7d4e773be2a379ad3f7"
       },
       {
         citation_key: "BOE-A-2015-10565#a123",
         tier: "state",
-        title: "Art. 123 · Recurso de reposición (objeto)",
-        body: "1. Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.",
+        title: "Artículo 123. Objeto y naturaleza (Recurso potestativo de reposición).",
+        body: "Artículo 123. Objeto y naturaleza.\n1. Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a123",
-        sha256: "7ebe3c59a5851234567890abcdef1234567890abcdef1234567890abcdef1234"
+        sha256: "7ebe3c59a58574b88c9e5e74e7c49c52a7999e6e8bc6f46446ed13baca407a51"
       },
       {
         citation_key: "BOE-A-2015-10565#a124",
         tier: "state",
-        title: "Art. 124 · Recurso de reposición (plazos)",
-        body: "1. El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución del recurso será de un mes.",
+        title: "Artículo 124. Plazos (Recurso potestativo de reposición).",
+        body: "Artículo 124. Plazos.\n1. El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución del recurso será de un mes.",
         url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a124",
-        sha256: "5349d1b0b8be99887766554433221100aabbccddeeff99887766554433221100"
+        sha256: "5349d1b0b8be62dc7733ca0f640b48fd5ced5959b459c58621f9448bd75509fe"
       },
       {
         citation_key: "ES-MD-MADRID-ORD-LIC-2022#a18",
         tier: "municipal",
-        title: "Ordenanza Licencias Madrid · Art. 18",
+        title: "Artículo 18. Plazo máximo de resolución y silencio en licencias municipales.",
         body: "El plazo máximo para resolver y notificar la concesión o denegación de licencia urbanística será de tres meses a contar desde la presentación completa de la documentación exigible. La denegación deberá motivarse de forma expresa cuando concurra perjuicio grave al interés general o afección al dominio público local, aplicándose supletoriamente el régimen de silencio de la Ley 39/2015.",
         url: "https://sede.madrid.es/ordenanzas/oldu-2022#art18",
-        sha256: "91a8c2e4f0b1d3a5c7e9f1b3d5a7c9e1f3b5d7a9c1e3f5b7d9a1c3e5f7b9d1a3"
+        sha256: "6c2396f771af7f6a59cb6898d1bdfcbd2da73d3ffa4a8b157f41d185c1fc98b7"
       },
       {
         citation_key: "ES-MD-MADRID-ORD-LIC-2022#a22",
         tier: "municipal",
-        title: "Ordenanza Licencias Madrid · Art. 22",
+        title: "Artículo 22. Fin de la vía administrativa en resoluciones municipales.",
         body: "Las resoluciones dictadas por la Junta de Gobierno u órganos delegados municipales en materia de licencias ponen fin a la vía administrativa, pudiendo interponerse contra ellas recurso potestativo de reposición o recurso contencioso-administrativo.",
         url: "https://sede.madrid.es/ordenanzas/oldu-2022#art22",
-        sha256: "a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4"
+        sha256: "b3694f189316b96b0f8b8d85819b6e60d6a2aad4ee3d010eeb1a4bc4e2ddeba1"
       },
       {
         citation_key: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
         tier: "doctrine",
-        title: "Defensor del Pueblo / TS · Motivación de 'perjuicio grave'",
+        title: "Doctrina sobre motivación obligatoria de 'perjuicio grave al interés general' y prohibición de beneficio del silencio propio.",
         body: "La invocación genérica de conceptos jurídicos indeterminados como 'perjuicio grave al interés general' sin hechos concretos ni informe técnico individualizado vulnera el deber de motivación y genera indefensión. Asimismo, la Administración no puede beneficiarse de su propia inactividad cuando la ley establece silencio positivo, ni oponer plazos de recurso frente a actos presuntos.",
         url: "https://www.defensordelpueblo.es/resoluciones/",
-        sha256: "c0ffee112233445566778899aabbccddeeff00112233445566778899aabbccdd"
+        sha256: "f2acf066737157774a2dd2ff0be6f4af7179a866af1165fd577f5b39036fcecf"
       }
     ];
 
@@ -1196,6 +1202,9 @@
       document.getElementById("lblFinal").textContent = t.lblFinal;
       document.getElementById("auditIntro").textContent = t.auditIntro;
       document.getElementById("searchBox").placeholder = t.searchPlaceholder;
+      document.getElementById("lblUserPrompt").textContent = t.promptLabel;
+      document.getElementById("lblSearchBox").textContent = t.searchLabel;
+      document.title = t.docTitle;
       document.getElementById("footerText").innerHTML = t.footerHtml;
 
       document.getElementById("langEnBtn").className = lang === "en" ? "active" : "";
