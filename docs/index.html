@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>isonoma — Citizen Legal Guide</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --bg-subtle: #eef0f4;
+      --surface: #ffffff;
+      --ink: #111827;
+      --ink-muted: #4b5563;
+      --ink-faint: #6b7280;
+      --border: rgba(17, 24, 39, 0.09);
+      --border-strong: rgba(17, 24, 39, 0.16);
+      --shadow-sm: 0 1px 2px rgba(17, 24, 39, 0.04);
+      --shadow-md: 0 4px 16px rgba(17, 24, 39, 0.05), 0 1px 3px rgba(17, 24, 39, 0.03);
+      --accent: #1e40af;
+      --accent-hover: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --accent-ring: rgba(30, 64, 175, 0.14);
+      --ok: #047857;
+      --ok-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --drift: #b91c1c;
+      --drift-soft: #fef2f2;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --serif: "Iowan Old Style", Georgia, serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0c0e12;
+      --bg-subtle: #151921;
+      --surface: #13161d;
+      --ink: #f3f4f6;
+      --ink-muted: #9ca3af;
+      --ink-faint: #6b7280;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.35);
+      --accent: #60a5fa;
+      --accent-hover: #93c5fd;
+      --accent-soft: rgba(59, 130, 246, 0.12);
+      --accent-ring: rgba(96, 165, 250, 0.2);
+      --ok: #34d399;
+      --ok-soft: rgba(16, 185, 129, 0.12);
+      --warn: #fbbf24;
+      --warn-soft: rgba(245, 158, 11, 0.12);
+      --drift: #f87171;
+      --drift-soft: rgba(239, 68, 68, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 15px;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+
+    code {
+      font-family: var(--mono);
+      font-size: 0.84em;
+    }
+
+    .wrap {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Header */
+    header.masthead {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .masthead-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.85rem 0 0.45rem;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.65rem;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+      white-space: nowrap;
+    }
+
+    .masthead-tools {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 0.42rem 0.8rem;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+
+    button:hover { background: var(--bg-subtle); }
+
+    button:focus-visible,
+    textarea:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    button.primary-btn {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0.52rem 1.15rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    button.primary-btn:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    [data-theme="dark"] button.primary-btn { color: #0c0e12; }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      padding: 2px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .lang-switch button {
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      padding: 0.25rem 0.55rem;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+
+    .lang-switch button.active {
+      background: var(--surface);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .view-nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .view-tab {
+      border: none;
+      background: transparent;
+      border-radius: 0;
+      padding: 0.6rem 0.1rem;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      border-bottom: 2px solid transparent;
+    }
+
+    .view-tab:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .view-tab.active {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--accent);
+    }
+
+    /* Citizen Guide */
+    .citizen-shell {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.25rem 0 3rem;
+    }
+
+    .intake-heading {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin: 0 0 0.4rem;
+    }
+
+    .intake-sub {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .prompt-form {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      box-shadow: var(--shadow-md);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .prompt-form:focus-within {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-md);
+    }
+
+    .prompt-textarea {
+      width: 100%;
+      min-height: 82px;
+      border: none;
+      resize: vertical;
+      font-family: inherit;
+      font-size: 0.96rem;
+      line-height: 1.55;
+      background: transparent;
+      color: var(--ink);
+      padding: 0;
+    }
+
+    .prompt-textarea:focus-visible { outline: none; }
+
+    .prompt-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .examples-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--ink-faint);
+    }
+
+    .example-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .example-chip:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    /* Disambiguation */
+    .clarify-panel {
+      margin-top: 1.75rem;
+      padding: 1rem 1.2rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .clarify-title {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      font-weight: 600;
+      margin: 0 0 0.7rem;
+    }
+
+    .facts-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .facts-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+    }
+
+    .facts-row input[type="checkbox"] {
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* Verdict card */
+    .verdict-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+
+    .verdict-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.22rem 0.6rem;
+      border-radius: 6px;
+      margin-bottom: 0.65rem;
+    }
+
+    .verdict-pill.tone-ok { background: var(--ok-soft); color: var(--ok); }
+    .verdict-pill.tone-warn { background: var(--warn-soft); color: var(--warn); }
+
+    .verdict-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .verdict-title {
+      font-size: 1.38rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 0 0 0.5rem;
+    }
+
+    .verdict-summary {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      margin: 0 0 1.25rem;
+    }
+
+    .mini-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      padding: 0.85rem;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      margin-bottom: 1.35rem;
+    }
+
+    .mini-node { font-size: 0.83rem; }
+    .mini-node small {
+      display: block;
+      font-size: 0.7rem;
+      color: var(--ink-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+    .mini-node strong { font-weight: 600; }
+
+    .action-cols {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 680px) {
+      .action-cols { grid-template-columns: 1.25fr 0.75fr; }
+    }
+
+    .action-cols h3 {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-faint);
+      margin: 0 0 0.55rem;
+    }
+
+    .action-list {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .action-list li { margin-bottom: 0.4rem; }
+
+    .deadline-callout {
+      background: var(--accent-soft);
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.85rem 1rem;
+      font-size: 0.87rem;
+    }
+
+    .plain-tip {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--warn-soft);
+      font-size: 0.85rem;
+    }
+
+    .drift-alert {
+      margin-top: 1rem;
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      background: var(--drift-soft);
+      color: var(--drift);
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+
+    .verify-footer {
+      margin-top: 1.25rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    /* Legal Audit View */
+    .audit-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1.25rem 0 1rem;
+    }
+
+    .audit-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    @media (min-width: 820px) {
+      .audit-grid { grid-template-columns: 0.9fr 1.1fr; align-items: start; }
+    }
+
+    .filter-box {
+      width: 100%;
+      padding: 0.52rem 0.75rem;
+      margin-bottom: 1rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .tier-block {
+      margin-bottom: 1rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.65rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-name {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-faint);
+      padding: 0.25rem 0.45rem 0.45rem;
+      font-weight: 600;
+    }
+
+    .unit-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .unit-item button {
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      padding: 0.48rem 0.55rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .unit-item button:hover { background: var(--bg-subtle); }
+
+    .unit-item button.selected {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .u-key {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--ink-faint);
+      flex-shrink: 0;
+    }
+
+    .u-drift {
+      font-size: 0.72rem;
+      color: var(--drift);
+      font-weight: 600;
+      margin-left: 0.35rem;
+    }
+
+    .article-view {
+      padding: 1.25rem 1.35rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .article-view h3 {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+    }
+
+    .article-meta {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--ink-faint);
+      margin-bottom: 0.85rem;
+      word-break: break-all;
+    }
+
+    .article-body {
+      font-family: var(--serif);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-wrap;
+      padding: 0.9rem 1rem;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      margin: 0.75rem 0 1rem;
+    }
+
+    .edge-list {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+    }
+
+    .edge-list div { margin-top: 0.25rem; }
+
+    .diff-pre {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      background: var(--drift-soft);
+      color: var(--drift);
+      padding: 0.75rem;
+      white-space: pre-wrap;
+      margin: 0.75rem 0;
+      border-radius: 8px;
+    }
+
+    button.drift-on {
+      background: var(--drift-soft);
+      border-color: var(--drift);
+      color: var(--drift);
+      font-weight: 600;
+    }
+
+    .hidden { display: none; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.25rem 0 2rem;
+      font-size: 0.8rem;
+      color: var(--ink-faint);
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="wrap">
+      <div class="masthead-row">
+        <div class="brand-block">
+          <span class="brand-title">isonoma</span>
+          <span id="brandSub" class="brand-sub"></span>
+        </div>
+        <div class="masthead-tools">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button id="langEnBtn" type="button">EN</button>
+            <button id="langEsBtn" type="button">ES</button>
+          </div>
+          <button id="themeBtn" type="button" style="min-width:4.4rem;"></button>
+          <a href="https://github.com/JCarrascoF/isonoma" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+      </div>
+
+      <nav class="view-nav" aria-label="View mode">
+        <button id="tabCitizen" type="button" class="view-tab active"></button>
+        <button id="tabAudit" type="button" class="view-tab"></button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- VIEW 1: CITIZEN GUIDE -->
+    <div id="citizenView">
+      <section class="citizen-shell">
+        <h1 id="intakeHeading" class="intake-heading"></h1>
+        <p id="intakeSub" class="intake-sub"></p>
+
+        <form id="intakeForm" class="prompt-form">
+          <label for="userPrompt" style="position:absolute;left:-9999px;">Describe your situation</label>
+          <textarea id="userPrompt" class="prompt-textarea"></textarea>
+          <div class="prompt-actions">
+            <span id="privacyNote" style="font-size:0.78rem;color:var(--ink-faint);"></span>
+            <button id="analyzeBtn" type="submit" class="primary-btn"></button>
+          </div>
+        </form>
+
+        <div id="examplesRow" class="examples-row"></div>
+
+        <div id="resultArea" class="hidden" aria-live="polite">
+          <div class="clarify-panel">
+            <div id="clarifyTitle" class="clarify-title"></div>
+            <div class="facts-row">
+              <label><input id="chkFiled" type="checkbox" checked /> <span id="lblFiled"></span></label>
+              <label id="wrapReply"><input id="chkReply" type="checkbox" /> <span id="lblReply"></span></label>
+              <label id="wrapDomain"><input id="chkDomain" type="checkbox" /> <span id="lblDomain"></span></label>
+              <label id="wrapFinal"><input id="chkFinal" type="checkbox" checked /> <span id="lblFinal"></span></label>
+            </div>
+          </div>
+
+          <div id="verdictContainer"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VIEW 2: LEGAL BASIS & GRAPH AUDIT -->
+    <div id="auditView" class="hidden">
+      <div class="audit-bar">
+        <div>
+          <strong id="auditIntro" style="font-size:0.92rem;"></strong>
+          <span id="statusText" style="font-size:0.82rem;margin-left:0.65rem;"></span>
+        </div>
+        <button id="driftBtn" type="button" style="min-width:9.5rem;"></button>
+      </div>
+
+      <div class="audit-grid">
+        <div>
+          <label for="searchBox" style="position:absolute;left:-9999px;">Filter normative units</label>
+          <input id="searchBox" class="filter-box" type="search" />
+          <div id="tree"></div>
+        </div>
+        <div id="reader" class="article-view" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div id="footerText" class="wrap"></div>
+  </footer>
+
+  <script>
+    const I18N = {
+      en: {
+        brandSub: "Citizen Legal Guide · Seed PoC",
+        tabCitizen: "Citizen guide",
+        tabAudit: "Verify legal basis & graph",
+        themeDark: "Dark",
+        themeLight: "Light",
+        intakeHeading: "Tell us briefly what happened",
+        intakeSub: "Write in your own words—no legal jargon needed. We will ask 2–3 quick questions to confirm your exact situation.",
+        promptPlaceholder: "Example: I applied for a municipal permit 4 months ago and the City Council hasn't replied yet...",
+        privacyNote: "Local browser demo · Nothing is sent to external servers",
+        analyzeBtn: "Find my next step",
+        examplesLabel: "Try an example:",
+        clarifyTitle: "Confirm these details to narrow down your path",
+        lblFiled: "I already filed a written request with receipt",
+        lblReply: "I received a written reply",
+        lblDomain: "Involves public space / petition",
+        lblFinal: "Main municipal body (ends admin way)",
+        yourSituation: "Your situation",
+        whatToDo: "What you can do today",
+        keyDeadline: "Key deadline",
+        verifyPrompt: "Every point above is anchored to official Spanish law & open doctrine.",
+        verifyBtn: "Inspect exact legal articles →",
+        auditIntro: "Open Legal Graph Pack (BOE · Madrid · Doctrine)",
+        statusOk: "SHA-256 verified · 0 reforms",
+        statusDrift: "1 reform detected (Art. 24)",
+        driftStart: "Simulate BOE reform",
+        driftReset: "Reset reform",
+        searchPlaceholder: "Filter articles (e.g. silencio, perjuicio, alzada)...",
+        tiers: {
+          state: "State Law · Ley 39/2015 (BOE XML)",
+          municipal: "Municipal Ordinance · Madrid",
+          doctrine: "Open Doctrine · Ombudsman / Supreme Court"
+        },
+        officialSource: "Official source",
+        edgesTitle: "Typed graph edges",
+        driftMismatch: "SHA-256 mismatch (check_drift.py)",
+        driftCitizenAlert: "Notice: A base statute for this result (Art. 24 Ley 39/2015) was recently flagged as reformed by SHA-256 check and awaits human re-audit.",
+        footerHtml: "Seed PoC for Mozilla Fellowship 2027–2028 · Powered by <code>sample_admin_pack.sqlite</code> &amp; audited declarative workflows · MIT License"
+      },
+      es: {
+        brandSub: "Guía Legal Ciudadana · PoC Semilla",
+        tabCitizen: "Guía ciudadana",
+        tabAudit: "Verificar base legal y grafo",
+        themeDark: "Oscuro",
+        themeLight: "Claro",
+        intakeHeading: "Cuéntanos brevemente qué te pasa",
+        intakeSub: "Explícalo con tus propias palabras, sin tecnicismos. Después te haremos 2–3 preguntas rápidas para situar tu caso.",
+        promptPlaceholder: "Ej.: Presenté una solicitud en el Ayuntamiento hace 4 meses y nadie me ha contestado todavía...",
+        privacyNote: "Demo local en tu navegador · No se envía nada fuera",
+        analyzeBtn: "Ver qué puedo hacer",
+        examplesLabel: "Prueba un ejemplo:",
+        clarifyTitle: "Confirma estos datos para ajustar tu ruta",
+        lblFiled: "Ya presenté un escrito con justificante de registro",
+        lblReply: "He recibido respuesta por escrito",
+        lblDomain: "Afecta a vía pública o petición",
+        lblFinal: "Órgano municipal principal (agota vía)",
+        yourSituation: "Tu situación",
+        whatToDo: "Qué puedes hacer hoy",
+        keyDeadline: "Plazo clave",
+        verifyPrompt: "Cada punto anterior está anclado a normativa oficial y doctrina pública.",
+        verifyBtn: "Ver artículos exactos del BOE →",
+        auditIntro: "Paquete Normativo Abierto (BOE · Madrid · Doctrina)",
+        statusOk: "SHA-256 verificado · 0 reformas",
+        statusDrift: "1 reforma detectada (Art. 24)",
+        driftStart: "Simular reforma BOE",
+        driftReset: "Restaurar reforma",
+        searchPlaceholder: "Filtrar artículos (ej. silencio, perjuicio, alzada)...",
+        tiers: {
+          state: "Normativa Estatal · Ley 39/2015 (BOE XML)",
+          municipal: "Ordenanza Municipal · Madrid",
+          doctrine: "Doctrina Pública · Defensor del Pueblo / TS"
+        },
+        officialSource: "Fuente oficial",
+        edgesTitle: "Aristas tipadas del grafo",
+        driftMismatch: "Discrepancia SHA-256 (check_drift.py)",
+        driftCitizenAlert: "Aviso: Un artículo base de este resultado (Art. 24 Ley 39/2015) ha cambiado recientemente según el control SHA-256 y está pendiente de revisión.",
+        footerHtml: "PoC Semilla para Mozilla Fellowship 2027–2028 · Respaldado por <code>sample_admin_pack.sqlite</code> y flujos declarativos auditados · Licencia MIT"
+      }
+    };
+
+    const EXAMPLES = [
+      {
+        en: { label: "Haven't filed yet", text: "I want to ask the City Council for a permit, I haven't filed anything yet." },
+        es: { label: "Aún no he presentado nada", text: "Quiero pedir una licencia al Ayuntamiento pero todavía no he presentado ningún escrito." }
+      },
+      {
+        en: { label: "No reply for months", text: "I filed a request 4 months ago and the City Council hasn't replied." },
+        es: { label: "Llevo meses sin respuesta", text: "Presenté una solicitud hace 4 meses en el Ayuntamiento y no me contestan." }
+      },
+      {
+        en: { label: "Denied with vague reasons", text: "They rejected my permit citing 'serious harm to public interest' without explaining why." },
+        es: { label: "Denegación sin explicar", text: "Me han denegado el permiso alegando 'perjuicio grave al interés general' sin dar hechos concretos." }
+      }
+    ];
+
+    const OUTCOMES = {
+      not_filed_yet: {
+        tone: "tone-ok",
+        cite: "BOE-A-2015-10565#a21",
+        en: {
+          badge: "Step 0 · Before filing",
+          verdict: "File your request with an official timestamped receipt",
+          summary: "Until a written request is officially registered, the administration has no legal duty to respond and no deadline clock starts.",
+          steps: [
+            { label: "Now", text: "Prepare clear written request" },
+            { label: "Register", text: "Get timestamped receipt" },
+            { label: "Clock starts", text: "3-month legal window begins" }
+          ],
+          actions: [
+            "Write a short, clear request stating what you ask for and your contact details.",
+            "Attach the documents required by the municipal ordinance.",
+            "Submit it via the electronic office (sede electrónica) or in person and keep the official receipt."
+          ],
+          deadline: "Once registered, the administration has up to 3 months to reply."
+        },
+        es: {
+          badge: "Paso 0 · Antes de empezar",
+          verdict: "Presenta primero tu solicitud con registro oficial",
+          summary: "Mientras no exista una solicitud registrada por escrito, la Administración no está obligada a resolver ni empieza a correr ningún plazo legal.",
+          steps: [
+            { label: "Ahora", text: "Prepara un escrito claro" },
+            { label: "Registro", text: "Obtén justificante con fecha" },
+            { label: "Reloj legal", text: "Empieza el plazo de 3 meses" }
+          ],
+          actions: [
+            "Redacta un escrito breve explicando qué solicitas y tus datos de notificación.",
+            "Adjunta la documentación técnica o anexos que pida la ordenanza.",
+            "Preséntalo por sede electrónica o registro presencial y guarda siempre el justificante."
+          ],
+          deadline: "Desde la fecha del registro oficial empezará a contar el plazo de 3 meses para que te respondan."
+        }
+      },
+      silence_pos: {
+        tone: "tone-ok",
+        cite: "BOE-A-2015-10565#a24",
+        en: {
+          badge: "Positive silence",
+          verdict: "Your request is deemed approved",
+          summary: "Because 3 months passed without an express reply in an ordinary procedure, the law treats your request as granted.",
+          steps: [
+            { label: "Step 1", text: "Filed with official receipt" },
+            { label: "Step 2", text: "3 months elapsed, no reply" },
+            { label: "Result", text: "Approved by positive silence" }
+          ],
+          actions: [
+            "Keep your timestamped registry receipt safe.",
+            "Submit a short written request asking for the Silence Certificate (certificado de acto presunto).",
+            "The administration can no longer deny it—only confirm it."
+          ],
+          deadline: "No expiration date to request the certificate while there is no express reply."
+        },
+        es: {
+          badge: "Silencio positivo",
+          verdict: "Tu solicitud se entiende aprobada",
+          summary: "Al haber pasado más de 3 meses sin respuesta en un procedimiento ordinario, la ley considera estimada tu petición.",
+          steps: [
+            { label: "Paso 1", text: "Presentaste con registro" },
+            { label: "Paso 2", text: "Pasaron 3 meses sin respuesta" },
+            { label: "Resultado", text: "Aprobada por silencio positivo" }
+          ],
+          actions: [
+            "Guarda tu justificante de registro de entrada con fecha y hora.",
+            "Presenta un escrito breve pidiendo el certificado acreditativo del silencio positivo.",
+            "La Administración ya no puede denegártelo por fondo, solo confirmarlo."
+          ],
+          deadline: "No tienes fecha límite para pedir el certificado mientras no haya resolución expresa."
+        }
+      },
+      reposicion_silence: {
+        tone: "tone-warn",
+        cite: "BOE-A-2015-10565#a24",
+        en: {
+          badge: "Negative silence · Appeal open",
+          verdict: "Deemed denial — you can appeal with no 1-month limit",
+          summary: "Requests affecting public space or petition rights have negative silence. You can file an optional Reconsideration Appeal (Reposición) or go straight to court.",
+          steps: [
+            { label: "Step 1", text: "Filed with official receipt" },
+            { label: "Step 2", text: "Public domain → negative silence" },
+            { label: "Action", text: "Optional Reposición appeal" }
+          ],
+          actions: [
+            "Prepare a Reposición appeal addressed to the same municipal body.",
+            "Attach your original filing receipt showing more than 3 months have passed.",
+            "They have 1 month to answer the appeal."
+          ],
+          deadline: "Open-ended: the strict 1-month deadline does NOT apply to administrative silence."
+        },
+        es: {
+          badge: "Silencio negativo · Recurso abierto",
+          verdict: "Desestimación por silencio — puedes recurrir sin límite de 1 mes",
+          summary: "Cuando afecta a vía pública o derecho de petición, el silencio es negativo para permitirte recurrir mediante Recurso de Reposición (o ir al juzgado).",
+          steps: [
+            { label: "Paso 1", text: "Presentaste con registro" },
+            { label: "Paso 2", text: "Dominio público → silencio negativo" },
+            { label: "Vía", text: "Recurso de Reposición (opcional)" }
+          ],
+          actions: [
+            "Prepara un recurso potestativo de reposición ante el mismo órgano municipal.",
+            "Adjunta tu justificante inicial demostrando que pasaron más de 3 meses.",
+            "Tienen 1 mes para resolver tu recurso."
+          ],
+          deadline: "Sin límite de 1 mes: el plazo estricto NO corre mientras no te notifiquen por escrito."
+        }
+      },
+      alzada_silence: {
+        tone: "tone-warn",
+        cite: "BOE-A-2015-10565#a122",
+        en: {
+          badge: "Negative silence · Hierarchical appeal",
+          verdict: "Deemed denial — file a Hierarchical Appeal (Alzada)",
+          summary: "Because the body has a hierarchical superior and involves public domain, silence is negative. You must file an Alzada appeal before going to court.",
+          steps: [
+            { label: "Step 1", text: "Filed with official receipt" },
+            { label: "Step 2", text: "Public domain → negative silence" },
+            { label: "Action", text: "Mandatory Alzada appeal" }
+          ],
+          actions: [
+            "Address an Alzada appeal to the hierarchical superior of the agency.",
+            "Attach your initial filing receipt (> 3 months old).",
+            "The superior has 3 months to resolve."
+          ],
+          deadline: "Open-ended: no 1-month limit applies because there was no written reply."
+        },
+        es: {
+          badge: "Silencio negativo · Alzada",
+          verdict: "Desestimación por silencio — presenta Recurso de Alzada",
+          summary: "Al depender de un superior jerárquico y afectar a dominio público, el silencio es negativo. El recurso de alzada es obligatorio antes de ir al juzgado.",
+          steps: [
+            { label: "Paso 1", text: "Presentaste con registro" },
+            { label: "Paso 2", text: "Dominio público → silencio negativo" },
+            { label: "Vía", text: "Recurso de Alzada (obligatorio)" }
+          ],
+          actions: [
+            "Dirige un recurso de alzada al superior jerárquico del organismo.",
+            "Adjunta el justificante de presentación inicial (> 3 meses).",
+            "El superior tiene 3 meses para resolver."
+          ],
+          deadline: "Sin límite de 1 mes: al no haber respuesta escrita, puedes recurrir en cualquier momento."
+        }
+      },
+      reposicion_express: {
+        tone: "tone-warn",
+        cite: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
+        en: {
+          badge: "Express denial · 1-month window",
+          verdict: "Written denial — challengeable within 1 month (Reposición)",
+          summary: "You can file an optional Reconsideration Appeal (Reposición) before the same municipal body, or go directly to administrative court.",
+          steps: [
+            { label: "Step 1", text: "Written denial received" },
+            { label: "Step 2", text: "Check if facts are concrete" },
+            { label: "Action", text: "Reposición (1 month)" }
+          ],
+          actions: [
+            "Save the notification envelope or electronic download receipt (starts the clock).",
+            "File a Reposición appeal pointing out missing technical facts or motivation.",
+            "The city must answer within 1 month."
+          ],
+          deadline: "Strict 1 month from the day after you received the official notice.",
+          tip: "Good to know: Public doctrine (Ombudsman & Supreme Court) says vague excuses like 'serious harm to public interest' without concrete technical facts are void."
+        },
+        es: {
+          badge: "Denegación expresa · Plazo 1 mes",
+          verdict: "Denegación por escrito — recurrible en 1 mes (Reposición)",
+          summary: "Puedes presentar un Recurso de Reposición ante el mismo órgano municipal (opcional antes de ir al juzgado).",
+          steps: [
+            { label: "Paso 1", text: "Resolución escrita recibida" },
+            { label: "Paso 2", text: "Revisar si dan hechos concretos" },
+            { label: "Vía", text: "Reposición (1 mes)" }
+          ],
+          actions: [
+            "Guarda el acuse de recibo o descarga en sede electrónica (marca el inicio del plazo).",
+            "Presenta recurso de reposición señalando la falta de hechos concretos o informe técnico.",
+            "El Ayuntamiento tiene 1 mes para contestar."
+          ],
+          deadline: "Plazo estricto de 1 mes desde el día siguiente a la notificación oficial.",
+          tip: "Dato clave: La doctrina del Defensor del Pueblo y del Supremo establece que usar excusas genéricas como 'perjuicio grave' sin informe técnico individualizado es anulable."
+        }
+      },
+      alzada_express: {
+        tone: "tone-warn",
+        cite: "BOE-A-2015-10565#a121",
+        en: {
+          badge: "Express denial · 1-month window",
+          verdict: "Written denial — file a Hierarchical Appeal (Alzada) in 1 month",
+          summary: "Because the deciding body has a hierarchical superior, you must file an Alzada appeal before going to court.",
+          steps: [
+            { label: "Step 1", text: "Written denial received" },
+            { label: "Step 2", text: "Body has a superior" },
+            { label: "Action", text: "Alzada appeal (1 month)" }
+          ],
+          actions: [
+            "Save the official notification date.",
+            "File an Alzada appeal addressed to the hierarchical superior.",
+            "The superior has 3 months to decide."
+          ],
+          deadline: "Strict 1 month from the day after you received the official notice.",
+          tip: "Good to know: Generic reasons like 'serious harm to public interest' without concrete facts can be annulled."
+        },
+        es: {
+          badge: "Denegación expresa · Plazo 1 mes",
+          verdict: "Denegación por escrito — presenta Recurso de Alzada en 1 mes",
+          summary: "Como el organismo depende de un superior jerárquico, el recurso de alzada es obligatorio antes de acudir al juzgado.",
+          steps: [
+            { label: "Paso 1", text: "Resolución escrita recibida" },
+            { label: "Paso 2", text: "Tiene superior jerárquico" },
+            { label: "Vía", text: "Recurso de Alzada (1 mes)" }
+          ],
+          actions: [
+            "Conserva la fecha exacta de notificación oficial.",
+            "Presenta recurso de alzada dirigido al órgano superior jerárquico.",
+            "El superior tiene 3 meses para resolver."
+          ],
+          deadline: "Plazo estricto de 1 mes desde el día siguiente a la notificación oficial.",
+          tip: "Dato clave: Una denegación con fórmulas genéricas como 'perjuicio grave' sin hechos concretos es anulable."
+        }
+      }
+    };
+
+    const UNITS = [
+      {
+        citation_key: "BOE-A-2015-10565#a21",
+        tier: "state",
+        title: "Art. 21 · Obligación de resolver",
+        body: "1. La Administración está obligada a dictar resolución expresa y a notificarla en todos los procedimientos cualquiera que sea su forma de iniciación.\n2. El plazo máximo en el que debe notificarse la resolución expresa será el fijado por la norma reguladora del correspondiente procedimiento. Este plazo no podrá exceder de seis meses salvo que una norma con rango de Ley establezca uno mayor o así venga previsto en el Derecho de la Unión Europea.\n3. Cuando las normas reguladoras de los procedimientos no fijen el plazo máximo, éste será de tres meses.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a21",
+        sha256: "65a1db28c0d8e4e18f74f82e3d0b5e42c1a9f6e8d2c3b4a59687766554433221"
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a24",
+        tier: "state",
+        title: "Art. 24 · Silencio administrativo",
+        body: "1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo.\nTendrá efecto desestimatorio el silencio en los procedimientos relativos al ejercicio del derecho de petición, a que se refiere el artículo 29 de la Constitución, aquellos cuya estimación tuviera como consecuencia que se transfirieran al solicitante o a terceros facultades relativas al dominio público o al servicio público, impliquen el ejercicio de actividades que puedan dañar el medio ambiente y en los procedimientos de responsabilidad patrimonial de las Administraciones Públicas.\nEl sentido del silencio también será desestimatorio en los procedimientos de impugnación de actos y disposiciones y en los de revisión de oficio iniciados a solicitud de los interesados.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a24",
+        sha256: "baddb7062eb7c4d5e6f7a8b9c0d1e2f3a4b5c6d7e8f90123456789abcdef0123",
+        drifted_sha256: "4d999c3d58ef11223344556677889900aabbccddeeff00112233445566778899",
+        diff: "- ...legitima al interesado o interesados para entenderla estimada por silencio administrativo.\n+ ...legitima al interesado o interesados para entenderla estimada por silencio administrativo, debiendo expedirse certificado acreditativo del silencio en el plazo de diez días hábiles desde su solicitud."
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a112",
+        tier: "state",
+        title: "Art. 112 · Objeto y clases de recursos",
+        body: "1. Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a112",
+        sha256: "03cd985422e9a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718293a"
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a121",
+        tier: "state",
+        title: "Art. 121 · Recurso de alzada (objeto)",
+        body: "1. Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a121",
+        sha256: "2bdfff17320f99887766554433221100ffeeddccbbaa99887766554433221100"
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a122",
+        tier: "state",
+        title: "Art. 122 · Recurso de alzada (plazos)",
+        body: "1. El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.\nSi el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución será de tres meses.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a122",
+        sha256: "19db3e22b2eb44556677889900aabbccddeeff11223344556677889900aabbcc"
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a123",
+        tier: "state",
+        title: "Art. 123 · Recurso de reposición (objeto)",
+        body: "1. Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a123",
+        sha256: "7ebe3c59a5851234567890abcdef1234567890abcdef1234567890abcdef1234"
+      },
+      {
+        citation_key: "BOE-A-2015-10565#a124",
+        tier: "state",
+        title: "Art. 124 · Recurso de reposición (plazos)",
+        body: "1. El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.\n2. El plazo máximo para dictar y notificar la resolución del recurso será de un mes.",
+        url: "https://www.boe.es/eli/es/l/2015/10/01/39/con#a124",
+        sha256: "5349d1b0b8be99887766554433221100aabbccddeeff99887766554433221100"
+      },
+      {
+        citation_key: "ES-MD-MADRID-ORD-LIC-2022#a18",
+        tier: "municipal",
+        title: "Ordenanza Licencias Madrid · Art. 18",
+        body: "El plazo máximo para resolver y notificar la concesión o denegación de licencia urbanística será de tres meses a contar desde la presentación completa de la documentación exigible. La denegación deberá motivarse de forma expresa cuando concurra perjuicio grave al interés general o afección al dominio público local, aplicándose supletoriamente el régimen de silencio de la Ley 39/2015.",
+        url: "https://sede.madrid.es/ordenanzas/oldu-2022#art18",
+        sha256: "91a8c2e4f0b1d3a5c7e9f1b3d5a7c9e1f3b5d7a9c1e3f5b7d9a1c3e5f7b9d1a3"
+      },
+      {
+        citation_key: "ES-MD-MADRID-ORD-LIC-2022#a22",
+        tier: "municipal",
+        title: "Ordenanza Licencias Madrid · Art. 22",
+        body: "Las resoluciones dictadas por la Junta de Gobierno u órganos delegados municipales en materia de licencias ponen fin a la vía administrativa, pudiendo interponerse contra ellas recurso potestativo de reposición o recurso contencioso-administrativo.",
+        url: "https://sede.madrid.es/ordenanzas/oldu-2022#art22",
+        sha256: "a2b4c6d8e0f2a4b6c8d0e2f4a6b8c0d2e4f6a8b0c2d4e6f8a0b2c4d6e8f0a2b4"
+      },
+      {
+        citation_key: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
+        tier: "doctrine",
+        title: "Defensor del Pueblo / TS · Motivación de 'perjuicio grave'",
+        body: "La invocación genérica de conceptos jurídicos indeterminados como 'perjuicio grave al interés general' sin hechos concretos ni informe técnico individualizado vulnera el deber de motivación y genera indefensión. Asimismo, la Administración no puede beneficiarse de su propia inactividad cuando la ley establece silencio positivo, ni oponer plazos de recurso frente a actos presuntos.",
+        url: "https://www.defensordelpueblo.es/resoluciones/",
+        sha256: "c0ffee112233445566778899aabbccddeeff00112233445566778899aabbccdd"
+      }
+    ];
+
+    const EDGES = [
+      { from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a21", rel: "implements", conf: "assisted_audited" },
+      { from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "assisted_audited" },
+      { from: "ES-MD-MADRID-ORD-LIC-2022#a22", to: "BOE-A-2015-10565#a123", rel: "implements", conf: "assisted_audited" },
+      { from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "ES-MD-MADRID-ORD-LIC-2022#a18", rel: "interprets", conf: "assisted_audited" },
+      { from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "BOE-A-2015-10565#a24", rel: "interprets", conf: "assisted_audited" },
+      { from: "BOE-A-2015-10565#a24", to: "BOE-A-2015-10565#a21", rel: "cites", conf: "deterministic" },
+      { from: "BOE-A-2015-10565#a121", to: "BOE-A-2015-10565#a112", rel: "cites", conf: "deterministic" },
+      { from: "BOE-A-2015-10565#a122", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "deterministic" }
+    ];
+
+    let lang = "en";
+    let activeView = "citizen";
+    let hasSubmitted = false;
+    let selectedCite = "BOE-A-2015-10565#a24";
+    let driftOn = false;
+    let filterText = "";
+
+    const promptEl = document.getElementById("userPrompt");
+    const chkFiled = document.getElementById("chkFiled");
+    const chkReply = document.getElementById("chkReply");
+    const chkDomain = document.getElementById("chkDomain");
+    const chkFinal = document.getElementById("chkFinal");
+
+    function inferFactsFromText(raw) {
+      const s = raw.toLowerCase();
+      const notFiled = /(no he presentado|todavía no|todavia no|aún no|aun no|haven't filed|not filed|want to ask|quiero pedir)/.test(s);
+      const hasReply = !notFiled && /(deneg|rechaz|contest|resoluci|notific|denied|rejected|replied|perjuicio|vague|harm)/.test(s);
+      const isPublic = /(terraza|vía pública|via publica|dominio público|dominio publico|acera|sidewalk|public space|petition|petición)/.test(s);
+      const isSubordinate = /(subordinad|dependiente|superior|alzada|hierarchical)/.test(s);
+
+      chkFiled.checked = !notFiled;
+      chkReply.checked = hasReply;
+      chkDomain.checked = isPublic;
+      chkFinal.checked = !isSubordinate;
+    }
+
+    function resolveOutcomeKey() {
+      if (!chkFiled.checked) return "not_filed_yet";
+      const reply = chkReply.checked;
+      const domain = chkDomain.checked;
+      const finalBody = chkFinal.checked;
+      if (!reply) {
+        if (!domain) return "silence_pos";
+        return finalBody ? "reposicion_silence" : "alzada_silence";
+      }
+      return finalBody ? "reposicion_express" : "alzada_express";
+    }
+
+    function renderStatic() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("brandSub").textContent = t.brandSub;
+      document.getElementById("tabCitizen").textContent = t.tabCitizen;
+      document.getElementById("tabAudit").textContent = t.tabAudit;
+      document.getElementById("intakeHeading").textContent = t.intakeHeading;
+      document.getElementById("intakeSub").textContent = t.intakeSub;
+      promptEl.placeholder = t.promptPlaceholder;
+      document.getElementById("privacyNote").textContent = t.privacyNote;
+      document.getElementById("analyzeBtn").textContent = t.analyzeBtn;
+      document.getElementById("clarifyTitle").textContent = t.clarifyTitle;
+      document.getElementById("lblFiled").textContent = t.lblFiled;
+      document.getElementById("lblReply").textContent = t.lblReply;
+      document.getElementById("lblDomain").textContent = t.lblDomain;
+      document.getElementById("lblFinal").textContent = t.lblFinal;
+      document.getElementById("auditIntro").textContent = t.auditIntro;
+      document.getElementById("searchBox").placeholder = t.searchPlaceholder;
+      document.getElementById("footerText").innerHTML = t.footerHtml;
+
+      document.getElementById("langEnBtn").className = lang === "en" ? "active" : "";
+      document.getElementById("langEsBtn").className = lang === "es" ? "active" : "";
+      document.getElementById("tabCitizen").className = "view-tab" + (activeView === "citizen" ? " active" : "");
+      document.getElementById("tabAudit").className = "view-tab" + (activeView === "audit" ? " active" : "");
+
+      document.getElementById("citizenView").className = activeView === "citizen" ? "" : "hidden";
+      document.getElementById("auditView").className = activeView === "audit" ? "" : "hidden";
+      document.getElementById("resultArea").className = hasSubmitted ? "" : "hidden";
+
+      const filed = chkFiled.checked;
+      document.getElementById("wrapReply").className = filed ? "" : "hidden";
+      document.getElementById("wrapDomain").className = filed ? "" : "hidden";
+      document.getElementById("wrapFinal").className = filed ? "" : "hidden";
+
+      const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+      document.getElementById("themeBtn").textContent = isDark ? t.themeLight : t.themeDark;
+
+      const status = document.getElementById("statusText");
+      const driftBtn = document.getElementById("driftBtn");
+      if (driftOn) {
+        status.textContent = t.statusDrift;
+        status.style.color = "var(--drift)";
+        driftBtn.className = "drift-on";
+        driftBtn.textContent = t.driftReset;
+      } else {
+        status.textContent = t.statusOk;
+        status.style.color = "var(--ok)";
+        driftBtn.className = "";
+        driftBtn.textContent = t.driftStart;
+      }
+    }
+
+    function renderExamples() {
+      const t = I18N[lang];
+      const row = document.getElementById("examplesRow");
+      row.innerHTML = `<span>${t.examplesLabel}</span>`;
+      EXAMPLES.forEach((ex) => {
+        const copy = ex[lang];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "example-chip";
+        btn.textContent = copy.label;
+        btn.addEventListener("click", () => {
+          promptEl.value = copy.text;
+          inferFactsFromText(copy.text);
+          hasSubmitted = true;
+          render();
+        });
+        row.appendChild(btn);
+      });
+    }
+
+    function renderVerdict() {
+      if (!hasSubmitted) return;
+      const t = I18N[lang];
+      const key = resolveOutcomeKey();
+      const out = OUTCOMES[key];
+      const copy = out[lang];
+
+      const stepsHtml = copy.steps
+        .map((s) => `<div class="mini-node"><small>${s.label}</small><strong>${s.text}</strong></div>`)
+        .join("");
+
+      const actionsHtml = copy.actions.map((a) => `<li>${a}</li>`).join("");
+      const tipHtml = copy.tip ? `<div class="plain-tip">${copy.tip}</div>` : "";
+      const driftHtml =
+        driftOn && out.cite === "BOE-A-2015-10565#a24"
+          ? `<div class="drift-alert">${t.driftCitizenAlert}</div>`
+          : "";
+
+      const el = document.getElementById("verdictContainer");
+      el.innerHTML = `
+        <article class="verdict-box">
+          <div class="verdict-pill ${out.tone}"><span class="verdict-dot"></span>${copy.badge}</div>
+          <h3 class="verdict-title">${copy.verdict}</h3>
+          <p class="verdict-summary">${copy.summary}</p>
+
+          <div class="mini-flow">${stepsHtml}</div>
+
+          <div class="action-cols">
+            <div>
+              <h3>${t.whatToDo}</h3>
+              <ul class="action-list">${actionsHtml}</ul>
+            </div>
+            <div>
+              <h3>${t.keyDeadline}</h3>
+              <div class="deadline-callout">${copy.deadline}</div>
+            </div>
+          </div>
+
+          ${tipHtml}
+          ${driftHtml}
+
+          <div class="verify-footer">
+            <span>${t.verifyPrompt}</span>
+            <button id="jumpAuditBtn" type="button">${t.verifyBtn}</button>
+          </div>
+        </article>
+      `;
+
+      document.getElementById("jumpAuditBtn").addEventListener("click", () => {
+        selectedCite = out.cite;
+        activeView = "audit";
+        render();
+      });
+    }
+
+    function renderTree() {
+      const t = I18N[lang];
+      const el = document.getElementById("tree");
+      const q = filterText.trim().toLowerCase();
+      const tiers = [
+        { key: "state", label: t.tiers.state },
+        { key: "municipal", label: t.tiers.municipal },
+        { key: "doctrine", label: t.tiers.doctrine }
+      ];
+      el.innerHTML = "";
+
+      tiers.forEach((tier) => {
+        const items = UNITS.filter(
+          (u) =>
+            u.tier === tier.key &&
+            (!q ||
+              u.title.toLowerCase().includes(q) ||
+              u.body.toLowerCase().includes(q) ||
+              u.citation_key.toLowerCase().includes(q))
+        );
+        if (!items.length) return;
+
+        const block = document.createElement("div");
+        block.className = "tier-block";
+        block.innerHTML = `<div class="tier-name">${tier.label}</div>`;
+        const ul = document.createElement("ul");
+        ul.className = "unit-list";
+
+        items.forEach((u) => {
+          const li = document.createElement("li");
+          li.className = "unit-item";
+          const isDrifted = driftOn && Boolean(u.drifted_sha256);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          if (u.citation_key === selectedCite) btn.className = "selected";
+          btn.innerHTML = `
+            <span>${u.title}${isDrifted ? '<span class="u-drift">[DRIFT]</span>' : ""}</span>
+            <span class="u-key">${u.citation_key}</span>
+          `;
+          btn.addEventListener("click", () => {
+            selectedCite = u.citation_key;
+            render();
+          });
+          li.appendChild(btn);
+          ul.appendChild(li);
+        });
+
+        block.appendChild(ul);
+        el.appendChild(block);
+      });
+    }
+
+    function renderReader() {
+      const t = I18N[lang];
+      const el = document.getElementById("reader");
+      const u = UNITS.find((x) => x.citation_key === selectedCite) || UNITS[0];
+      const isDrifted = driftOn && Boolean(u.drifted_sha256);
+      const edges = EDGES.filter((e) => e.from === u.citation_key || e.to === u.citation_key);
+
+      const diffHtml = isDrifted
+        ? `<div class="diff-pre">${t.driftMismatch}\nprevious: ${u.sha256}\nobserved: ${u.drifted_sha256}\n\n${u.diff}</div>`
+        : "";
+
+      const edgeHtml = edges
+        .map((e) =>
+          e.from === u.citation_key
+            ? `<div>&rarr; <strong>${e.rel}</strong> &rarr; <code>${e.to}</code> (${e.conf})</div>`
+            : `<div>&larr; <strong>${e.rel}</strong> &larr; <code>${e.from}</code> (${e.conf})</div>`
+        )
+        .join("");
+
+      el.innerHTML = `
+        <h3>${u.title}</h3>
+        <div class="article-meta">
+          ${u.citation_key} · <a href="${u.url}" target="_blank" rel="noopener noreferrer">${t.officialSource}</a><br/>
+          sha256: ${isDrifted ? u.drifted_sha256 : u.sha256}
+        </div>
+        <div class="article-body">${u.body}</div>
+        ${diffHtml}
+        <div class="edge-list">
+          <strong>${t.edgesTitle} (${edges.length})</strong>
+          ${edgeHtml}
+        </div>
+      `;
+    }
+
+    function render() {
+      renderStatic();
+      renderExamples();
+      renderVerdict();
+      renderTree();
+      renderReader();
+    }
+
+    document.getElementById("intakeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      inferFactsFromText(promptEl.value);
+      hasSubmitted = true;
+      render();
+    });
+
+    [chkFiled, chkReply, chkDomain, chkFinal].forEach((c) => c.addEventListener("change", render));
+    document.getElementById("tabCitizen").addEventListener("click", () => {
+      activeView = "citizen";
+      render();
+    });
+    document.getElementById("tabAudit").addEventListener("click", () => {
+      activeView = "audit";
+      render();
+    });
+    document.getElementById("searchBox").addEventListener("input", (e) => {
+      filterText = e.target.value;
+      renderTree();
+    });
+    document.getElementById("driftBtn").addEventListener("click", () => {
+      driftOn = !driftOn;
+      render();
+    });
+    document.getElementById("langEnBtn").addEventListener("click", () => {
+      lang = "en";
+      render();
+    });
+    document.getElementById("langEsBtn").addEventListener("click", () => {
+      lang = "es";
+      render();
+    });
+    document.getElementById("themeBtn").addEventListener("click", () => {
+      const html = document.documentElement;
+      const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      renderStatic();
+    });
+
+    render();
+  </script>
+</body>
+</html>
