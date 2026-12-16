@@ -703,7 +703,7 @@
           <input id="searchBox" class="filter-box" type="search" />
           <div id="tree"></div>
         </div>
-        <div id="reader" class="article-view" aria-live="polite"></div>
+        <div id="reader" class="article-view" aria-live="polite" tabindex="-1"></div>
       </div>
     </div>
   </main>
@@ -716,6 +716,8 @@
     const I18N = {
       en: {
         brandSub: "Citizen Legal Guide · Seed PoC",
+        ariaLangGroup: "Language",
+        ariaViewNav: "View mode",
         docTitle: "isonoma — Citizen Legal Guide",
         promptLabel: "Describe your situation",
         searchLabel: "Filter normative units",
@@ -758,6 +760,8 @@
       },
       es: {
         brandSub: "Guía Legal Ciudadana · PoC Semilla",
+        ariaLangGroup: "Idioma",
+        ariaViewNav: "Modo de vista",
         docTitle: "isonoma — Guía Legal Ciudadana",
         promptLabel: "Describe tu situación",
         searchLabel: "Filtrar unidades normativas",
@@ -1195,6 +1199,8 @@
       document.getElementById("lblUserPrompt").textContent = t.promptLabel;
       document.getElementById("lblSearchBox").textContent = t.searchLabel;
       document.title = t.docTitle;
+      document.querySelector(".lang-switch").setAttribute("aria-label", t.ariaLangGroup);
+      document.querySelector(".view-nav").setAttribute("aria-label", t.ariaViewNav);
       document.getElementById("footerText").innerHTML = t.footerHtml;
 
       document.getElementById("langEnBtn").className = lang === "en" ? "active" : "";
@@ -1301,6 +1307,7 @@
         selectedCite = out.cite;
         activeView = "audit";
         render();
+        document.getElementById("reader").focus();
       });
     }
 
