@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="2026-12-01T00:00:00+01:00">
+  <metadatos>
+    <identificador>BOE-A-2015-10565</identificador>
+    <titulo>Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas (Simulación Reforma)</titulo>
+    <fecha_publicacion>2015-10-02</fecha_publicacion>
+    <url_eli>https://www.boe.es/eli/es/l/2015/10/01/39/con</url_eli>
+  </metadatos>
+  <texto>
+    <bloque id="a21" tipo="precepto" titulo="Artículo 21. Obligación de resolver." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 21. Obligación de resolver.</p>
+      <p class="parrafo">1. La Administración está obligada a dictar resolución expresa y a notificarla en todos los procedimientos cualquiera que sea su forma de iniciación.</p>
+      <p class="parrafo">2. El plazo máximo en el que debe notificarse la resolución expresa será el fijado por la norma reguladora del correspondiente procedimiento. Este plazo no podrá exceder de seis meses salvo que una norma con rango de Ley establezca uno mayor o así venga previsto en el Derecho de la Unión Europea.</p>
+      <p class="parrafo">3. Cuando las normas reguladoras de los procedimientos no fijen el plazo máximo, éste será de tres meses.</p>
+    </bloque>
+    <bloque id="a24" tipo="precepto" titulo="Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado." fecha_vigencia="2026-12-01">
+      <p class="articulo">Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado.</p>
+      <p class="parrafo">1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo, debiendo expedirse certificado acreditativo del silencio en el plazo de diez días hábiles desde su solicitud.</p>
+      <p class="parrafo">Tendrá efecto desestimatorio el silencio en los procedimientos relativos al ejercicio del derecho de petición, a que se refiere el artículo 29 de la Constitución, aquellos cuya estimación tuviera como consecuencia que se transfirieran al solicitante o a terceros facultades relativas al dominio público o al servicio público, impliquen el ejercicio de actividades que puedan dañar el medio ambiente y en los procedimientos de responsabilidad patrimonial de las Administraciones Públicas.</p>
+      <p class="parrafo">El sentido del silencio también será desestimatorio en los procedimientos de impugnación de actos y disposiciones y en los de revisión de oficio iniciados a solicitud de los interesados.</p>
+    </bloque>
+    <bloque id="a112" tipo="precepto" titulo="Artículo 112. Objeto y clases." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 112. Objeto y clases.</p>
+      <p class="parrafo">1. Contra las resoluciones y los actos de trámite, si estos últimos deciden directa o indirectamente el fondo del asunto, determinan la imposibilidad de continuar el procedimiento, producen indefensión o perjuicio irreparable a derechos e intereses legítimos, podrán interponerse por los interesados los recursos de alzada y potestativo de reposición, que cabrá fundar en cualquiera de los motivos de nulidad o anulabilidad previstos en los artículos 47 y 48 de esta Ley.</p>
+    </bloque>
+    <bloque id="a121" tipo="precepto" titulo="Artículo 121. Objeto (Recurso de alzada)." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 121. Objeto.</p>
+      <p class="parrafo">1. Las resoluciones y actos a que se refiere el artículo 112.1, cuando no pongan fin a la vía administrativa, podrán ser recurridos en alzada ante el órgano superior jerárquico del que los dictó.</p>
+    </bloque>
+    <bloque id="a122" tipo="precepto" titulo="Artículo 122. Plazos (Recurso de alzada)." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 122. Plazos.</p>
+      <p class="parrafo">1. El plazo para la interposición del recurso de alzada será de un mes, si el acto fuera expreso. Transcurrido dicho plazo sin haberse interpuesto el recurso, la resolución será firme a todos los efectos.</p>
+      <p class="parrafo">Si el acto no fuera expreso el solicitante y otros posibles interesados podrán interponer recurso de alzada en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.</p>
+      <p class="parrafo">2. El plazo máximo para dictar y notificar la resolución será de tres meses. Transcurrido este plazo sin que recaiga resolución, se podrá entender desestimado el recurso, salvo en el supuesto previsto en el artículo 24.1, tercer párrafo.</p>
+    </bloque>
+    <bloque id="a123" tipo="precepto" titulo="Artículo 123. Objeto y naturaleza (Recurso potestativo de reposición)." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 123. Objeto y naturaleza.</p>
+      <p class="parrafo">1. Los actos administrativos que pongan fin a la vía administrativa podrán ser recurridos potestativamente en reposición ante el mismo órgano que los hubiera dictado o ser impugnados directamente ante el orden jurisdiccional contencioso-administrativo.</p>
+    </bloque>
+    <bloque id="a124" tipo="precepto" titulo="Artículo 124. Plazos (Recurso potestativo de reposición)." fecha_vigencia="2016-10-02">
+      <p class="articulo">Artículo 124. Plazos.</p>
+      <p class="parrafo">1. El plazo para la interposición del recurso de reposición será de un mes, si el acto fuera expreso. Si el acto no fuera expreso, el solicitante y otros posibles interesados podrán interponer recurso de reposición en cualquier momento a partir del día siguiente a aquel en que, de acuerdo con su normativa específica, se produzcan los efectos del silencio administrativo.</p>
+      <p class="parrafo">2. El plazo máximo para dictar y notificar la resolución del recurso será de un mes.</p>
+    </bloque>
+  </texto>
+</documento>

@@ -1,0 +1,40 @@
+{
+  "source": {
+    "id": "DOCTRINA-DP-TS-SILENCIO",
+    "title": "Doctrina pública sobre silencio administrativo y motivación de conceptos jurídicos indeterminados (Defensor del Pueblo / Jurisprudencia TS)",
+    "jurisdiction_level": "doctrine",
+    "jurisdiction_code": "ES",
+    "official_uri": "https://www.defensordelpueblo.es/resoluciones/",
+    "source_format": "doctrine_open",
+    "published_at": "2024-03-15"
+  },
+  "units": [
+    {
+      "id": "doc_dp_motivacion",
+      "citation_key": "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
+      "article_number": "Criterio 1",
+      "title": "Doctrina sobre motivación obligatoria de 'perjuicio grave al interés general' y prohibición de beneficio del silencio propio.",
+      "body_text": "La invocación genérica de conceptos jurídicos indeterminados como 'perjuicio grave al interés general' sin hechos concretos ni informe técnico individualizado vulnera el deber de motivación y genera indefensión. Asimismo, la Administración no puede beneficiarse de su propia inactividad cuando la ley establece silencio positivo, ni oponer plazos de recurso frente a actos presuntos.",
+      "effective_from": "2024-03-15",
+      "official_url": "https://www.defensordelpueblo.es/resoluciones/",
+      "open_textured_terms": [
+        "perjuicio grave al interés general",
+        "indefensión"
+      ],
+      "edges": [
+        {
+          "to_citation_key": "ES-MD-MADRID-ORD-LIC-2022#a18",
+          "relation_type": "interprets",
+          "evidence_excerpt": "La invocación genérica de 'perjuicio grave al interés general' sin hechos concretos vulnera el deber de motivación.",
+          "confidence": "assisted_audited"
+        },
+        {
+          "to_citation_key": "BOE-A-2015-10565#a24",
+          "relation_type": "interprets",
+          "evidence_excerpt": "La Administración no puede beneficiarse de su propia inactividad cuando la ley establece silencio positivo.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    }
+  ]
+}
