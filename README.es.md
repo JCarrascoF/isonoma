@@ -75,11 +75,12 @@ isonoma/
 │   │   ├── boe_ley39_2015_reformed.xml      # Reforma simulada para probar detección SHA-256
 │   │   ├── municipal_ordinance_extract.json # Extracto asistido/auditado de ordenanza de Madrid
 │   │   ├── open_doctrine_ombudsman.json     # Nodo de doctrina pública sobre conceptos indeterminados
-│   │   └── workflow_admin_claim.json        # Flujo declarativo ciudadano + 3 golden cases
+│   │   └── workflow_admin_claim.json        # Flujo declarativo ciudadano + 4 golden cases
 │   ├── pack_utils.py              # Utilidades compartidas XML y SHA-256 (solo stdlib)
 │   ├── build_sample_pack.py       # Compila las fixtures en poc/sample_admin_pack.sqlite
 │   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y los tests de regresión
-│   └── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
+│   ├── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
+│   └── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
 └── docs/
     └── index.html                 # Visor interactivo autocontenido (EN / ES) para GitHub Pages
 ```
@@ -94,7 +95,7 @@ Requiere **Python 3.9+** sin dependencias externas (`sqlite3`, `xml.etree.Elemen
 # 1. Compilar el Open Legal Graph Pack (.sqlite)
 python3 poc/build_sample_pack.py
 
-# 2. Ejecutar el evaluador determinista de flujos y los 3 golden cases
+# 2. Ejecutar el evaluador determinista de flujos y los 4 golden cases
 python3 poc/evaluate_workflow.py
 
 # 3. Inspeccionar un caso ciudadano concreto con citas literales
@@ -102,6 +103,14 @@ python3 poc/evaluate_workflow.py --case gc_positive_silence_private_license
 
 # 4. Ejecutar el detector de reformas (Regulatory Drift) frente a un XML reformado
 python3 poc/check_drift.py
+
+# 5. Ejecutar el test de regresión de check_drift --apply (usa una copia temporal; el pack comprometido queda intacto)
+python3 poc/test_check_drift_apply.py
+
+# 6. (Opcional) Persistir los hallazgos de drift en una COPIA del pack
+#    (el sample_admin_pack.sqlite comprometido es una instantánea de solo lectura)
+cp poc/sample_admin_pack.sqlite /tmp/pack.sqlite
+python3 poc/check_drift.py --db /tmp/pack.sqlite --apply
 ```
 
 Para probar el prototipo visual en local, abre `docs/index.html` directamente en cualquier navegador.
