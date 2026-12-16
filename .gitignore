@@ -12,6 +12,7 @@ venv/
 .idea/
 
 # Temporary / local test outputs
+PLAN.md
 *.tmp
 *.log
 *.sqlite-journal
