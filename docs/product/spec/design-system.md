@@ -40,6 +40,7 @@ Convenciones: `R#` = requisito, `X#` = no-requisito (out of scope), `T#` = crite
 - **R7 (Bilingüismo paralelo `EN | ES`):** toda la interfaz ofrece conmutación instantánea entre inglés y español mediante el control `EN | ES` en cabecera, manteniendo las fuentes oficiales literales en su idioma original.
 - **R8 (Estabilidad geométrica de la cabecera):** cambiar de idioma (`EN` ↔ `ES`) o de estado de reforma no debe provocar saltos de línea ni desplazamientos de botones en la cabecera en viewports desktop (`≥ 820px`).
 - **R9 (Accesibilidad de teclado):** todos los botones, tabs, checkboxes e inputs muestran anillo `:focus-visible` de alto contraste y las regiones dinámicas usan `aria-live="polite"`.
+- **R10 (Tema inicial y sincronía con el SO):** el tema inicial del visor sigue la preferencia del sistema operativo (`prefers-color-scheme`) y se sincroniza en vivo con sus cambios mientras el usuario no haya intervenido. La conmutación manual mediante el botón de tema tiene prioridad: una vez usada, los cambios posteriores del SO no sobrescriben la elección del usuario.
 
 ---
 
@@ -60,3 +61,4 @@ Convenciones: `R#` = requisito, `X#` = no-requisito (out of scope), `T#` = crite
 | **T3** (`bilingual-stable-header`) | R7, R8 | Alternar `EN` ↔ `ES` traduce todos los textos de UI sin cambiar la altura de `.masthead` en desktop (`≥ 820px`). |
 | **T4** (`light-dark-tokens-contrast`) | R1, R2, R3 | Alternar `light` ↔ `dark` aplica los tokens de `design-tokens.json` manteniendo legibilidad en veredicto, alertas de reforma y lector literal. |
 | **T5** (`keyboard-focus-navigation`) | R9 | Tabular por tabs de caso, checkboxes, selector `EN | ES` y pestañas de vista muestra foco visible en todos los controles. |
+| **T6** (`os-theme-sync`) | R10 | Al cargar `docs/index.html` con el SO en modo oscuro/claro, el visor arranca en ese tema; cambiar la preferencia del SO lo sincroniza en vivo hasta que se pulsa el botón de tema, tras lo cual la elección manual prevalece. |
