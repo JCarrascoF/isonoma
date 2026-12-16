@@ -77,12 +77,12 @@ isonoma/
 │   │   ├── open_doctrine_ombudsman.json     # Nodo de doctrina pública sobre conceptos indeterminados
 │   │   └── workflow_admin_claim.json        # Flujo declarativo ciudadano + 4 golden cases
 │   ├── pack_utils.py              # Utilidades compartidas XML y SHA-256 (solo stdlib)
-│   ├── build_sample_pack.py       # Compila las fixtures en poc/sample_admin_pack.sqlite
+│   ├── build_sample_pack.py       # Compila las fixtures en poc/sample_admin_pack.sqlite; sincroniza datos del visor
 │   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y los tests de regresión
 │   ├── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
 │   └── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
 └── docs/
-    └── index.html                 # Visor interactivo autocontenido (EN / ES) para GitHub Pages
+    └── index.html                 # Visor interactivo autocontenido (EN / ES) para GitHub Pages (bloque UNITS/EDGES generado por el build)
 ```
 
 ---
@@ -92,7 +92,7 @@ isonoma/
 Requiere **Python 3.9+** sin dependencias externas (`sqlite3`, `xml.etree.ElementTree`, `hashlib`, `json`).
 
 ```bash
-# 1. Compilar el Open Legal Graph Pack (.sqlite)
+# 1. Compilar el Open Legal Graph Pack (.sqlite) y sincronizar los datos del visor en docs/index.html
 python3 poc/build_sample_pack.py
 
 # 2. Ejecutar el evaluador determinista de flujos y los 4 golden cases
