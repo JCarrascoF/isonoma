@@ -1,9 +1,9 @@
 ---
-status: draft
+status: in-progress
 owner: JCarrascoF
 ---
 
-# Isonoma — Spec de Design System y Coherencia UI/UX (Draft)
+# Isonoma — Spec de Design System y Coherencia UI/UX
 
 > **Relación con [`docs/product/functional.md`](../functional.md) y [`docs/product/technical.md`](../technical.md):**
 > esta spec define el contrato de tokens visuales, tipografía editorial cívica,
@@ -43,7 +43,7 @@ Convenciones: `R#` = requisito, `X#` = no-requisito (out of scope), `T#` = crite
 
 ---
 
-## §4 Exclusiones (Out of Scope en este draft)
+## §4 Exclusiones (Out of Scope)
 
 - **X1:** No se introduce un bundler ni framework JS/CSS externo mientras el visor estático de `docs/index.html` siga siendo un único archivo autocontenido para GitHub Pages.
 - **X2:** No se traduce automáticamente el texto literal de artículos del BOE ni de ordenanzas municipales (deben mostrarse literales en su idioma oficial).

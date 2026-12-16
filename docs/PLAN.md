@@ -13,7 +13,7 @@ Este archivo es el registro de trabajo **actual**, no un catálogo de features n
 
 | Spec | Próximo paso |
 |---|---|
-| [`product/spec/design-system.md`](product/spec/design-system.md) | Revisar y aprobar el draft de tokens, paleta editorial cívica, tipografía y reglas de revelación progresiva (`R1`–`R9`) |
+| [`product/spec/design-system.md`](product/spec/design-system.md) | Verificar los criterios de aceptación T1–T5 sobre el visor y cerrar la spec |
 
 ## Pendiente de especificar
 
