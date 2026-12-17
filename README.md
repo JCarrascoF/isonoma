@@ -31,7 +31,7 @@ Isonoma lowers the first barriers to **legitimate citizen legal research, compre
 
 Isonoma was not born in a lab—it grew out of years of exercising citizen rights firsthand: from a cross-border European Consumer Centre claim over a defective phone and disputing an out-of-time traffic fine, to **five years of administrative filings before Madrid City Council**.
 
-When trying to feed five years of scanned PDFs, photos, and filings into tools like **NotebookLM** to structure the case for a higher authority, two walls appeared immediately:
+When trying to feed the whole five-year case file—claims, Council responses, license paperwork, scanned PDFs and photos—into tools like **NotebookLM** to structure the case for a higher authority, two walls appeared immediately:
 1. **The privacy wall:** Scanned documents and images carry names, IDs, addresses, and metadata that cannot be uploaded raw to commercial clouds—while modest home hardware cannot run frontier reasoning models locally. That dilemma gave birth to [`antiquarIO`](https://github.com/JCarrascoF/antiquarIO) to convert and anonymize records locally first.
 2. **The legal-truth wall:** General-purpose AI still hallucinates statutes, misses municipal ordinances, or mixes repealed rules. **Isonoma** completes the loop by grounding every consultation in verifiable, reform-tracked official law and exporting a clean, anonymized dossier ready for any local or external AI.
 
