@@ -9,13 +9,11 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from pack_utils import DEFAULT_DB_PATH, FIXTURES_DIR, POC_DIR
+from build_sample_pack import PACK_SPECS
+from pack_utils import DEFAULT_DB_PATH, FIXTURES_DIR
 
 WORKFLOW_SUITES: list[tuple[Path, Path]] = [
-    (FIXTURES_DIR / "workflow_admin_claim.json", DEFAULT_DB_PATH),
-    (FIXTURES_DIR / "workflow_consumo.json", POC_DIR / "sample_consumo_pack.sqlite"),
-    (FIXTURES_DIR / "workflow_arrendamientos.json", POC_DIR / "sample_arrendamientos_pack.sqlite"),
-    (FIXTURES_DIR / "workflow_ruido_vecinal.json", POC_DIR / "sample_convivencia_pack.sqlite"),
+    (FIXTURES_DIR / spec["workflow"], spec["db_path"]) for spec in PACK_SPECS
 ]
 
 
