@@ -86,7 +86,7 @@
     "md": { "$value": "4px", "$type": "dimension" }
   },
   "spacing": {
-    "containerMax": { "$value": "920px", "$type": "dimension" },
+    "containerMax": { "$value": "1240px", "$type": "dimension" },
     "padSection": { "$value": "1.5rem", "$type": "dimension" },
     "padCard": { "$value": "1.25rem", "$type": "dimension" }
   }

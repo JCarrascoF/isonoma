@@ -80,14 +80,14 @@
     }
 
     .wrap {
-      max-width: 920px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 1.5rem;
     }
 
     /* Header */
     header.masthead {
-      background: var(--surface);
+      background: var(--bg);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -220,11 +220,29 @@
       border-bottom-color: var(--accent);
     }
 
-    /* Citizen Guide */
+    /* Citizen Guide — Open Notebook Layout */
     .citizen-shell {
-      max-width: 760px;
+      max-width: 880px;
       margin: 0 auto;
-      padding: 2.25rem 0 3rem;
+      padding: 2rem 0 3.25rem;
+    }
+
+    .citizen-shell.has-result {
+      max-width: none;
+    }
+
+    @media (min-width: 960px) {
+      .citizen-shell.has-result {
+        display: grid;
+        grid-template-columns: minmax(340px, 0.9fr) minmax(440px, 1.1fr);
+        gap: 2.5rem;
+        align-items: start;
+      }
+
+      .citizen-shell.has-result .citizen-intake-pane {
+        border-right: 1px solid var(--border);
+        padding-right: 2.25rem;
+      }
     }
 
     .intake-heading {
@@ -242,15 +260,15 @@
 
     .prompt-form {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      padding: 1rem 1.1rem;
-      transition: border-color 0.15s;
+      border: none;
+      border-radius: 12px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 1px 3px rgba(28, 25, 23, 0.05);
+      transition: box-shadow 0.2s ease;
     }
 
     .prompt-form:focus-within {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px var(--accent-ring);
+      box-shadow: 0 0 0 2px var(--accent-ring), 0 4px 14px rgba(28, 25, 23, 0.07);
     }
 
     .prompt-textarea {
@@ -290,42 +308,33 @@
     }
 
     .example-chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      border-radius: 4px;
-      padding: 0.3rem 0.65rem;
+      border: none;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      padding: 0.34rem 0.85rem;
       font-size: 0.8rem;
       color: var(--ink-muted);
+      transition: background 0.15s, color 0.15s;
     }
 
     .example-chip:hover {
-      border-color: var(--border-strong);
       color: var(--ink);
-      background: var(--surface);
-    }
-
-    .scope-note {
-      margin-top: 1rem;
-      padding: 0.55rem 0.85rem;
-      border-left: 3px solid var(--border-strong);
-      background: var(--bg-subtle);
-      border-radius: 0 3px 3px 0;
-      font-size: 0.8rem;
-      color: var(--ink-muted);
+      background: var(--accent-soft);
     }
 
     /* Optional Evidence & Local Redaction Preview (antiquarIO Seed PoC) */
     .evidence-panel {
       margin-top: 1.15rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      background: transparent;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      border-radius: 0;
     }
 
     .evidence-summary {
       list-style: none;
       cursor: pointer;
-      padding: 0.78rem 1rem;
+      padding: 0.78rem 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -379,7 +388,7 @@
     }
 
     .evidence-body {
-      padding: 0 1rem 1rem;
+      padding: 0 0 1rem;
       border-top: 1px solid var(--border);
     }
 
@@ -430,29 +439,30 @@
 
     .evidence-textarea {
       width: 100%;
-      min-height: 210px;
+      min-height: 200px;
       flex: 1;
       resize: vertical;
       font-family: var(--sans);
       font-size: 0.83rem;
-      line-height: 1.5;
-      padding: 0.65rem 0.75rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      line-height: 1.55;
+      padding: 0.75rem 0.9rem;
+      border: none;
+      border-radius: 10px;
       background: var(--surface);
       color: var(--ink);
     }
 
     .evidence-preview {
       margin: 0;
-      min-height: 210px;
+      min-height: 200px;
       max-height: 260px;
       flex: 1;
       overflow: auto;
-      padding: 0.65rem 0.75rem;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      background: var(--bg-subtle);
+      padding: 0.75rem 0.9rem;
+      border: none;
+      border-left: 2px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      background: transparent;
       font-family: var(--mono);
       font-size: 0.78rem;
       line-height: 1.55;
@@ -462,12 +472,12 @@
     }
 
     .bundle-box {
-      margin-top: 1.25rem;
-      padding: 0.95rem 1.05rem;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
+      margin-top: 1.5rem;
+      padding: 1rem 0 1rem 1rem;
+      background: transparent;
+      border-top: 1px solid var(--border);
       border-left: 3px solid var(--accent);
-      border-radius: 4px;
+      border-radius: 0;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -511,11 +521,10 @@
 
     /* Disambiguation */
     .clarify-panel {
-      margin-top: 1.75rem;
-      padding: 1rem 1.2rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      margin-top: 1.25rem;
+      padding: 1rem 0 0.25rem;
+      background: transparent;
+      border-top: 1px solid var(--border);
     }
 
     .clarify-title {
@@ -549,13 +558,21 @@
       cursor: pointer;
     }
 
-    /* Verdict card */
+    /* Verdict notebook sheet */
     .verdict-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 1.5rem;
-      margin-top: 1rem;
+      background: transparent;
+      padding: 0 0 1rem;
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 1.25rem;
+    }
+
+    @media (min-width: 960px) {
+      .citizen-shell.has-result .verdict-box {
+        margin-top: 0;
+        border-top: none;
+        padding-top: 0;
+      }
     }
 
     .verdict-pill {
@@ -595,11 +612,11 @@
 
     .mini-flow {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 0.65rem;
-      padding: 0.85rem;
-      background: var(--bg-subtle);
-      border-radius: 4px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.85rem 1.25rem;
+      padding: 0.9rem 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 1.35rem;
     }
 
@@ -641,28 +658,28 @@
     .action-list li { margin-bottom: 0.4rem; }
 
     .deadline-callout {
-      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      background: transparent;
       color: var(--ink);
-      border-radius: 4px;
-      padding: 0.85rem 1rem;
-      font-size: 0.87rem;
+      padding: 0.4rem 0 0.4rem 0.9rem;
+      font-size: 0.88rem;
     }
 
     .plain-tip {
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      border-radius: 4px;
-      background: var(--warn-soft);
-      font-size: 0.85rem;
+      margin-top: 1.1rem;
+      padding: 0.45rem 0 0.45rem 0.9rem;
+      border-left: 3px solid var(--warn);
+      background: transparent;
+      font-size: 0.86rem;
     }
 
     .drift-alert {
-      margin-top: 1rem;
-      padding: 0.8rem 1rem;
-      border-radius: 4px;
-      background: var(--drift-soft);
+      margin-top: 1.1rem;
+      padding: 0.45rem 0 0.45rem 0.9rem;
+      border-left: 3px solid var(--drift);
+      background: transparent;
       color: var(--drift);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
     }
 
@@ -686,7 +703,54 @@
       justify-content: space-between;
       align-items: center;
       gap: 0.75rem;
-      padding: 1.25rem 0 1rem;
+      padding: 1.25rem 0 0.75rem;
+    }
+
+    .pack-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      padding: 0 0 1.25rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .pack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.34rem 0.75rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .pack-pill.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .pack-pill.disabled {
+      opacity: 0.55;
+    }
+
+    .pack-select-btn {
+      border: none;
+      background: transparent;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .pack-toggle-cb {
+      accent-color: var(--accent);
+      width: 14px;
+      height: 14px;
+      cursor: pointer;
+      margin: 0;
     }
 
     .audit-grid {
@@ -702,22 +766,23 @@
 
     .filter-box {
       width: 100%;
-      padding: 0.52rem 0.75rem;
-      margin-bottom: 1rem;
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 1.1rem;
       font-family: inherit;
       font-size: 0.85rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
+      border: none;
+      border-radius: 999px;
       background: var(--surface);
       color: var(--ink);
     }
 
     .tier-block {
-      margin-bottom: 1rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 0.65rem;
+      margin-bottom: 1.35rem;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+      padding: 0.75rem 0 0;
     }
 
     .tier-name {
@@ -739,13 +804,13 @@
       width: 100%;
       text-align: left;
       border: none;
-      border-radius: 4px;
+      border-radius: 8px;
       background: transparent;
-      padding: 0.48rem 0.55rem;
+      padding: 0.55rem 0.7rem;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 0.5rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
     }
 
     .unit-item button:hover { background: var(--bg-subtle); }
@@ -756,11 +821,59 @@
       font-weight: 600;
     }
 
+    .u-title {
+      font-size: 0.86rem;
+      line-height: 1.38;
+    }
+
     .u-key {
       font-family: var(--mono);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--ink-faint);
-      flex-shrink: 0;
+      font-weight: 400;
+    }
+
+    .reader-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .reader-badge {
+      font-size: 0.74rem;
+      padding: 0.18rem 0.6rem;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      color: var(--ink-muted);
+    }
+
+    .edge-link {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.45rem;
+      width: 100%;
+      text-align: left;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      padding: 0.42rem 0.55rem;
+      margin-top: 0.25rem;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .edge-link:hover {
+      background: var(--bg-subtle);
+      color: var(--accent);
+    }
+
+    .edge-rel {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--accent);
+      min-width: 5.5rem;
     }
 
     .u-drift {
@@ -771,10 +884,19 @@
     }
 
     .article-view {
-      padding: 1.25rem 1.35rem;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
+      padding: 1.25rem 0 1.25rem;
+      background: transparent;
+      border: none;
+      border-top: 1px solid var(--border);
+      border-radius: 0;
+    }
+
+    @media (min-width: 820px) {
+      .article-view {
+        border-top: none;
+        border-left: 1px solid var(--border);
+        padding: 0 0 1.25rem 2.25rem;
+      }
     }
 
     .article-view h3 {
@@ -793,13 +915,14 @@
 
     .article-body {
       font-family: var(--serif);
-      font-size: 0.95rem;
-      line-height: 1.65;
+      font-size: 0.96rem;
+      line-height: 1.72;
       white-space: pre-wrap;
-      padding: 0.9rem 1rem;
-      background: var(--bg-subtle);
-      border-radius: 3px;
-      margin: 0.75rem 0 1rem;
+      padding: 0.5rem 0 0.5rem 1.1rem;
+      border-left: 2px solid var(--border-strong);
+      background: transparent;
+      border-radius: 0;
+      margin: 0.85rem 0 1.15rem;
     }
 
     .edge-list {
@@ -836,6 +959,7 @@
       padding: 1.25rem 0 2rem;
       font-size: 0.8rem;
       color: var(--ink-faint);
+      text-align: center;
     }
   </style>
 </head>
@@ -867,63 +991,58 @@
   <main class="wrap">
     <!-- VIEW 1: CITIZEN GUIDE -->
     <div id="citizenView">
-      <section class="citizen-shell">
-        <h1 id="intakeHeading" class="intake-heading"></h1>
-        <p id="intakeSub" class="intake-sub"></p>
+      <section id="citizenShell" class="citizen-shell">
+        <div class="citizen-intake-pane">
+          <h1 id="intakeHeading" class="intake-heading"></h1>
+          <p id="intakeSub" class="intake-sub"></p>
 
-        <form id="intakeForm" class="prompt-form">
-          <label id="lblUserPrompt" for="userPrompt" style="position:absolute;left:-9999px;"></label>
-          <textarea id="userPrompt" class="prompt-textarea"></textarea>
-          <div class="prompt-actions">
-            <span id="privacyNote" style="font-size:0.78rem;color:var(--ink-faint);"></span>
-            <button id="analyzeBtn" type="submit" class="primary-btn"></button>
+          <form id="intakeForm" class="prompt-form">
+            <label id="lblUserPrompt" for="userPrompt" style="position:absolute;left:-9999px;"></label>
+            <textarea id="userPrompt" class="prompt-textarea"></textarea>
+            <div class="prompt-actions">
+              <span id="privacyNote" style="font-size:0.78rem;color:var(--ink-faint);"></span>
+              <button id="analyzeBtn" type="submit" class="primary-btn"></button>
+            </div>
+          </form>
+
+          <div id="examplesRow" class="examples-row"></div>
+
+          <div id="clarifyPanel" class="clarify-panel hidden">
+            <div id="clarifyTitle" class="clarify-title"></div>
+            <div id="factsRow" class="facts-row"></div>
           </div>
-        </form>
 
-        <div id="examplesRow" class="examples-row"></div>
-
-        <details id="evidenceDetails" class="evidence-panel">
-          <summary class="evidence-summary">
-            <span class="evidence-summary-left">
-              <span class="evidence-chevron" aria-hidden="true">&#9656;</span>
-              <span id="evidenceSummaryTitle"></span>
-            </span>
-            <span id="piiBadge" class="pii-badge"></span>
-          </summary>
-          <div class="evidence-body">
-            <div class="evidence-toolbar">
-              <span id="evidencePocTag" class="evidence-poc-tag"></span>
-              <div class="evidence-btn-group">
-                <button id="loadSampleDocBtn" type="button"></button>
-                <button id="clearDocBtn" type="button" class="hidden"></button>
+          <details id="evidenceDetails" class="evidence-panel">
+            <summary class="evidence-summary">
+              <span class="evidence-summary-left">
+                <span class="evidence-chevron" aria-hidden="true">&#9656;</span>
+                <span id="evidenceSummaryTitle"></span>
+              </span>
+              <span id="piiBadge" class="pii-badge"></span>
+            </summary>
+            <div class="evidence-body">
+              <div class="evidence-toolbar">
+                <span id="evidencePocTag" class="evidence-poc-tag"></span>
+                <div class="evidence-btn-group">
+                  <button id="loadSampleDocBtn" type="button"></button>
+                  <button id="clearDocBtn" type="button" class="hidden"></button>
+                </div>
+              </div>
+              <div class="evidence-cols">
+                <div>
+                  <label id="lblEvidenceInput" for="evidenceInput" class="evidence-col-label"></label>
+                  <textarea id="evidenceInput" class="evidence-textarea"></textarea>
+                </div>
+                <div>
+                  <span id="lblEvidenceOutput" class="evidence-col-label"></span>
+                  <pre id="evidenceOutput" class="evidence-preview" aria-live="polite"></pre>
+                </div>
               </div>
             </div>
-            <div class="evidence-cols">
-              <div>
-                <label id="lblEvidenceInput" for="evidenceInput" class="evidence-col-label"></label>
-                <textarea id="evidenceInput" class="evidence-textarea"></textarea>
-              </div>
-              <div>
-                <span id="lblEvidenceOutput" class="evidence-col-label"></span>
-                <pre id="evidenceOutput" class="evidence-preview" aria-live="polite"></pre>
-              </div>
-            </div>
-          </div>
-        </details>
-
-        <p id="scopeNote" class="scope-note"></p>
+          </details>
+        </div>
 
         <div id="resultArea" class="hidden" aria-live="polite">
-          <div class="clarify-panel">
-            <div id="clarifyTitle" class="clarify-title"></div>
-            <div class="facts-row">
-              <label><input id="chkFiled" type="checkbox" checked /> <span id="lblFiled"></span></label>
-              <label id="wrapReply"><input id="chkReply" type="checkbox" /> <span id="lblReply"></span></label>
-              <label id="wrapDomain"><input id="chkDomain" type="checkbox" /> <span id="lblDomain"></span></label>
-              <label id="wrapFinal"><input id="chkFinal" type="checkbox" checked /> <span id="lblFinal"></span></label>
-            </div>
-          </div>
-
           <div id="verdictContainer"></div>
         </div>
       </section>
@@ -933,11 +1052,13 @@
     <div id="auditView" class="hidden">
       <div class="audit-bar">
         <div>
-          <strong id="auditIntro" style="font-size:0.92rem;"></strong>
+          <strong id="auditIntro" style="font-size:0.95rem;"></strong>
           <span id="statusText" style="font-size:0.82rem;margin-left:0.65rem;"></span>
         </div>
         <button id="driftBtn" type="button" style="min-width:9.5rem;"></button>
       </div>
+
+      <div id="packStrip" class="pack-strip" role="region" aria-label="Legal packs"></div>
 
       <div class="audit-grid">
         <div>
@@ -964,7 +1085,7 @@
         promptLabel: "Describe your situation",
         searchLabel: "Filter normative units",
         tabCitizen: "Citizen guide",
-        tabAudit: "Verify legal basis & graph",
+        tabAudit: "Legal pack viewer",
         themeDark: "Dark",
         themeLight: "Light",
         intakeHeading: "Tell us briefly what happened",
@@ -983,22 +1104,26 @@
         keyDeadline: "Key deadline",
         verifyPrompt: "Every point above is anchored to official Spanish law & open doctrine.",
         verifyBtn: "Inspect exact legal articles →",
-        auditIntro: "Open Legal Graph Pack (BOE · Madrid · Doctrine)",
+        auditIntro: "Legal Pack Viewer (toggle active packs in PoC or filter articles)",
+        allPacksLabel: "All packs",
+        packToggleTitle: "Enable or disable this pack in PoC routing",
+        packDisabledTag: "disabled in PoC",
+        relOut: { cites: "Cites", implements: "Implements", interprets: "Interprets", supersedes: "Supersedes" },
+        relIn: { cites: "Cited by", implements: "Implemented by", interprets: "Interpreted by", supersedes: "Superseded by" },
         statusOk: "SHA-256 verified · 0 reforms",
         statusDrift: "1 reform detected (Art. 24)",
         driftStart: "Simulate BOE reform",
         driftReset: "Reset reform",
-        searchPlaceholder: "Filter articles (e.g. silencio, perjuicio, alzada)...",
+        searchPlaceholder: "Filter articles (e.g. silencio, garantía, LAU, ruido)...",
         tiers: {
-          state: "State Law · Ley 39/2015 (BOE XML)",
-          municipal: "Municipal Ordinance · Madrid",
+          state: "State / EU Law (BOE · EUR-Lex)",
+          municipal: "Municipal / Condominium Rules",
           doctrine: "Open Doctrine · Ombudsman / Supreme Court"
         },
         officialSource: "Official source",
         edgesTitle: "Typed graph edges",
         driftMismatch: "SHA-256 mismatch (check_drift.py)",
         driftCitizenAlert: "Notice: A base statute for this result (Art. 24 Ley 39/2015) was recently flagged as reformed by SHA-256 check and awaits human re-audit.",
-        scopeNote: "Scope: Isonoma supports lawful citizen legal research and procedural orientation anchored to official public sources — it is not binding legal advice, and consulting a qualified professional always remains an option.",
         evidenceSummaryTitle: "Optional · Attach case document or notice (local antiquarIO anonymization)",
         piiIdle: "0 docs · local only",
         piiRedacted: "{n} PII stripped locally",
@@ -1013,7 +1138,11 @@
         bundleDesc: "Self-contained Markdown dossier packaging your 100% anonymized case & evidence, verbatim BOE/ordinance/doctrine articles (SHA-256), procedural steps, deadlines, and grounded prompt for NotebookLM, Claude, ChatGPT, or a local LLM.",
         downloadBundleBtn: "Download Clean Case Bundle (.md)",
         bundleDownloaded: "Downloaded {file} · {n} PII items stripped locally · 0 bytes sent externally",
-        footerHtml: "Seed PoC for Mozilla Fellowship 2027–2028 · Powered by <code>sample_admin_pack.sqlite</code> &amp; audited declarative workflows · MIT License"
+        outOfScopeBadge: "Outside PoC coverage",
+        outOfScopeTitle: "Topic not yet covered in this PoC",
+        outOfScopeDesc: "Isonoma only answers from audited .sqlite legal packs so it never invents rules or deadlines. This PoC currently loads 4 legal-area packs:",
+        downloadNarrativeBtn: "Download anonymized narrative (.md)",
+        footerHtml: "A PoC made with ❤️ by JCarrascoF, to present my project idea for Mozilla Fellowship 2027–2028"
       },
       es: {
         brandSub: "Guía Legal Ciudadana · PoC Semilla",
@@ -1023,7 +1152,7 @@
         promptLabel: "Describe tu situación",
         searchLabel: "Filtrar unidades normativas",
         tabCitizen: "Guía ciudadana",
-        tabAudit: "Verificar base legal y grafo",
+        tabAudit: "Visor normativo",
         themeDark: "Oscuro",
         themeLight: "Claro",
         intakeHeading: "Cuéntanos brevemente qué te pasa",
@@ -1042,22 +1171,26 @@
         keyDeadline: "Plazo clave",
         verifyPrompt: "Cada punto anterior está anclado a normativa oficial y doctrina pública.",
         verifyBtn: "Ver artículos exactos del BOE →",
-        auditIntro: "Paquete Normativo Abierto (BOE · Madrid · Doctrina)",
+        auditIntro: "Visor normativo (activa/desactiva packs en la PoC o filtra artículos)",
+        allPacksLabel: "Todos los packs",
+        packToggleTitle: "Activar o desactivar este pack en el enrutamiento PoC",
+        packDisabledTag: "desactivado en PoC",
+        relOut: { cites: "Cita a", implements: "Desarrolla", interprets: "Interpreta", supersedes: "Sustituye a" },
+        relIn: { cites: "Citado por", implements: "Desarrollado por", interprets: "Interpretado por", supersedes: "Sustituido por" },
         statusOk: "SHA-256 verificado · 0 reformas",
         statusDrift: "1 reforma detectada (Art. 24)",
         driftStart: "Simular reforma BOE",
         driftReset: "Restaurar reforma",
-        searchPlaceholder: "Filtrar artículos (ej. silencio, perjuicio, alzada)...",
+        searchPlaceholder: "Filtrar artículos (ej. silencio, garantía, LAU, ruido)...",
         tiers: {
-          state: "Normativa Estatal · Ley 39/2015 (BOE XML)",
-          municipal: "Ordenanza Municipal · Madrid",
+          state: "Normativa Estatal / UE (BOE · EUR-Lex)",
+          municipal: "Ordenanza Municipal / Propiedad Horizontal",
           doctrine: "Doctrina Pública · Defensor del Pueblo / TS"
         },
         officialSource: "Fuente oficial",
         edgesTitle: "Aristas tipadas del grafo",
         driftMismatch: "Discrepancia SHA-256 (check_drift.py)",
         driftCitizenAlert: "Aviso: Un artículo base de este resultado (Art. 24 Ley 39/2015) ha cambiado recientemente según el control SHA-256 y está pendiente de revisión.",
-        scopeNote: "Alcance: Isonoma facilita la consulta, comprensión e investigación normativa ciudadana sobre fuentes oficiales — no constituye consejo jurídico vinculante ni sustituye la opción de acudir a un profesional.",
         evidenceSummaryTitle: "Opcional · Aportar documento o notificación del caso (anonimización local antiquarIO)",
         piiIdle: "0 docs · 100 % local",
         piiRedacted: "{n} datos PII anonimizados en local",
@@ -1072,7 +1205,11 @@
         bundleDesc: "Dossier Markdown autocontenido con tu relato y prueba 100 % anonimizados (cero PII), artículos literales vigentes (BOE/ordenanza/doctrina con SHA-256), itinerario, plazos y prompt anclado para NotebookLM, Claude, ChatGPT o un modelo local.",
         downloadBundleBtn: "Descargar dossier limpio para IA (.md)",
         bundleDownloaded: "Descargado {file} · {n} datos personales anonimizados en local · 0 bytes enviados fuera",
-        footerHtml: "PoC Semilla para Mozilla Fellowship 2027–2028 · Respaldado por <code>sample_admin_pack.sqlite</code> y flujos declarativos auditados · Licencia MIT"
+        outOfScopeBadge: "Fuera de cobertura PoC",
+        outOfScopeTitle: "Ámbito aún no cubierto en esta PoC",
+        outOfScopeDesc: "Isonoma solo responde con packs .sqlite auditados para no inventar normas ni plazos. Esta PoC carga actualmente 4 packs por área legal:",
+        downloadNarrativeBtn: "Descargar relato anonimizado (.md)",
+        footerHtml: "Una PoC hecha con ❤️ por JCarrascoF, para presentar mi idea de proyecto a Mozilla Fellowship 2027–2028"
       }
     };
 
@@ -1082,12 +1219,20 @@
         es: { label: "Aún no he presentado nada", text: "Quiero pedir una licencia al Ayuntamiento pero todavía no he presentado ningún escrito." }
       },
       {
-        en: { label: "No reply for months", text: "I filed a request 4 months ago and the City Council hasn't replied." },
-        es: { label: "Llevo meses sin respuesta", text: "Presenté una solicitud hace 4 meses en el Ayuntamiento y no me contestan." }
+        en: { label: "Noisy neighbor", text: "A neighbor is making loud noise and I want to know if I can file a complaint." },
+        es: { label: "Vecino haciendo ruido", text: "Un vecino está haciendo ruido y quiero saber si puedo presentar una denuncia." }
       },
       {
-        en: { label: "Denied with vague reasons", text: "They rejected my permit citing 'serious harm to public interest' without explaining why." },
-        es: { label: "Denegación sin explicar", text: "Me han denegado el permiso alegando 'perjuicio grave al interés general' sin dar hechos concretos." }
+        en: { label: "Phone defect (3 months)", text: "A company refuses to cover a defect on a phone I bought 3 months ago. I never dropped it." },
+        es: { label: "Móvil con fallo (3 meses)", text: "Una empresa me dice que no se hace cargo de un error en el teléfono móvil que compré hace 3 meses. El teléfono no se me ha caído ni nada." }
+      },
+      {
+        en: { label: "Car: forced agency fee", text: "A car seller is forcing me to pay for title transfer through a private agency." },
+        es: { label: "Coche: obligan a gestoría", text: "Un vendedor de coches me obliga a pagar el cambio de nombre en una gestoría." }
+      },
+      {
+        en: { label: "Rent: agency fee", text: "The landlord wants to charge me the real estate agency fee to rent an apartment." },
+        es: { label: "Piso: cuota inmobiliaria", text: "Un arrendador me quiere cobrar la cuota de inmobiliaria por alquilar un piso." }
       }
     ];
 
@@ -1374,12 +1519,652 @@
           deadline: "Plazo estricto de 1 mes desde el día siguiente a la notificación oficial.",
           tip: "Dato clave: Una denegación con fórmulas genéricas como 'perjuicio grave' sin hechos concretos es anulable."
         }
+      },
+      noise_police_and_community: {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        workflow_id: "convivencia_ruido_vecinal",
+        tone: "tone-ok",
+        cite: "ES-MD-MADRID-ORD-RUIDO#a15",
+        cites: ["ES-MD-MADRID-ORD-RUIDO#a15", "BOE-A-1960-10906#a7_2"],
+        en: {
+          badge: "Municipal complaint + Community",
+          verdict: "Yes — call Municipal Police for a noise report and notify your community",
+          summary: "When noise is active or recurring, Municipal Police can measure decibels and file an administrative report; within the same building, the community president can also demand cessation under Art. 7.2 LPH.",
+          steps: [
+            { label: "Now", text: "Call Municipal Police" },
+            { label: "Report", text: "Sound-level measurement" },
+            { label: "Building", text: "Formal LPH Art. 7.2 notice" }
+          ],
+          actions: [
+            "Call Municipal Police while the noise is happening so they can measure decibels and issue an official report.",
+            "Keep a log of dates, times, and police incident numbers.",
+            "Ask the condominium president in writing to send a formal cessation notice (Art. 7.2 LPH)."
+          ],
+          deadline: "Request police measurement while the noise is occurring; the report starts the municipal sanction file.",
+          tip: "Key detail: A police sound-level report is the strongest objective evidence for both municipal fines and community court action."
+        },
+        es: {
+          badge: "Denuncia municipal + Comunidad",
+          verdict: "Sí — llama a la Policía Municipal para medición y activa la vía de comunidad",
+          summary: "Con ruido activo o reiterado, la Policía Municipal puede medir decibelios y levantar acta de denuncia; además, si compartís edificio, el presidente puede requerir el cese formal (art. 7.2 LPH).",
+          steps: [
+            { label: "Ahora", text: "Llamar a Policía Municipal" },
+            { label: "Prueba", text: "Acta y medición acústica" },
+            { label: "Edificio", text: "Requerimiento art. 7.2 LPH" }
+          ],
+          actions: [
+            "Llama a la Policía Municipal mientras dura el ruido para que realice medición con sonómetro y levante acta.",
+            "Anota fechas, horas y números de intervención policial.",
+            "Solicita por escrito al presidente de la comunidad que requiera formalmente el cese (art. 7.2 LPH)."
+          ],
+          deadline: "Solicita la medición policial en el momento del ruido; el acta inicia el expediente sancionador municipal.",
+          tip: "Dato clave: El acta policial con medición acústica es la prueba objetiva principal tanto ante el Ayuntamiento como en el juzgado."
+        }
+      },
+      noise_police_only: {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        workflow_id: "convivencia_ruido_vecinal",
+        tone: "tone-ok",
+        cite: "ES-MD-MADRID-ORD-RUIDO#a15",
+        cites: ["ES-MD-MADRID-ORD-RUIDO#a15"],
+        en: {
+          badge: "Municipal complaint",
+          verdict: "Call Municipal Police for an acoustic inspection report",
+          summary: "For active noise coming from an external building or commercial venue, Municipal Police can measure noise levels and open a municipal sanction procedure.",
+          steps: [
+            { label: "Now", text: "Call Municipal Police" },
+            { label: "Report", text: "Acoustic measurement" },
+            { label: "File", text: "Municipal sanction case" }
+          ],
+          actions: [
+            "Call Municipal Police while the noise is active and request an acoustic measurement.",
+            "Record the incident reference number and follow up at the City Council registry."
+          ],
+          deadline: "Measurement must take place during the noise episode.",
+          tip: null
+        },
+        es: {
+          badge: "Denuncia municipal",
+          verdict: "Llama a la Policía Municipal para medición acústica y acta de denuncia",
+          summary: "Si el ruido activo viene de otro edificio o un local exterior, la Policía Municipal puede medir los decibelios y levantar acta de infracción conforme a la ordenanza.",
+          steps: [
+            { label: "Ahora", text: "Llamar a Policía Municipal" },
+            { label: "Acta", text: "Medición acústica" },
+            { label: "Trámite", text: "Expediente municipal" }
+          ],
+          actions: [
+            "Llama a la Policía Municipal mientras ocurre el ruido y solicita medición acústica.",
+            "Guarda el número de parte e impulsa la denuncia en el registro municipal."
+          ],
+          deadline: "La medición debe practicarse durante el episodio de ruido.",
+          tip: null
+        }
+      },
+      noise_community_past: {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        workflow_id: "convivencia_ruido_vecinal",
+        tone: "tone-warn",
+        cite: "BOE-A-1960-10906#a7_2",
+        cites: ["BOE-A-1960-10906#a7_2", "ES-MD-MADRID-ORD-RUIDO#a15"],
+        en: {
+          badge: "Community notice · Art. 7.2 LPH",
+          verdict: "Log incidents and request a formal community cessation notice",
+          summary: "If the noise already stopped, you can still document recurring episodes and ask the community president to issue a formal warning under Art. 7.2 LPH.",
+          steps: [
+            { label: "Log", text: "Record dates & times" },
+            { label: "Notice", text: "President warning (7.2 LPH)" },
+            { label: "Next", text: "Call Police if it recurs" }
+          ],
+          actions: [
+            "Write to the community president/administrator detailing the dates and hours of the disturbance.",
+            "If it happens again at night, call Municipal Police immediately for an objective measurement."
+          ],
+          deadline: "If the neighbor ignores the formal notice, the community board can authorize a cessation lawsuit.",
+          tip: null
+        },
+        es: {
+          badge: "Requerimiento · Art. 7.2 LPH",
+          verdict: "Documenta incidencias y pide requerimiento formal en tu comunidad",
+          summary: "Si el episodio ya terminó, deja constancia escrita ante la comunidad para activar el art. 7.2 LPH y llama a la Policía si vuelve a repetirse.",
+          steps: [
+            { label: "Registro", text: "Anotar fechas y horas" },
+            { label: "Aviso", text: "Requerimiento art. 7.2 LPH" },
+            { label: "Si repite", text: "Llamar a Policía Municipal" }
+          ],
+          actions: [
+            "Envía escrito al presidente o administrador de la finca detallando fechas y horarios.",
+            "Si vuelve a ocurrir, llama a la Policía Municipal en el acto para tener medición oficial."
+          ],
+          deadline: "Si el vecino persiste tras el requerimiento, la junta puede autorizar demanda de cesación.",
+          tip: null
+        }
+      },
+      noise_municipal_past: {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        workflow_id: "convivencia_ruido_vecinal",
+        tone: "tone-warn",
+        cite: "ES-MD-MADRID-ORD-RUIDO#a15",
+        cites: ["ES-MD-MADRID-ORD-RUIDO#a15"],
+        en: {
+          badge: "Written municipal complaint",
+          verdict: "File a written noise inspection request with the City Council",
+          summary: "For past noise from an external source, file a written complaint at the municipal registry specifying the source and typical hours so inspectors can schedule checks.",
+          steps: [
+            { label: "Write", text: "Identify source & hours" },
+            { label: "Register", text: "File at City Council" },
+            { label: "Inspect", text: "Municipal acoustic check" }
+          ],
+          actions: [
+            "Submit a written complaint at the municipal registry describing the noise source and recurring schedule.",
+            "Call Municipal Police if an acute episode occurs again."
+          ],
+          deadline: "Keep the official entry receipt to track the inspection file.",
+          tip: null
+        },
+        es: {
+          badge: "Denuncia escrita municipal",
+          verdict: "Presenta denuncia escrita en el Ayuntamiento solicitando inspección",
+          summary: "Si el ruido ya cesó y viene de fuera de tu edificio, presenta denuncia escrita en el registro municipal indicando foco y horarios habituales.",
+          steps: [
+            { label: "Escrito", text: "Identificar foco y horario" },
+            { label: "Registro", text: "Presentar en Ayuntamiento" },
+            { label: "Inspección", text: "Control acústico municipal" }
+          ],
+          actions: [
+            "Presenta denuncia escrita en el registro municipal detallando el foco emisor y las horas habituales.",
+            "Si vuelve a producirse en el momento, llama a la Policía Municipal para medición inmediata."
+          ],
+          deadline: "Conserva el justificante de registro para hacer seguimiento del expediente.",
+          tip: null
+        }
+      },
+      warranty_free_remedy: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        tone: "tone-ok",
+        cite: "BOE-A-2007-20555#a121",
+        cites: ["BOE-A-2007-20555#a119", "BOE-A-2007-20555#a120", "BOE-A-2007-20555#a121", "EU-32019L0771#a11"],
+        en: {
+          badge: "3-year legal warranty · Seller burden of proof",
+          verdict: "The seller must repair or replace the phone for free",
+          summary: "Within the first 2 years from delivery (and especially at 3 months), Spanish & EU consumer law presumes the defect existed at delivery. The company cannot deny warranty unless it proves misuse or impact damage.",
+          steps: [
+            { label: "3 months", text: "Defect presumed original" },
+            { label: "Your right", text: "Free repair or replacement" },
+            { label: "If refused", text: "OMIC / Consumer claim" }
+          ],
+          actions: [
+            "Send a written claim (email or official complaint form) citing Arts. 119–121 TRLGDCU and requesting free repair or replacement.",
+            "Attach your purchase receipt and photos/video showing the phone has no physical impact.",
+            "If they still refuse without technical proof of misuse, file a complaint at OMIC / Consumer Arbitration."
+          ],
+          deadline: "3-year total legal warranty; 2-year presumption in your favor from delivery.",
+          tip: "Key detail: You do NOT have to prove it wasn't your fault—during the first 2 years, the seller must prove misuse."
+        },
+        es: {
+          badge: "Garantía legal 3 años · Carga de prueba del vendedor",
+          verdict: "La empresa debe reparar o sustituir el teléfono sin coste",
+          summary: "Durante los 2 primeros años desde la entrega (y más aún a los 3 meses), la ley presume que el fallo venía de origen. La empresa NO puede rechazar la garantía sin probar un golpe o mal uso.",
+          steps: [
+            { label: "3 meses", text: "Presunción a tu favor" },
+            { label: "Derecho", text: "Reparación o sustitución gratis" },
+            { label: "Si niegan", text: "Hoja de reclamaciones / OMIC" }
+          ],
+          actions: [
+            "Reclama por escrito (email o burofax) citando los arts. 119–121 TRLGDCU y exigiendo reparación o sustitución gratuita.",
+            "Adjunta la factura y fotos/vídeo del estado intacto del móvil sin golpes ni humedad.",
+            "Si insisten sin informe técnico que pruebe mal uso, acude a la OMIC / Consumo o Junta Arbitral."
+          ],
+          deadline: "3 años de garantía legal total; presunción de defecto de origen durante los 2 primeros años.",
+          tip: "Dato clave: No tienes que demostrar que no se te cayó; durante los 2 primeros años es la empresa quien debe probar un mal uso."
+        }
+      },
+      warranty_year_three: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        tone: "tone-warn",
+        cite: "BOE-A-2007-20555#a119",
+        cites: ["BOE-A-2007-20555#a119", "BOE-A-2007-20555#a120"],
+        en: {
+          badge: "Year 2–3 · Technical proof may be required",
+          verdict: "Still under 3-year warranty, but you may need a technical report",
+          summary: "Between year 2 and year 3, the legal warranty still applies, but the seller can ask you to show the defect is original rather than normal wear.",
+          steps: [
+            { label: "Year 2–3", text: "Warranty still active" },
+            { label: "Proof", text: "Technical diagnostic" },
+            { label: "Remedy", text: "Repair / replacement" }
+          ],
+          actions: [
+            "Request an independent technical diagnostic stating the fault is a manufacturing/origin defect.",
+            "Submit the written claim with the invoice and technical report."
+          ],
+          deadline: "Within 3 years from original delivery.",
+          tip: null
+        },
+        es: {
+          badge: "Año 2 a 3 · Puede requerir informe técnico",
+          verdict: "Sigue en garantía de 3 años, pero pueden pedir informe de origen",
+          summary: "Pasados los 2 primeros años, la garantía sigue vigente hasta el 3.º, pero el vendedor puede pedir que acredites que el fallo es de fábrica y no por desgaste.",
+          steps: [
+            { label: "Año 2–3", text: "Garantía vigente" },
+            { label: "Prueba", text: "Informe técnico de origen" },
+            { label: "Medida", text: "Reparación / sustitución" }
+          ],
+          actions: [
+            "Obtén un diagnóstico técnico que confirme que el fallo es de origen.",
+            "Presenta reclamación escrita adjuntando factura e informe."
+          ],
+          deadline: "Dentro de los 3 años desde la entrega.",
+          tip: null
+        }
+      },
+      private_sale_civil: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        tone: "tone-warn",
+        cite: "BOE-A-1998-31063#a32",
+        cites: ["BOE-A-1998-31063#a32"],
+        en: {
+          badge: "Private-to-private · Civil Code",
+          verdict: "Consumer warranty law does not apply between private individuals",
+          summary: "When buying from a private individual rather than a business, TRLGDCU consumer rules do not apply; hidden-defect rules (6 months) or your written contract terms govern.",
+          steps: [
+            { label: "Check", text: "Private seller" },
+            { label: "Rule", text: "Civil Code / contract" },
+            { label: "Deadline", text: "6 months (hidden defects)" }
+          ],
+          actions: [
+            "Review your written contract or chat messages for any agreed terms.",
+            "Send a formal notice (burofax) within 6 months if claiming a hidden defect."
+          ],
+          deadline: "6 months from delivery for hidden defects between private parties.",
+          tip: null
+        },
+        es: {
+          badge: "Entre particulares · Código Civil",
+          verdict: "No aplica la garantía de consumo en ventas entre particulares",
+          summary: "Si compraste a un particular y no a una empresa, no rige el TRLGDCU sino el saneamiento por vicios ocultos del Código Civil (6 meses) o lo pactado por escrito.",
+          steps: [
+            { label: "Comprobar", text: "Vendedor particular" },
+            { label: "Norma", text: "Código Civil / contrato" },
+            { label: "Plazo", text: "6 meses (vicios ocultos)" }
+          ],
+          actions: [
+            "Revisa el contrato o mensajes donde conste el estado o el acuerdo sobre transferencia.",
+            "Envía requerimiento fehaciente (burofax) dentro de los 6 meses si reclamas vicios ocultos."
+          ],
+          deadline: "6 meses desde la entrega para reclamar vicios ocultos entre particulares.",
+          tip: null
+        }
+      },
+      car_gestoria_unfair: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        tone: "tone-ok",
+        cite: "BOE-A-1998-31063#a32",
+        cites: ["BOE-A-1998-31063#a32", "BOE-A-2007-20555#a60"],
+        en: {
+          badge: "Unfair / unagreed charge",
+          verdict: "You cannot be forced to pay an unagreed private agency fee",
+          summary: "Spanish traffic regulations let you complete the title transfer directly at DGT paying only the official fee. A dealer cannot impose an undisclosed private agency surcharge.",
+          steps: [
+            { label: "Law", text: "DGT allows direct filing" },
+            { label: "Rule", text: "No surprise surcharges" },
+            { label: "Action", text: "Refuse or claim at OMIC" }
+          ],
+          actions: [
+            "State in writing that you will handle the DGT transfer directly (or only pay the official DGT fee if not previously agreed).",
+            "Save screenshots of the advertised price without the agency fee.",
+            "If they insist or already charged you under pressure, request an official complaint form and file at OMIC / Consumer Affairs."
+          ],
+          deadline: "Buyer has 30 days after delivery to process the DGT transfer.",
+          tip: "Key detail: Only the official DGT traffic fee is mandatory by law; private agency fees require clear prior agreement."
+        },
+        es: {
+          badge: "Cargo no pactado · Abusivo",
+          verdict: "No pueden obligarte a pagar una gestoría privada no pactada",
+          summary: "El Reglamento General de Vehículos permite hacer el cambio de titularidad directamente ante la DGT pagando solo la tasa oficial. Un profesional no puede imponer sobrecostes de gestoría no informados.",
+          steps: [
+            { label: "Norma", text: "Trámite directo en DGT" },
+            { label: "Consumo", text: "Sin cargos sorpresa" },
+            { label: "Acción", text: "Negarse o reclamar OMIC" }
+          ],
+          actions: [
+            "Comunica por escrito que realizarás tú mismo el cambio en la DGT pagando la tasa oficial.",
+            "Guarda capturas del anuncio o presupuesto inicial donde no figuraba ese gasto.",
+            "Si insisten o ya lo cobraron por imposición, pide hoja de reclamaciones y acude a la OMIC / Consumo."
+          ],
+          deadline: "Dispones de 30 días desde la entrega para solicitar la transferencia en Tráfico.",
+          tip: "Dato clave: La ley solo exige la tasa oficial de Tráfico; una gestoría privada nunca es obligatoria sin pacto previo transparente."
+        }
+      },
+      car_gestoria_agreed: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        tone: "tone-warn",
+        cite: "BOE-A-2007-20555#a60",
+        cites: ["BOE-A-2007-20555#a60", "BOE-A-1998-31063#a32"],
+        en: {
+          badge: "Disclosed in advance",
+          verdict: "Valid if clearly disclosed & agreed, but demand itemized invoice",
+          summary: "If the agency fee was clearly broken down in the pre-contractual offer and accepted by you, it is enforceable; still, you have the right to the itemized DGT fee receipt.",
+          steps: [
+            { label: "Contract", text: "Disclosed beforehand" },
+            { label: "Right", text: "Itemized invoice" },
+            { label: "Proof", text: "DGT transfer receipt" }
+          ],
+          actions: [
+            "Request an itemized invoice separating the official DGT tax from agency fees.",
+            "Ask for the official DGT submission receipt."
+          ],
+          deadline: "Verify transfer completion within 30 days.",
+          tip: null
+        },
+        es: {
+          badge: "Pactado previamente",
+          verdict: "Válido si constaba desglosado, pero exige factura y justificante DGT",
+          summary: "Si el coste de gestoría venía desglosado con claridad antes de firmar y lo aceptaste, es exigible; aun así tienes derecho a factura desglosada de tasa DGT + honorarios.",
+          steps: [
+            { label: "Contrato", text: "Informado previamente" },
+            { label: "Derecho", text: "Factura desglosada" },
+            { label: "Prueba", text: "Justificante de Tráfico" }
+          ],
+          actions: [
+            "Exige factura que separe la tasa oficial de la DGT de los honorarios de gestoría.",
+            "Pide el justificante de presentación del cambio de titularidad en Tráfico."
+          ],
+          deadline: "Comprueba que la transferencia se registra en el plazo de 30 días.",
+          tip: null
+        }
+      },
+      agency_fee_refuse: {
+        pack_id: "arrendamientos-urbanos",
+        workflow_id: "arrendamientos_honorarios_inmobiliaria",
+        tone: "tone-ok",
+        cite: "BOE-A-1994-26003#a20",
+        cites: ["BOE-A-1994-26003#a20", "BOE-A-1994-26003#a2"],
+        en: {
+          badge: "Prohibited · Art. 20.1 LAU (Law 12/2023)",
+          verdict: "Illegal charge — the landlord must pay real estate agency fees",
+          summary: "Since May 2023 (Housing Law 12/2023), Art. 20.1 LAU mandates that real estate management and contract formalization costs for habitual housing leases are always borne by the landlord.",
+          steps: [
+            { label: "Rule", text: "Art. 20.1 LAU (2023)" },
+            { label: "Who pays", text: "Always the landlord" },
+            { label: "Action", text: "Refuse in writing" }
+          ],
+          actions: [
+            "Reply in writing (email/message) citing Art. 20.1 LAU and stating those fees belong to the landlord.",
+            "Save screenshots of the listing and messages demanding the agency fee.",
+            "If they refuse to rent without the illegal fee, file a complaint with Consumer Affairs / Regional Housing authority."
+          ],
+          deadline: "In force since 26 May 2023 for all new habitual housing leases.",
+          tip: "Key detail: It applies whether the landlord is an individual or a company."
+        },
+        es: {
+          badge: "Cobro prohibido · Art. 20.1 LAU (Ley 12/2023)",
+          verdict: "No te lo pueden cobrar — los honorarios los paga el arrendador",
+          summary: "Desde la Ley 12/2023, el art. 20.1 de la LAU obliga a que los gastos de gestión inmobiliaria y formalización en vivienda habitual corran siempre a cargo del arrendador (casero), nunca del inquilino.",
+          steps: [
+            { label: "Norma", text: "Art. 20.1 LAU (2023)" },
+            { label: "Obligado", text: "Siempre el arrendador" },
+            { label: "Acción", text: "Negativa por escrito" }
+          ],
+          actions: [
+            "Responde por escrito (email o mensaje) citando el art. 20.1 LAU y recordando que ese gasto corresponde al arrendador.",
+            "Guarda capturas del anuncio y conversaciones donde exigen la cuota.",
+            "Si insisten en cobrarla, presenta denuncia ante Consumo o el organismo autonómico de Vivienda."
+          ],
+          deadline: "Vigente desde el 26 de mayo de 2023 para todos los contratos de vivienda habitual.",
+          tip: "Dato clave: Da igual si el casero es persona física o empresa; la prohibición es imperativa."
+        }
+      },
+      agency_fee_refund: {
+        pack_id: "arrendamientos-urbanos",
+        workflow_id: "arrendamientos_honorarios_inmobiliaria",
+        tone: "tone-ok",
+        cite: "BOE-A-1994-26003#a20",
+        cites: ["BOE-A-1994-26003#a20", "BOE-A-1994-26003#a2"],
+        en: {
+          badge: "Refund claim · Art. 20.1 LAU",
+          verdict: "You can demand a full refund of the agency fee you already paid",
+          summary: "Even if you paid under pressure to secure the apartment, the charge is null by law (Art. 20.1 LAU) and you can reclaim the full amount.",
+          steps: [
+            { label: "Proof", text: "Receipt + lease contract" },
+            { label: "Notice", text: "Burofax / written demand" },
+            { label: "Deadline", text: "5 years to claim" }
+          ],
+          actions: [
+            "Send a formal written demand (burofax or certified email) citing Art. 20.1 LAU and attaching your payment receipt.",
+            "If they do not refund, file a Consumer claim or small-claims court action (juicio verbal, no lawyer needed under €2,000)."
+          ],
+          deadline: "5-year general limitation period to claim undue payment.",
+          tip: null
+        },
+        es: {
+          badge: "Reclamación de devolución · Art. 20.1 LAU",
+          verdict: "Puedes reclamar la devolución íntegra de la cuota ya pagada",
+          summary: "Aunque pagaras bajo presión para poder entrar al piso, ese cobro es nulo de pleno derecho según el art. 20.1 LAU y puedes exigir que te lo devuelvan.",
+          steps: [
+            { label: "Prueba", text: "Transferencia + contrato" },
+            { label: "Aviso", text: "Burofax de devolución" },
+            { label: "Plazo", text: "5 años para reclamar" }
+          ],
+          actions: [
+            "Envía requerimiento fehaciente (burofax o email certificado) a la inmobiliaria/arrendador citando el art. 20.1 LAU.",
+            "Si no devuelven el importe, acude a Consumo o juicio verbal (sin abogado ni procurador hasta 2.000 €)."
+          ],
+          deadline: "Plazo general de prescripción de 5 años desde el pago indebido.",
+          tip: null
+        }
+      },
+      seasonal_lease: {
+        pack_id: "arrendamientos-urbanos",
+        workflow_id: "arrendamientos_honorarios_inmobiliaria",
+        tone: "tone-warn",
+        cite: "BOE-A-1994-26003#a2",
+        cites: ["BOE-A-1994-26003#a2"],
+        en: {
+          badge: "Seasonal / non-habitual lease",
+          verdict: "Party agreement applies—unless seasonal status is simulated",
+          summary: "Genuine seasonal or commercial leases are excluded from Art. 20.1 LAU, but landlords cannot disguise a permanent home lease as 'seasonal' to bypass the law.",
+          steps: [
+            { label: "Check", text: "Real temporary reason?" },
+            { label: "If genuine", text: "Contract terms apply" },
+            { label: "If simulated", text: "Fraud of law (Art. 20.1)" }
+          ],
+          actions: [
+            "Check whether the contract states a real temporary cause (studies, temporary work transfer).",
+            "If you live there permanently and they labeled it 'seasonal' just to charge agency fees, challenge it as fraud of law."
+          ],
+          deadline: "Review contract clauses before signing or paying.",
+          tip: null
+        },
+        es: {
+          badge: "Alquiler de temporada / uso distinto",
+          verdict: "Rige el pacto, salvo que sea una falsa temporada en fraude de ley",
+          summary: "En alquileres de temporada reales o locales no aplica el art. 20.1 LAU, pero es ilegal disfrazar una vivienda habitual como 'temporada' solo para cobrar comisión al inquilino.",
+          steps: [
+            { label: "Revisar", text: "¿Hay causa temporal real?" },
+            { label: "Si es real", text: "Rige lo pactado" },
+            { label: "Si es ficticio", text: "Fraude de ley (art. 20.1)" }
+          ],
+          actions: [
+            "Comprueba si el contrato refleja una causa temporal real (estudios, traslado laboral).",
+            "Si es tu vivienda permanente y lo llaman 'temporada' para cobrarte inmobiliaria, puedes impugnarlo."
+          ],
+          deadline: "Revisa el tipo de contrato antes de firmar o abonar cantidades.",
+          tip: null
+        }
+      }
+    };
+
+    const FLOWS = {
+      admin_claim: {
+        pack_id: "procedimiento-administrativo",
+        workflow_id: "municipal_claim_silencio_madrid",
+        defaults: { has_filed: true, has_reply: false, involves_domain: false, ends_admin_way: true },
+        questions: [
+          {
+            key: "has_filed",
+            en: "I already filed a written request with receipt",
+            es: "Ya presenté un escrito con justificante de registro"
+          },
+          {
+            key: "has_reply",
+            showIf: (f) => f.has_filed,
+            en: "I received a written reply",
+            es: "He recibido respuesta por escrito"
+          },
+          {
+            key: "involves_domain",
+            showIf: (f) => f.has_filed,
+            en: "Involves public space / petition",
+            es: "Afecta a vía pública o petición"
+          },
+          {
+            key: "ends_admin_way",
+            showIf: (f) => f.has_filed,
+            en: "Main municipal body (ends admin way)",
+            es: "Órgano municipal principal (agota vía)"
+          }
+        ],
+        resolve: (f) => {
+          if (!f.has_filed) return "not_filed_yet";
+          if (!f.has_reply) {
+            if (!f.involves_domain) return "silence_pos";
+            return f.ends_admin_way ? "reposicion_silence" : "alzada_silence";
+          }
+          return f.ends_admin_way ? "reposicion_express" : "alzada_express";
+        }
+      },
+      ruido_vecinal: {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        workflow_id: "convivencia_ruido_vecinal",
+        defaults: { is_active_now: true, in_community_building: true },
+        questions: [
+          {
+            key: "is_active_now",
+            en: "Noise is happening now or repeatedly at night",
+            es: "El ruido ocurre ahora o de forma reiterada por la noche"
+          },
+          {
+            key: "in_community_building",
+            en: "Same residential building / homeowners community",
+            es: "Vivimos en el mismo edificio o comunidad de propietarios"
+          }
+        ],
+        resolve: (f) => {
+          if (f.is_active_now) return f.in_community_building ? "noise_police_and_community" : "noise_police_only";
+          return f.in_community_building ? "noise_community_past" : "noise_municipal_past";
+        }
+      },
+      mobile_warranty: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        defaults: { bought_from_business: true, within_two_years: true },
+        questions: [
+          {
+            key: "bought_from_business",
+            en: "Bought from a business / store (not a private seller)",
+            es: "Comprado a una empresa o tienda (no a un particular)"
+          },
+          {
+            key: "within_two_years",
+            showIf: (f) => f.bought_from_business,
+            en: "Less than 2 years since delivery",
+            es: "Han pasado menos de 2 años desde la entrega"
+          }
+        ],
+        resolve: (f) => {
+          if (!f.bought_from_business) return "private_sale_civil";
+          return f.within_two_years ? "warranty_free_remedy" : "warranty_year_three";
+        }
+      },
+      car_gestoria: {
+        pack_id: "consumo",
+        workflow_id: "consumo_garantia_y_compraventa",
+        defaults: { bought_from_business: true, prior_written_agreement: false },
+        questions: [
+          {
+            key: "bought_from_business",
+            en: "Seller is a car dealer / professional",
+            es: "El vendedor es un concesionario o compraventa profesional"
+          },
+          {
+            key: "prior_written_agreement",
+            showIf: (f) => f.bought_from_business,
+            en: "Agency fee was clearly disclosed and agreed before signing",
+            es: "La gestoría figuraba desglosada y aceptada antes de firmar"
+          }
+        ],
+        resolve: (f) => {
+          if (!f.bought_from_business) return "private_sale_civil";
+          return f.prior_written_agreement ? "car_gestoria_agreed" : "car_gestoria_unfair";
+        }
+      },
+      agency_fee: {
+        pack_id: "arrendamientos-urbanos",
+        workflow_id: "arrendamientos_honorarios_inmobiliaria",
+        defaults: { is_habitual_housing: true, already_paid: false },
+        questions: [
+          {
+            key: "is_habitual_housing",
+            en: "Habitual residence lease (not seasonal or commercial)",
+            es: "Alquiler de vivienda habitual (no temporada ni local)"
+          },
+          {
+            key: "already_paid",
+            showIf: (f) => f.is_habitual_housing,
+            en: "I already paid the agency fee",
+            es: "Ya he pagado esa cuota de inmobiliaria"
+          }
+        ],
+        resolve: (f) => {
+          if (!f.is_habitual_housing) return "seasonal_lease";
+          return f.already_paid ? "agency_fee_refund" : "agency_fee_refuse";
+        }
       }
     };
 
     // __PACK_DATA_START__ generated by poc/build_sample_pack.py - do not edit by hand
+    const PACKS = [
+      {
+        id: "procedimiento-administrativo",
+        title_es: "Procedimiento administrativo común",
+        title_en: "Common administrative procedure",
+        db_file: "sample_admin_pack.sqlite",
+        unit_count: 10,
+        edge_count: 8
+      },
+      {
+        id: "consumo",
+        title_es: "Consumo y garantías",
+        title_en: "Consumer rights & warranties",
+        db_file: "sample_consumo_pack.sqlite",
+        unit_count: 6,
+        edge_count: 4
+      },
+      {
+        id: "arrendamientos-urbanos",
+        title_es: "Arrendamientos urbanos",
+        title_en: "Urban housing leases",
+        db_file: "sample_arrendamientos_pack.sqlite",
+        unit_count: 2,
+        edge_count: 1
+      },
+      {
+        id: "propiedad-horizontal-y-ordenanzas",
+        title_es: "Propiedad horizontal y ordenanzas",
+        title_en: "Condominium & municipal ordinances",
+        db_file: "sample_convivencia_pack.sqlite",
+        unit_count: 2,
+        edge_count: 1
+      }
+    ];
+
     const UNITS = [
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a21",
         tier: "state",
         title: "Artículo 21. Obligación de resolver.",
@@ -1388,6 +2173,7 @@
         sha256: "65a1db28c0d86101cd3c2ad24b7cb1765297e4254e944ea081b2bc7e4331e4df"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a24",
         tier: "state",
         title: "Artículo 24. Silencio administrativo en procedimientos iniciados a solicitud del interesado.",
@@ -1398,6 +2184,7 @@
         diff: "-1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo.\n+1. En los procedimientos iniciados a solicitud del interesado, sin perjuicio de la resolución que la Administración debe dictar en la forma prevista en el apartado 3 de este artículo, el vencimiento del plazo máximo sin haberse notificado resolución expresa, legitima al interesado o interesados para entenderla estimada por silencio administrativo, debiendo expedirse certificado acreditativo del silencio en el plazo de diez días hábiles desde su solicitud."
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a112",
         tier: "state",
         title: "Artículo 112. Objeto y clases.",
@@ -1406,6 +2193,7 @@
         sha256: "03cd985422e9cfee840781c17aa109c6f17a1d35b6d8edb01790cc81a8dbd50c"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a121",
         tier: "state",
         title: "Artículo 121. Objeto (Recurso de alzada).",
@@ -1414,6 +2202,7 @@
         sha256: "2bdfff17320fb185d4a6dbe9b8d7c902690a0e6d7a28507701c264f28b2dfa98"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a122",
         tier: "state",
         title: "Artículo 122. Plazos (Recurso de alzada).",
@@ -1422,6 +2211,7 @@
         sha256: "19db3e22b2eb1a9ef3a637f686095ce9dbe77d1f3490e7d4e773be2a379ad3f7"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a123",
         tier: "state",
         title: "Artículo 123. Objeto y naturaleza (Recurso potestativo de reposición).",
@@ -1430,6 +2220,7 @@
         sha256: "7ebe3c59a58574b88c9e5e74e7c49c52a7999e6e8bc6f46446ed13baca407a51"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "BOE-A-2015-10565#a124",
         tier: "state",
         title: "Artículo 124. Plazos (Recurso potestativo de reposición).",
@@ -1438,6 +2229,7 @@
         sha256: "5349d1b0b8be62dc7733ca0f640b48fd5ced5959b459c58621f9448bd75509fe"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "ES-MD-MADRID-ORD-LIC-2022#a18",
         tier: "municipal",
         title: "Artículo 18. Plazo máximo de resolución y silencio en licencias municipales.",
@@ -1446,6 +2238,7 @@
         sha256: "6c2396f771af7f6a59cb6898d1bdfcbd2da73d3ffa4a8b157f41d185c1fc98b7"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "ES-MD-MADRID-ORD-LIC-2022#a22",
         tier: "municipal",
         title: "Artículo 22. Fin de la vía administrativa en resoluciones municipales.",
@@ -1454,30 +2247,131 @@
         sha256: "b3694f189316b96b0f8b8d85819b6e60d6a2aad4ee3d010eeb1a4bc4e2ddeba1"
       },
       {
+        pack_id: "procedimiento-administrativo",
         citation_key: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave",
         tier: "doctrine",
         title: "Doctrina sobre motivación obligatoria de 'perjuicio grave al interés general' y prohibición de beneficio del silencio propio.",
         body: "La invocación genérica de conceptos jurídicos indeterminados como 'perjuicio grave al interés general' sin hechos concretos ni informe técnico individualizado vulnera el deber de motivación y genera indefensión. Asimismo, la Administración no puede beneficiarse de su propia inactividad cuando la ley establece silencio positivo, ni oponer plazos de recurso frente a actos presuntos.",
         url: "https://www.defensordelpueblo.es/resoluciones/",
         sha256: "f2acf066737157774a2dd2ff0be6f4af7179a866af1165fd577f5b39036fcecf"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "BOE-A-2007-20555#a119",
+        tier: "state",
+        title: "Artículo 119. Plazos de manifestación de la falta de conformidad y garantía legal.",
+        body: "En el contrato de compraventa de bienes nuevos adquiridos a un empresario, el vendedor responde de las faltas de conformidad que se manifiesten en un plazo de tres años desde la entrega del bien. En bienes de segunda mano puede pactarse un plazo menor, nunca inferior a un año.",
+        url: "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a119",
+        sha256: "55d4b01beb4cd0b9115249e30b41aaa62e39ab79a929753041e6b4fff01fceb7"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "BOE-A-2007-20555#a120",
+        tier: "state",
+        title: "Artículo 120. Medidas correctoras: reparación, sustitución, rebaja o resolución.",
+        body: "Si el bien no es conforme, el consumidor puede elegir entre su reparación o su sustitución gratuita, salvo que una opción resulte imposible o desproporcionada. Las medidas deben ejecutarse en plazo razonable y sin mayores inconvenientes; si fallan o persiste el defecto, procede la rebaja del precio o la resolución del contrato.",
+        url: "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a120",
+        sha256: "b0e7c9b865e01f7927202d0713f747733ea37c225621c514fe8df0f1c8fde3dd"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "BOE-A-2007-20555#a121",
+        tier: "state",
+        title: "Artículo 121. Carga de la prueba durante los dos primeros años.",
+        body: "Salvo prueba en contrario, se presume que las faltas de conformidad que se manifiesten en los dos años siguientes a la entrega del bien ya existían cuando el bien se entregó, excepto cuando esta presunción sea incompatible con la naturaleza del bien o la índole de la falta de conformidad.",
+        url: "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a121",
+        sha256: "7c2d6e4bfdba634d6e7fc7b039359dfa235e79af625cdc34b4740eb6d8346153"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "BOE-A-2007-20555#a60",
+        tier: "state",
+        title: "Artículo 60 y 89. Transparencia de precios y prohibición de cargos no solicitados.",
+        body: "Antes de contratar, el empresario debe informar de forma clara y comprensible del precio total final, incluidos impuestos y gastos adicionales. Son abusivas las cláusulas que impongan al consumidor servicios accesorios no solicitados o gastos de gestión privada sin aceptación expresa previa.",
+        url: "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a60",
+        sha256: "83e7450b4ac4093f5e1c2011262159b3f3c0adaa215e9ac6bf473c5a34fd5303"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "EU-32019L0771#a11",
+        tier: "state",
+        title: "Directiva (UE) 2019/771, art. 11. Presunción de falta de conformidad en la Unión.",
+        body: "Cualquier falta de conformidad que se manifieste en el plazo de un año (ampliado a dos años en España) desde la entrega del bien se presume existente en el momento de la entrega, salvo prueba en contrario aportada por el vendedor.",
+        url: "https://eur-lex.europa.eu/eli/dir/2019/771/oj",
+        sha256: "626569f935c0894299950c3e275f3a9b5785b0d219317d77f955c4ec3724ec9b"
+      },
+      {
+        pack_id: "consumo",
+        citation_key: "BOE-A-1998-31063#a32",
+        tier: "state",
+        title: "Reglamento General de Vehículos (RD 2822/1998), art. 32. Cambio de titularidad en Tráfico.",
+        body: "El cambio de titularidad de un vehículo se tramita ante la Jefatura de Tráfico mediante solicitud y abono de la tasa oficial de Tráfico, pudiendo realizarlo directamente el comprador o mediante representante autorizado; la ley no obliga a contratar una gestoría privada.",
+        url: "https://www.boe.es/eli/es/rd/1998/12/23/2822/con#a32",
+        sha256: "9cd1749aec040f81432a3b6486da98b2b3c3d09e8d5016b622c1ead1f07f7beb"
+      },
+      {
+        pack_id: "arrendamientos-urbanos",
+        citation_key: "BOE-A-1994-26003#a2",
+        tier: "state",
+        title: "Artículo 2 y 3 LAU. Arrendamiento de vivienda habitual frente a uso distinto de vivienda.",
+        body: "Se considera arrendamiento de vivienda el que recae sobre una edificación habitable cuyo destino primordial es satisfacer la necesidad permanente de vivienda del arrendatario. Los contratos de temporada o uso distinto se rigen prioritariamente por la voluntad de las partes.",
+        url: "https://www.boe.es/eli/es/l/1994/11/24/29/con#a2",
+        sha256: "033faee5544120e4b8bc2206bb8b24167ff11e81b48216b48b1f728b7c8a2678"
+      },
+      {
+        pack_id: "arrendamientos-urbanos",
+        citation_key: "BOE-A-1994-26003#a20",
+        tier: "state",
+        title: "Artículo 20.1 LAU (redacción Ley 12/2023). Gastos de gestión inmobiliaria y formalización.",
+        body: "En los arrendamientos de vivienda habitual, los gastos de gestión inmobiliaria y los de formalización del contrato serán a cargo del arrendador, con independencia de si el arrendador es persona física o jurídica.",
+        url: "https://www.boe.es/eli/es/l/1994/11/24/29/con#a20",
+        sha256: "3aa3c3424cba89cb93c5dac0ab6f582d3222a97c3880a191e5155c50961ed94a"
+      },
+      {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        citation_key: "BOE-A-1960-10906#a7_2",
+        tier: "municipal",
+        title: "Artículo 7.2 Ley de Propiedad Horizontal. Actividades molestas o ruidosas en comunidad.",
+        body: "Al propietario y al ocupante del piso o local no les está permitido desarrollar en él actividades prohibidas en los estatutos, dañosas para la finca o que contravengan las disposiciones sobre actividades molestas o ruidosas. El presidente de la comunidad puede requerir el cese inmediato bajo apercibimiento de acción judicial de cesación.",
+        url: "https://www.boe.es/eli/es/l/1960/07/21/49/con#a7",
+        sha256: "1ed86203e7845c1617c69e70c5b2010ffac1ca021a7dcead818f635b6a25bae5"
+      },
+      {
+        pack_id: "propiedad-horizontal-y-ordenanzas",
+        citation_key: "ES-MD-MADRID-ORD-RUIDO#a15",
+        tier: "municipal",
+        title: "Ordenanza de Protección contra la Contaminación Acústica, art. 15 y denuncia municipal.",
+        body: "Superar los límites acústicos en horario nocturno o causar ruidos vecinales reiterados constituye infracción administrativa sancionable. Cualquier ciudadano puede solicitar la intervención de la Policía Municipal para medición acústica y levantar acta de denuncia administrativa ante el Ayuntamiento.",
+        url: "https://sede.madrid.es/ordenanzas/opcat-2011#art15",
+        sha256: "e7299ea6716b478d3c0eacf502eec8df3f60252611fb94ffcd92fecb3e0f41a3"
       }
     ];
 
     const EDGES = [
-      { from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a21", rel: "implements", conf: "assisted_audited" },
-      { from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "assisted_audited" },
-      { from: "ES-MD-MADRID-ORD-LIC-2022#a22", to: "BOE-A-2015-10565#a123", rel: "implements", conf: "assisted_audited" },
-      { from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "ES-MD-MADRID-ORD-LIC-2022#a18", rel: "interprets", conf: "assisted_audited" },
-      { from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "BOE-A-2015-10565#a24", rel: "interprets", conf: "assisted_audited" },
-      { from: "BOE-A-2015-10565#a24", to: "BOE-A-2015-10565#a21", rel: "cites", conf: "deterministic" },
-      { from: "BOE-A-2015-10565#a121", to: "BOE-A-2015-10565#a112", rel: "cites", conf: "deterministic" },
-      { from: "BOE-A-2015-10565#a122", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "deterministic" }
+      { pack_id: "procedimiento-administrativo", from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a21", rel: "implements", conf: "assisted_audited" },
+      { pack_id: "procedimiento-administrativo", from: "ES-MD-MADRID-ORD-LIC-2022#a18", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "assisted_audited" },
+      { pack_id: "procedimiento-administrativo", from: "ES-MD-MADRID-ORD-LIC-2022#a22", to: "BOE-A-2015-10565#a123", rel: "implements", conf: "assisted_audited" },
+      { pack_id: "procedimiento-administrativo", from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "ES-MD-MADRID-ORD-LIC-2022#a18", rel: "interprets", conf: "assisted_audited" },
+      { pack_id: "procedimiento-administrativo", from: "DOCTRINA-DP-TS-SILENCIO#motivacion-perjuicio-grave", to: "BOE-A-2015-10565#a24", rel: "interprets", conf: "assisted_audited" },
+      { pack_id: "procedimiento-administrativo", from: "BOE-A-2015-10565#a24", to: "BOE-A-2015-10565#a21", rel: "cites", conf: "deterministic" },
+      { pack_id: "procedimiento-administrativo", from: "BOE-A-2015-10565#a121", to: "BOE-A-2015-10565#a112", rel: "cites", conf: "deterministic" },
+      { pack_id: "procedimiento-administrativo", from: "BOE-A-2015-10565#a122", to: "BOE-A-2015-10565#a24", rel: "cites", conf: "deterministic" },
+      { pack_id: "consumo", from: "BOE-A-2007-20555#a119", to: "BOE-A-2007-20555#a120", rel: "cites", conf: "assisted_audited" },
+      { pack_id: "consumo", from: "BOE-A-2007-20555#a121", to: "BOE-A-2007-20555#a119", rel: "implements", conf: "assisted_audited" },
+      { pack_id: "consumo", from: "EU-32019L0771#a11", to: "BOE-A-2007-20555#a121", rel: "interprets", conf: "assisted_audited" },
+      { pack_id: "consumo", from: "BOE-A-1998-31063#a32", to: "BOE-A-2007-20555#a60", rel: "cites", conf: "assisted_audited" },
+      { pack_id: "arrendamientos-urbanos", from: "BOE-A-1994-26003#a2", to: "BOE-A-1994-26003#a20", rel: "cites", conf: "assisted_audited" },
+      { pack_id: "propiedad-horizontal-y-ordenanzas", from: "BOE-A-1960-10906#a7_2", to: "ES-MD-MADRID-ORD-RUIDO#a15", rel: "cites", conf: "assisted_audited" }
     ];
     // __PACK_DATA_END__
 
     let lang = "en";
     let activeView = "citizen";
     let hasSubmitted = false;
+    let activeFlowId = "admin_claim";
+    let flowFacts = { ...FLOWS.admin_claim.defaults };
+    let enabledPacks = new Set(PACKS.map((p) => p.id));
+    let selectedPackFilter = PACKS[0].id;
     let selectedCite = "BOE-A-2015-10565#a24";
     let driftOn = false;
     let filterText = "";
@@ -1486,10 +2380,6 @@
 
     const promptEl = document.getElementById("userPrompt");
     const evidenceInputEl = document.getElementById("evidenceInput");
-    const chkFiled = document.getElementById("chkFiled");
-    const chkReply = document.getElementById("chkReply");
-    const chkDomain = document.getElementById("chkDomain");
-    const chkFinal = document.getElementById("chkFinal");
 
     function escapeRegExp(str) {
       return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -1615,30 +2505,96 @@
       return { redact, count };
     }
 
-    function inferFactsFromText(raw) {
-      const s = raw.toLowerCase();
-      const notFiled = /(no he presentado|todavía no|todavia no|aún no|aun no|haven't filed|not filed|want to ask|quiero pedir)/.test(s);
-      const noReply = /(no me contest|no contest|nadie me ha contest|sin contest|sin respuesta|no respond|hasn't replied|has not replied|haven't replied|no reply)/.test(s);
-      const hasReply = !notFiled && !noReply && /(deneg|rechaz|contest|resoluci|notific|denied|rejected|replied|perjuicio|vague|harm)/.test(s);
-      const isPublic = /(terraza|vía pública|via publica|dominio público|dominio publico|acera|sidewalk|public space|petition|petición)/.test(s);
-      const isSubordinate = /(subordinad|dependiente|superior|alzada|hierarchical)/.test(s);
-
-      chkFiled.checked = !notFiled;
-      chkReply.checked = hasReply;
-      chkDomain.checked = isPublic;
-      chkFinal.checked = !isSubordinate;
+    function routeIntakeText(raw) {
+      const s = (raw || "").toLowerCase();
+      if (enabledPacks.has("propiedad-horizontal-y-ordenanzas") && /(ruido|vecin[oa]|molesti|decibel|son[óo]metro|fiesta|m[úu]sica|noise|neighbor|loud|disturbance)/.test(s)) {
+        activeFlowId = "ruido_vecinal";
+        flowFacts = {
+          ...FLOWS.ruido_vecinal.defaults,
+          is_active_now: !/(pasado|ayer|termin[óo]|ended|yesterday)/.test(s),
+          in_community_building: !/(local|bar|discoteca|otro edificio|outside|venue)/.test(s)
+        };
+        return;
+      }
+      if (enabledPacks.has("consumo") && /(m[óo]vil|tel[ée]fono|phone|smartphone|garant[íi]a|warranty|defecto|defect|fallo|no se hace cargo|ca[íi]do|dropped|reparar|repair)/.test(s)) {
+        activeFlowId = "mobile_warranty";
+        flowFacts = {
+          ...FLOWS.mobile_warranty.defaults,
+          bought_from_business: !/(particular|wallapop|private seller|individual)/.test(s),
+          within_two_years: !/(3 años|tres años|more than 2 years|más de 2 años)/.test(s)
+        };
+        return;
+      }
+      if (enabledPacks.has("consumo") && /(coche|veh[íi]culo|car|vehicle|gestor[íi]a|cambio de nombre|transferencia|title transfer|dgt|concesionario|dealer)/.test(s)) {
+        activeFlowId = "car_gestoria";
+        flowFacts = {
+          ...FLOWS.car_gestoria.defaults,
+          bought_from_business: !/(particular|private seller|individual)/.test(s),
+          prior_written_agreement: /(firm[ée]|pactado|agreed|disclosed)/.test(s)
+        };
+        return;
+      }
+      if (enabledPacks.has("arrendamientos-urbanos") && /(inmobiliaria|arrendador|arrendatario|casero|alquiler|alquilar|piso|vivienda|landlord|agency fee|real estate|rent|lease|tenant)/.test(s)) {
+        activeFlowId = "agency_fee";
+        flowFacts = {
+          ...FLOWS.agency_fee.defaults,
+          is_habitual_housing: !/(temporada|local|oficina|seasonal|commercial|office)/.test(s),
+          already_paid: /(ya pagu[ée]|already paid|devolv)/.test(s)
+        };
+        return;
+      }
+      if (enabledPacks.has("procedimiento-administrativo") && /(ayuntamiento|licencia|silencio|solicitud|escrito|expediente|recurso|alzada|reposici[óo]n|city council|permit|silence|filed|administration|municipal|terraza|perjuicio)/.test(s)) {
+        activeFlowId = "admin_claim";
+        const notFiled = /(no he presentado|todavía no|todavia no|aún no|aun no|haven't filed|not filed|want to ask|quiero pedir)/.test(s);
+        const noReply = /(no me contest|no contest|nadie me ha contest|sin contest|sin respuesta|no respond|hasn't replied|has not replied|haven't replied|no reply)/.test(s);
+        const hasReply = !notFiled && !noReply && /(deneg|rechaz|contest|resoluci|notific|denied|rejected|replied|perjuicio|vague|harm)/.test(s);
+        const isPublic = /(terraza|vía pública|via publica|dominio público|dominio publico|acera|sidewalk|public space|petition|petición)/.test(s);
+        const isSubordinate = /(subordinad|dependiente|superior|alzada|hierarchical)/.test(s);
+        flowFacts = {
+          has_filed: !notFiled,
+          has_reply: hasReply,
+          involves_domain: isPublic,
+          ends_admin_way: !isSubordinate
+        };
+        return;
+      }
+      activeFlowId = "out_of_scope";
+      flowFacts = {};
     }
 
     function resolveOutcomeKey() {
-      if (!chkFiled.checked) return "not_filed_yet";
-      const reply = chkReply.checked;
-      const domain = chkDomain.checked;
-      const finalBody = chkFinal.checked;
-      if (!reply) {
-        if (!domain) return "silence_pos";
-        return finalBody ? "reposicion_silence" : "alzada_silence";
+      if (activeFlowId === "out_of_scope") return "out_of_scope";
+      return FLOWS[activeFlowId].resolve(flowFacts);
+    }
+
+    function renderClarifyPanel() {
+      const panel = document.getElementById("clarifyPanel");
+      const row = document.getElementById("factsRow");
+      if (!hasSubmitted || activeFlowId === "out_of_scope") {
+        panel.className = "clarify-panel hidden";
+        row.innerHTML = "";
+        return;
       }
-      return finalBody ? "reposicion_express" : "alzada_express";
+      panel.className = "clarify-panel";
+      row.innerHTML = "";
+      const flow = FLOWS[activeFlowId];
+      flow.questions.forEach((q) => {
+        if (q.showIf && !q.showIf(flowFacts)) return;
+        const label = document.createElement("label");
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.checked = Boolean(flowFacts[q.key]);
+        input.addEventListener("change", () => {
+          flowFacts[q.key] = input.checked;
+          bundleFeedback = "";
+          render();
+        });
+        const span = document.createElement("span");
+        span.textContent = q[lang];
+        label.appendChild(input);
+        label.appendChild(span);
+        row.appendChild(label);
+      });
     }
 
     function renderStatic() {
@@ -1653,15 +2609,10 @@
       document.getElementById("privacyNote").textContent = t.privacyNote;
       document.getElementById("analyzeBtn").textContent = t.analyzeBtn;
       document.getElementById("clarifyTitle").textContent = t.clarifyTitle;
-      document.getElementById("lblFiled").textContent = t.lblFiled;
-      document.getElementById("lblReply").textContent = t.lblReply;
-      document.getElementById("lblDomain").textContent = t.lblDomain;
-      document.getElementById("lblFinal").textContent = t.lblFinal;
       document.getElementById("auditIntro").textContent = t.auditIntro;
       document.getElementById("searchBox").placeholder = t.searchPlaceholder;
       document.getElementById("lblUserPrompt").textContent = t.promptLabel;
       document.getElementById("lblSearchBox").textContent = t.searchLabel;
-      document.getElementById("scopeNote").textContent = t.scopeNote;
       document.getElementById("evidenceSummaryTitle").textContent = t.evidenceSummaryTitle;
       document.getElementById("evidencePocTag").textContent = t.evidencePocTag;
       document.getElementById("loadSampleDocBtn").textContent = t.loadSampleDocBtn;
@@ -1681,12 +2632,9 @@
 
       document.getElementById("citizenView").className = activeView === "citizen" ? "" : "hidden";
       document.getElementById("auditView").className = activeView === "audit" ? "" : "hidden";
+      document.getElementById("citizenShell").className = "citizen-shell" + (hasSubmitted ? " has-result" : "");
       document.getElementById("resultArea").className = hasSubmitted ? "" : "hidden";
-
-      const filed = chkFiled.checked;
-      document.getElementById("wrapReply").className = filed ? "" : "hidden";
-      document.getElementById("wrapDomain").className = filed ? "" : "hidden";
-      document.getElementById("wrapFinal").className = filed ? "" : "hidden";
+      renderClarifyPanel();
 
       const isDark = document.documentElement.getAttribute("data-theme") === "dark";
       document.getElementById("themeBtn").textContent = isDark ? t.themeLight : t.themeDark;
@@ -1732,16 +2680,49 @@
 
     function buildCleanCaseBundle(key) {
       const t = I18N[lang];
-      const out = OUTCOMES[key];
-      const copy = out[lang];
       const redactor = createRedactor();
-
       const rawNarrative = promptEl.value.trim();
       const rawEvidence = evidenceInputEl.value.trim();
-      // Redact evidence first so structured names harvested from headers also scrub narrative
       const cleanEvidence = rawEvidence ? redactor.redact(rawEvidence, { toMarkdown: true }) : "";
       const cleanNarrative = rawNarrative ? redactor.redact(rawNarrative, { toMarkdown: false }) : "";
       const piiCount = redactor.count();
+      const isEs = lang === "es";
+
+      if (key === "out_of_scope") {
+        const lines = isEs
+          ? [
+              "# Isonoma — Relato Anonimizado (Ámbito fuera de cobertura PoC)",
+              "",
+              "> **Nota:** Este asunto no corresponde a ninguno de los 4 packs `.sqlite` cargados en esta PoC. No se incluyen artículos inventados.",
+              "",
+              "## Relato ciudadano (100 % Anonimizado — Cero PII)",
+              cleanNarrative || "_(Sin relato libre introducido)_",
+              "",
+              "## Prueba documental aportada (Markdown anonimizado)",
+              cleanEvidence || "_(No se adjuntó documento opcional del caso)_",
+              ""
+            ]
+          : [
+              "# Isonoma — Anonymized Narrative (Outside PoC Coverage)",
+              "",
+              "> **Note:** This topic does not match any of the 4 `.sqlite` packs loaded in this PoC. No uncited articles are included.",
+              "",
+              "## Citizen narrative (100% Anonymized — Zero PII)",
+              cleanNarrative || "_(No free-text narrative entered)_",
+              "",
+              "## Attached documentary evidence (anonymized Markdown)",
+              cleanEvidence || "_(No optional case document attached)_",
+              ""
+            ];
+        return { filename: "isonoma-anonymized-narrative.md", markdown: lines.join("\n"), piiCount };
+      }
+
+      const out = OUTCOMES[key];
+      const copy = out[lang];
+      const flow = FLOWS[activeFlowId];
+      const packId = out.pack_id || flow.pack_id;
+      const packMeta = PACKS.find((p) => p.id === packId) || PACKS[0];
+      const workflowId = out.workflow_id || flow.workflow_id;
 
       const citeKeys = out.cites;
       const citedUnits = citeKeys
@@ -1751,19 +2732,11 @@
       const relevantEdges = EDGES.filter((e) => citeSet.has(e.from) && citeSet.has(e.to));
       const anyDrifted = driftOn && citedUnits.some((u) => Boolean(u.drifted_sha256));
 
-      const isEs = lang === "es";
       const yes = isEs ? "Sí" : "Yes";
       const no = "No";
-      const filed = chkFiled.checked;
-
-      const factsLines = [
-        `- ${t.lblFiled}: **${filed ? yes : no}**`
-      ];
-      if (filed) {
-        factsLines.push(`- ${t.lblReply}: **${chkReply.checked ? yes : no}**`);
-        factsLines.push(`- ${t.lblDomain}: **${chkDomain.checked ? yes : no}**`);
-        factsLines.push(`- ${t.lblFinal}: **${chkFinal.checked ? yes : no}**`);
-      }
+      const factsLines = flow.questions
+        .filter((q) => !q.showIf || q.showIf(flowFacts))
+        .map((q) => `- ${q[lang]}: **${flowFacts[q.key] ? yes : no}**`);
 
       const stepsLines = copy.steps.map((s, i) => `${i + 1}. **${s.label}:** ${s.text}`);
       const actionLines = copy.actions.map((a) => `- ${a}`);
@@ -1797,8 +2770,8 @@
             `> **Alcance:** Investigación normativa y orientación procedimental ciudadana anclada a fuentes públicas oficiales. **No constituye consejo jurídico vinculante** ni sustituye la opción de acudir a un abogado o profesional especializado.`,
             "",
             "## Metadatos de Veracidad y Privacidad",
-            "- **Paquete normativo:** `es-md-madrid-admin-poc` (`sample_admin_pack.sqlite`)",
-            "- **Flujo declarativo auditado:** `municipal_claim_silencio_madrid` (`v0.1.0`)",
+            "- **Paquete normativo:** `" + packMeta.id + "` (`" + packMeta.db_file + "`)",
+            "- **Flujo declarativo auditado:** `" + workflowId + "` (`v0.1.0`)",
             `- **Estado de integridad normativa:** ${anyDrifted ? "ALERTA DE REFORMA SHA-256 EN ARTÍCULO CITADO" : "SHA-256 verificado (0 discrepancias)"}`,
             `- **Privacidad local (pipeline estilo antiquarIO):** ${piiCount} menciones PII anonimizadas en el navegador · 0 bytes enviados a servidores externos`,
             "",
@@ -1863,8 +2836,8 @@
             `> **Scope:** Lawful citizen legal research and procedural orientation anchored to official public sources. **Not binding legal advice** and never a substitute for consulting a qualified lawyer or specialist.`,
             "",
             "## Truthfulness & Privacy Metadata",
-            "- **Legal Graph Pack:** `es-md-madrid-admin-poc` (`sample_admin_pack.sqlite`)",
-            "- **Audited Declarative Workflow:** `municipal_claim_silencio_madrid` (`v0.1.0`)",
+            "- **Legal Graph Pack:** `" + packMeta.id + "` (`" + packMeta.db_file + "`)",
+            "- **Audited Declarative Workflow:** `" + workflowId + "` (`v0.1.0`)",
             `- **Statutory Integrity Status:** ${anyDrifted ? "SHA-256 REFORM DRIFT FLAGGED ON CITED STATUTE" : "SHA-256 verified (0 drift mismatches)"}`,
             `- **Local Privacy Shield (antiquarIO-style pipeline):** ${piiCount} PII spans stripped in browser · 0 bytes transmitted externally`,
             "",
@@ -1962,7 +2935,7 @@
         btn.textContent = copy.label;
         btn.addEventListener("click", () => {
           promptEl.value = copy.text;
-          inferFactsFromText(copy.text);
+          routeIntakeText(copy.text);
           hasSubmitted = true;
           render();
         });
@@ -1974,6 +2947,37 @@
       if (!hasSubmitted) return;
       const t = I18N[lang];
       const key = resolveOutcomeKey();
+      const el = document.getElementById("verdictContainer");
+
+      if (key === "out_of_scope") {
+        const activePacks = PACKS.filter((p) => enabledPacks.has(p.id));
+        const packsList = activePacks.length
+          ? activePacks.map((p) => `<li><code>${p.id}</code> — ${lang === "es" ? p.title_es : p.title_en}</li>`).join("")
+          : `<li>${lang === "es" ? "Ningún pack activo actualmente (actívalos en Visor normativo)." : "No packs currently enabled (enable them in Legal pack viewer)."}</li>`;
+        el.innerHTML = `
+          <article class="verdict-box">
+            <div class="verdict-pill tone-warn"><span class="verdict-dot"></span>${t.outOfScopeBadge}</div>
+            <h3 class="verdict-title">${t.outOfScopeTitle}</h3>
+            <p class="verdict-summary">${t.outOfScopeDesc}</p>
+            <ul class="action-list">${packsList}</ul>
+            <div class="bundle-box">
+              <div class="bundle-copy">
+                <div class="bundle-title">${t.bundleTitle}</div>
+                <p class="bundle-desc">${t.bundleDesc}</p>
+              </div>
+              <div class="bundle-actions">
+                <button id="downloadBundleBtn" type="button" class="primary-btn">${t.downloadNarrativeBtn}</button>
+              </div>
+              <span id="bundleStatus" class="bundle-status ${bundleFeedback ? "" : "hidden"}" aria-live="polite">${bundleFeedback}</span>
+            </div>
+          </article>
+        `;
+        document.getElementById("downloadBundleBtn").addEventListener("click", () => {
+          downloadCleanCaseBundle("out_of_scope");
+        });
+        return;
+      }
+
       const out = OUTCOMES[key];
       const copy = out[lang];
 
@@ -1988,7 +2992,6 @@
           ? `<div class="drift-alert">${t.driftCitizenAlert}</div>`
           : "";
 
-      const el = document.getElementById("verdictContainer");
       el.innerHTML = `
         <article class="verdict-box">
           <div class="verdict-pill ${out.tone}"><span class="verdict-dot"></span>${copy.badge}</div>
@@ -2035,9 +3038,69 @@
 
       document.getElementById("jumpAuditBtn").addEventListener("click", () => {
         selectedCite = out.cite;
+        selectedPackFilter = out.pack_id || FLOWS[activeFlowId].pack_id;
         activeView = "audit";
         render();
         document.getElementById("reader").focus();
+      });
+    }
+
+    function renderPackStrip() {
+      const strip = document.getElementById("packStrip");
+      if (activeView !== "audit") {
+        strip.innerHTML = "";
+        return;
+      }
+      const t = I18N[lang];
+      strip.innerHTML = "";
+
+      const allPill = document.createElement("div");
+      allPill.className = "pack-pill" + (selectedPackFilter === "all" ? " active" : "");
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = "pack-select-btn";
+      allBtn.textContent = `${t.allPacksLabel} (${UNITS.length})`;
+      allBtn.addEventListener("click", () => {
+        selectedPackFilter = "all";
+        render();
+      });
+      allPill.appendChild(allBtn);
+      strip.appendChild(allPill);
+
+      PACKS.forEach((p) => {
+        const isOn = enabledPacks.has(p.id);
+        const pill = document.createElement("div");
+        pill.className =
+          "pack-pill" +
+          (selectedPackFilter === p.id ? " active" : "") +
+          (isOn ? "" : " disabled");
+
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.className = "pack-toggle-cb";
+        cb.checked = isOn;
+        cb.title = t.packToggleTitle;
+        cb.setAttribute("aria-label", `${p.id} (${t.packToggleTitle})`);
+        cb.addEventListener("change", () => {
+          if (cb.checked) enabledPacks.add(p.id);
+          else enabledPacks.delete(p.id);
+          render();
+        });
+
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pack-select-btn";
+        btn.textContent = `${lang === "es" ? p.title_es : p.title_en} (${p.unit_count})`;
+        btn.addEventListener("click", () => {
+          selectedPackFilter = p.id;
+          const firstInPack = UNITS.find((u) => u.pack_id === p.id);
+          if (firstInPack) selectedCite = firstInPack.citation_key;
+          render();
+        });
+
+        pill.appendChild(cb);
+        pill.appendChild(btn);
+        strip.appendChild(pill);
       });
     }
 
@@ -2060,10 +3123,12 @@
         const items = UNITS.filter(
           (u) =>
             u.tier === tier.key &&
+            (selectedPackFilter === "all" || u.pack_id === selectedPackFilter) &&
             (!q ||
               u.title.toLowerCase().includes(q) ||
               u.body.toLowerCase().includes(q) ||
-              u.citation_key.toLowerCase().includes(q))
+              u.citation_key.toLowerCase().includes(q) ||
+              u.pack_id.toLowerCase().includes(q))
         );
         if (!items.length) return;
 
@@ -2081,8 +3146,7 @@
           btn.type = "button";
           if (u.citation_key === selectedCite) btn.className = "selected";
           btn.innerHTML = `
-            <span>${u.title}${isDrifted ? '<span class="u-drift">[DRIFT]</span>' : ""}</span>
-            <span class="u-key">${u.citation_key}</span>
+            <span class="u-title">${u.title}${isDrifted ? '<span class="u-drift">[DRIFT]</span>' : ""}</span>
           `;
           btn.addEventListener("click", () => {
             selectedCite = u.citation_key;
@@ -2105,22 +3169,22 @@
       }
       const t = I18N[lang];
       const u = UNITS.find((x) => x.citation_key === selectedCite) || UNITS[0];
+      const packMeta = PACKS.find((p) => p.id === u.pack_id);
+      const packTitle = packMeta ? (lang === "es" ? packMeta.title_es : packMeta.title_en) : u.pack_id;
       const isDrifted = driftOn && Boolean(u.drifted_sha256);
+      const isPackEnabled = enabledPacks.has(u.pack_id);
       const edges = EDGES.filter((e) => e.from === u.citation_key || e.to === u.citation_key);
 
       const diffHtml = isDrifted
         ? `<div class="diff-pre">${t.driftMismatch}\nprevious: ${u.sha256}\nobserved: ${u.drifted_sha256}\n\n${u.diff}</div>`
         : "";
 
-      const edgeHtml = edges
-        .map((e) =>
-          e.from === u.citation_key
-            ? `<div>&rarr; <strong>${e.rel}</strong> &rarr; <code>${e.to}</code> (${e.conf})</div>`
-            : `<div>&larr; <strong>${e.rel}</strong> &larr; <code>${e.from}</code> (${e.conf})</div>`
-        )
-        .join("");
-
       el.innerHTML = `
+        <div class="reader-badges">
+          <span class="reader-badge">${packTitle}</span>
+          <span class="reader-badge">${t.tiers[u.tier] || u.tier}</span>
+          ${isPackEnabled ? "" : `<span class="reader-badge" style="color:var(--warn)">${t.packDisabledTag}</span>`}
+        </div>
         <h3>${u.title}</h3>
         <div class="article-meta">
           ${u.citation_key} · <a href="${u.url}" target="_blank" rel="noopener noreferrer">${t.officialSource}</a><br/>
@@ -2128,11 +3192,34 @@
         </div>
         <div class="article-body">${u.body}</div>
         ${diffHtml}
-        <div class="edge-list">
+        <div class="edge-list" id="edgeList">
           <strong>${t.edgesTitle} (${edges.length})</strong>
-          ${edgeHtml}
         </div>
       `;
+
+      const edgeListEl = document.getElementById("edgeList");
+      edges.forEach((e) => {
+        const isOut = e.from === u.citation_key;
+        const targetKey = isOut ? e.to : e.from;
+        const targetUnit = UNITS.find((x) => x.citation_key === targetKey);
+        const relText = isOut ? (t.relOut[e.rel] || e.rel) : (t.relIn[e.rel] || e.rel);
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "edge-link";
+        btn.innerHTML = `
+          <span class="edge-rel">${relText}</span>
+          <span>${targetUnit ? targetUnit.title : targetKey}</span>
+        `;
+        btn.addEventListener("click", () => {
+          selectedCite = targetKey;
+          if (selectedPackFilter !== "all" && targetUnit && targetUnit.pack_id !== selectedPackFilter) {
+            selectedPackFilter = targetUnit.pack_id;
+          }
+          render();
+          document.getElementById("reader").focus();
+        });
+        edgeListEl.appendChild(btn);
+      });
     }
 
     function render() {
@@ -2140,6 +3227,7 @@
       renderExamples();
       renderEvidence();
       renderVerdict();
+      renderPackStrip();
       renderTree();
       renderReader();
     }
@@ -2147,7 +3235,7 @@
     document.getElementById("intakeForm").addEventListener("submit", (e) => {
       e.preventDefault();
       bundleFeedback = "";
-      inferFactsFromText(promptEl.value || evidenceInputEl.value);
+      routeIntakeText(promptEl.value || evidenceInputEl.value);
       hasSubmitted = true;
       render();
     });
@@ -2173,12 +3261,7 @@
       renderEvidence();
     });
 
-    [chkFiled, chkReply, chkDomain, chkFinal].forEach((c) =>
-      c.addEventListener("change", () => {
-        bundleFeedback = "";
-        render();
-      })
-    );
+
     document.getElementById("tabCitizen").addEventListener("click", () => {
       activeView = "citizen";
       render();
