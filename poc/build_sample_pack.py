@@ -14,6 +14,7 @@ from check_drift import check_drift
 from pack_utils import (
     DEFAULT_DB_PATH,
     FIXTURES_DIR,
+    POC_DIR,
     SPEC_DIR,
     parse_boe_xml,
     sha256_text,
@@ -22,6 +23,47 @@ from pack_utils import (
 VIEWER_PATH = Path(__file__).resolve().parent.parent / "docs" / "index.html"
 _MARKER_START = "// __PACK_DATA_START__"
 _MARKER_END = "// __PACK_DATA_END__"
+
+PACK_SPECS: list[dict[str, Any]] = [
+    {
+        "id": "procedimiento-administrativo",
+        "title_es": "Procedimiento administrativo común",
+        "title_en": "Common administrative procedure",
+        "db_path": DEFAULT_DB_PATH,
+        "description": "Seed PoC: BOE Ley 39/2015 + Madrid Ordinance + Open Doctrine",
+        "boe_xml": "boe_ley39_2015_extract.xml",
+        "json_bundles": ["municipal_ordinance_extract.json", "open_doctrine_ombudsman.json"],
+        "workflow": "workflow_admin_claim.json",
+        "reformed_xml": "boe_ley39_2015_reformed.xml",
+    },
+    {
+        "id": "consumo",
+        "title_es": "Consumo y garantías",
+        "title_en": "Consumer rights & warranties",
+        "db_path": POC_DIR / "sample_consumo_pack.sqlite",
+        "description": "PoC: TRLGDCU + Directive (EU) 2019/771 + DGT vehicle transfer",
+        "json_bundles": ["consumo_trlgdcu_eu_extract.json"],
+        "workflow": "workflow_consumo.json",
+    },
+    {
+        "id": "arrendamientos-urbanos",
+        "title_es": "Arrendamientos urbanos",
+        "title_en": "Urban housing leases",
+        "db_path": POC_DIR / "sample_arrendamientos_pack.sqlite",
+        "description": "PoC: LAU Ley 29/1994 + Ley 12/2023 agency fee reform",
+        "json_bundles": ["arrendamientos_lau_extract.json"],
+        "workflow": "workflow_arrendamientos.json",
+    },
+    {
+        "id": "propiedad-horizontal-y-ordenanzas",
+        "title_es": "Propiedad horizontal y ordenanzas",
+        "title_en": "Condominium & municipal ordinances",
+        "db_path": POC_DIR / "sample_convivencia_pack.sqlite",
+        "description": "PoC: Ley de Propiedad Horizontal + Noise ordinance",
+        "json_bundles": ["ruido_lph_ordenanza_extract.json"],
+        "workflow": "workflow_ruido_vecinal.json",
+    },
+]
 
 
 def _insert_source(conn: sqlite3.Connection, src: dict[str, Any], fetched_at: str) -> None:
@@ -111,8 +153,9 @@ def _load_json_bundle(path: Path) -> tuple[dict[str, Any], list[dict[str, Any]],
     return src, units, pending_edges
 
 
-def build_pack(db_path: Path) -> dict[str, int]:
-    """Build sample_admin_pack.sqlite from fixtures and return summary counts."""
+def build_pack_from_spec(spec: dict[str, Any]) -> dict[str, int]:
+    """Build one Open Legal Graph Pack (.sqlite) from a PACK_SPECS entry."""
+    db_path: Path = spec["db_path"]
     if db_path.exists():
         db_path.unlink()
 
@@ -126,54 +169,52 @@ def build_pack(db_path: Path) -> dict[str, int]:
         conn.executemany(
             "INSERT INTO pack_metadata (key, value) VALUES (?, ?)",
             [
-                ("pack_id", "es-md-madrid-admin-poc"),
+                ("pack_id", spec["id"]),
                 ("schema_version", "0.1.0"),
                 ("built_at", now_iso),
-                ("description", "Seed PoC: BOE Ley 39/2015 + Madrid Ordinance + Open Doctrine"),
+                ("description", spec["description"]),
             ],
         )
 
-        # 1. Deterministic BOE Consolidado XML ingestion
-        boe_bundle = parse_boe_xml(FIXTURES_DIR / "boe_ley39_2015_extract.xml")
-        _insert_source(conn, boe_bundle["source"], now_iso)
-        for unit in boe_bundle["units"]:
-            _insert_unit(conn, unit)
+        deterministic_edges: list[tuple[str, str, str, str, str]] = []
+        if spec.get("boe_xml"):
+            boe_bundle = parse_boe_xml(FIXTURES_DIR / spec["boe_xml"])
+            _insert_source(conn, boe_bundle["source"], now_iso)
+            for unit in boe_bundle["units"]:
+                _insert_unit(conn, unit)
 
-        # Deterministic intra-statute edges extracted from explicit BOE cross-references
-        deterministic_edges = [
-            (
-                "BOE-A-2015-10565#a24",
-                "BOE-A-2015-10565#a21",
-                "cites",
-                "el vencimiento del plazo máximo sin haberse notificado resolución expresa",
-                "deterministic",
-            ),
-            (
-                "BOE-A-2015-10565#a121",
-                "BOE-A-2015-10565#a112",
-                "cites",
-                "Las resoluciones y actos a que se refiere el artículo 112.1",
-                "deterministic",
-            ),
-            (
-                "BOE-A-2015-10565#a122",
-                "BOE-A-2015-10565#a24",
-                "cites",
-                "salvo en el supuesto previsto en el artículo 24.1, tercer párrafo",
-                "deterministic",
-            ),
-        ]
+            deterministic_edges = [
+                (
+                    "BOE-A-2015-10565#a24",
+                    "BOE-A-2015-10565#a21",
+                    "cites",
+                    "el vencimiento del plazo máximo sin haberse notificado resolución expresa",
+                    "deterministic",
+                ),
+                (
+                    "BOE-A-2015-10565#a121",
+                    "BOE-A-2015-10565#a112",
+                    "cites",
+                    "Las resoluciones y actos a que se refiere el artículo 112.1",
+                    "deterministic",
+                ),
+                (
+                    "BOE-A-2015-10565#a122",
+                    "BOE-A-2015-10565#a24",
+                    "cites",
+                    "salvo en el supuesto previsto en el artículo 24.1, tercer párrafo",
+                    "deterministic",
+                ),
+            ]
 
-        # 2. Assisted/audited municipal ordinance + open doctrine
         pending_edges: list[dict[str, Any]] = []
-        for fname in ("municipal_ordinance_extract.json", "open_doctrine_ombudsman.json"):
+        for fname in spec.get("json_bundles", []):
             src, units, edges = _load_json_bundle(FIXTURES_DIR / fname)
             _insert_source(conn, src, now_iso)
             for unit in units:
                 _insert_unit(conn, unit)
             pending_edges.extend(edges)
 
-        # Resolve citation_keys -> unit IDs
         key_to_id = dict(
             conn.execute("SELECT citation_key, id FROM normative_units").fetchall()
         )
@@ -202,128 +243,169 @@ def build_pack(db_path: Path) -> dict[str, int]:
 
         conn.commit()
 
-        counts = {
+        return {
             "sources": conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0],
             "normative_units": conn.execute("SELECT COUNT(*) FROM normative_units").fetchone()[0],
             "edges": conn.execute("SELECT COUNT(*) FROM edges").fetchone()[0],
         }
-        return counts
     finally:
         conn.close()
+
+
+def build_pack(db_path: Path) -> dict[str, int]:
+    """Build the default administrative pack at db_path (backwards-compatible helper)."""
+    spec = dict(PACK_SPECS[0])
+    spec["db_path"] = db_path
+    return build_pack_from_spec(spec)
 
 
 def _js(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
 
-def _viewer_block(db_path: Path) -> str:
-    """Render the UNITS/EDGES JS block from the built pack plus reform drift."""
-    conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
-    try:
-        units = conn.execute(
-            """
-            SELECT nu.citation_key, s.jurisdiction_level AS tier, nu.title,
-                   nu.body_text, nu.official_url, nu.content_sha256
-            FROM normative_units nu
-            JOIN sources s ON nu.source_id = s.id
-            ORDER BY nu.rowid
-            """
-        ).fetchall()
-        edges = conn.execute(
-            """
-            SELECT fu.citation_key AS from_key, tu.citation_key AS to_key,
-                   e.relation_type, e.confidence
-            FROM edges e
-            JOIN normative_units fu ON fu.id = e.from_unit_id
-            JOIN normative_units tu ON tu.id = e.to_unit_id
-            ORDER BY (e.confidence = 'deterministic'), e.rowid
-            """
-        ).fetchall()
-    finally:
-        conn.close()
+def _viewer_block(specs: list[dict[str, Any]]) -> str:
+    """Render the PACKS/UNITS/EDGES JS block from all built legal-area packs."""
+    unit_lines: list[str] = []
+    edge_lines: list[str] = []
+    pack_lines: list[str] = []
 
-    findings = {
-        f["citation_key"]: f
-        for f in check_drift(
-            db_path,
-            FIXTURES_DIR / "boe_ley39_2015_reformed.xml",
-            FIXTURES_DIR / "workflow_admin_claim.json",
+    for spec in specs:
+        db_path: Path = spec["db_path"]
+        conn = sqlite3.connect(db_path)
+        conn.row_factory = sqlite3.Row
+        try:
+            units = conn.execute(
+                """
+                SELECT nu.citation_key, s.jurisdiction_level AS tier, nu.title,
+                       nu.body_text, nu.official_url, nu.content_sha256
+                FROM normative_units nu
+                JOIN sources s ON nu.source_id = s.id
+                ORDER BY nu.rowid
+                """
+            ).fetchall()
+            edges = conn.execute(
+                """
+                SELECT fu.citation_key AS from_key, tu.citation_key AS to_key,
+                       e.relation_type, e.confidence
+                FROM edges e
+                JOIN normative_units fu ON fu.id = e.from_unit_id
+                JOIN normative_units tu ON tu.id = e.to_unit_id
+                ORDER BY (e.confidence = 'deterministic'), e.rowid
+                """
+            ).fetchall()
+        finally:
+            conn.close()
+
+        findings: dict[str, dict[str, Any]] = {}
+        if spec.get("reformed_xml") and spec.get("workflow"):
+            findings = {
+                f["citation_key"]: f
+                for f in check_drift(
+                    db_path,
+                    FIXTURES_DIR / spec["reformed_xml"],
+                    FIXTURES_DIR / spec["workflow"],
+                )
+                if f["status"] == "affected_by_reform"
+            }
+
+        pack_lines.append(
+            "      {\n        "
+            + ",\n        ".join(
+                [
+                    f"id: {_js(spec['id'])}",
+                    f"title_es: {_js(spec['title_es'])}",
+                    f"title_en: {_js(spec['title_en'])}",
+                    f"db_file: {_js(db_path.name)}",
+                    f"unit_count: {len(units)}",
+                    f"edge_count: {len(edges)}",
+                ]
+            )
+            + "\n      }"
         )
-        if f["status"] == "affected_by_reform"
-    }
 
-    unit_lines = []
-    for i, u in enumerate(units):
-        fields = [
-            f"citation_key: {_js(u['citation_key'])}",
-            f"tier: {_js(u['tier'])}",
-            f"title: {_js(u['title'])}",
-            f"body: {_js(u['body_text'])}",
-            f"url: {_js(u['official_url'])}",
-            f"sha256: {_js(u['content_sha256'])}",
-        ]
-        finding = findings.get(u["citation_key"])
-        if finding:
-            changed = [
-                line
-                for line in finding["diff_summary"].splitlines()
-                if line[:1] in ("-", "+") and not line.startswith(("---", "+++"))
+        for u in units:
+            fields = [
+                f"pack_id: {_js(spec['id'])}",
+                f"citation_key: {_js(u['citation_key'])}",
+                f"tier: {_js(u['tier'])}",
+                f"title: {_js(u['title'])}",
+                f"body: {_js(u['body_text'])}",
+                f"url: {_js(u['official_url'])}",
+                f"sha256: {_js(u['content_sha256'])}",
             ]
-            fields.append(f"drifted_sha256: {_js(finding['observed_sha256'])}")
-            fields.append(f"diff: {_js(chr(10).join(changed))}")
-        suffix = "," if i < len(units) - 1 else ""
-        unit_lines.append("      {\n        " + ",\n        ".join(fields) + "\n      }" + suffix)
+            finding = findings.get(u["citation_key"])
+            if finding:
+                changed = [
+                    line
+                    for line in finding["diff_summary"].splitlines()
+                    if line[:1] in ("-", "+") and not line.startswith(("---", "+++"))
+                ]
+                fields.append(f"drifted_sha256: {_js(finding['observed_sha256'])}")
+                fields.append(f"diff: {_js(chr(10).join(changed))}")
+            unit_lines.append("      {\n        " + ",\n        ".join(fields) + "\n      }")
 
-    edge_lines = []
-    for i, e in enumerate(edges):
-        line = (
-            f"      {{ from: {_js(e['from_key'])}, to: {_js(e['to_key'])}, "
-            f'rel: {_js(e["relation_type"])}, conf: {_js(e["confidence"])} }}'
-        )
-        edge_lines.append(line + ("," if i < len(edges) - 1 else ""))
+        for e in edges:
+            edge_lines.append(
+                f"      {{ pack_id: {_js(spec['id'])}, from: {_js(e['from_key'])}, to: {_js(e['to_key'])}, "
+                f'rel: {_js(e["relation_type"])}, conf: {_js(e["confidence"])} }}'
+            )
 
     return "\n".join(
         [
             f"    {_MARKER_START} generated by poc/build_sample_pack.py - do not edit by hand",
+            "    const PACKS = [",
+            ",\n".join(pack_lines),
+            "    ];",
+            "",
             "    const UNITS = [",
-            *unit_lines,
+            ",\n".join(unit_lines),
             "    ];",
             "",
             "    const EDGES = [",
-            *edge_lines,
+            ",\n".join(edge_lines),
             "    ];",
             f"    {_MARKER_END}",
         ]
     )
 
 
-def _sync_viewer(db_path: Path) -> None:
+def _sync_viewer(specs: list[dict[str, Any]]) -> None:
     """Replace the marker-delimited data block in docs/index.html."""
     text = VIEWER_PATH.read_text(encoding="utf-8")
     start = text.rfind("\n", 0, text.index(_MARKER_START)) + 1
     end = text.find("\n", text.index(_MARKER_END) + len(_MARKER_END))
-    VIEWER_PATH.write_text(text[:start] + _viewer_block(db_path) + text[end:], encoding="utf-8")
+    VIEWER_PATH.write_text(text[:start] + _viewer_block(specs) + text[end:], encoding="utf-8")
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build sample_admin_pack.sqlite.")
+    parser = argparse.ArgumentParser(description="Build Open Legal Graph Packs (.sqlite).")
     parser.add_argument(
         "--output",
         type=Path,
-        default=DEFAULT_DB_PATH,
-        help=f"Output SQLite path (default: {DEFAULT_DB_PATH})",
+        default=None,
+        help="Optional single SQLite output path for the default admin pack",
     )
     args = parser.parse_args()
 
-    counts = build_pack(args.output)
-    _sync_viewer(args.output)
-    print(f"Built Open Legal Graph Pack: {args.output}")
-    print(
-        f"  sources={counts['sources']}  "
-        f"normative_units={counts['normative_units']}  "
-        f"edges={counts['edges']}"
-    )
+    if args.output is not None:
+        counts = build_pack(args.output)
+        print(f"Built Open Legal Graph Pack: {args.output}")
+        print(
+            f"  sources={counts['sources']}  "
+            f"normative_units={counts['normative_units']}  "
+            f"edges={counts['edges']}"
+        )
+        return
+
+    for spec in PACK_SPECS:
+        counts = build_pack_from_spec(spec)
+        print(f"Built Open Legal Graph Pack [{spec['id']}]: {spec['db_path']}")
+        print(
+            f"  sources={counts['sources']}  "
+            f"normative_units={counts['normative_units']}  "
+            f"edges={counts['edges']}"
+        )
+    _sync_viewer(PACK_SPECS)
     print("Synced viewer data block: docs/index.html")
 
 
