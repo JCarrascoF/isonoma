@@ -9,7 +9,14 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from pack_utils import DEFAULT_DB_PATH, FIXTURES_DIR
+from pack_utils import DEFAULT_DB_PATH, FIXTURES_DIR, POC_DIR
+
+WORKFLOW_SUITES: list[tuple[Path, Path]] = [
+    (FIXTURES_DIR / "workflow_admin_claim.json", DEFAULT_DB_PATH),
+    (FIXTURES_DIR / "workflow_consumo.json", POC_DIR / "sample_consumo_pack.sqlite"),
+    (FIXTURES_DIR / "workflow_arrendamientos.json", POC_DIR / "sample_arrendamientos_pack.sqlite"),
+    (FIXTURES_DIR / "workflow_ruido_vecinal.json", POC_DIR / "sample_convivencia_pack.sqlite"),
+]
 
 
 def _matches_condition(condition: dict[str, Any], facts: dict[str, Any]) -> bool:
@@ -93,12 +100,8 @@ def run_golden_cases(workflow: dict[str, Any], db_path: Path) -> bool:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Evaluate Isonoma declarative legal workflow.")
-    parser.add_argument(
-        "--workflow",
-        type=Path,
-        default=FIXTURES_DIR / "workflow_admin_claim.json",
-    )
-    parser.add_argument("--db", type=Path, default=DEFAULT_DB_PATH)
+    parser.add_argument("--workflow", type=Path, default=None)
+    parser.add_argument("--db", type=Path, default=None)
     parser.add_argument(
         "--case",
         type=str,
@@ -107,14 +110,15 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    workflow = json.loads(args.workflow.read_text(encoding="utf-8"))
-
     if args.case:
+        wf_path = args.workflow or (FIXTURES_DIR / "workflow_admin_claim.json")
+        db_path = args.db or DEFAULT_DB_PATH
+        workflow = json.loads(wf_path.read_text(encoding="utf-8"))
         matches = [c for c in workflow["golden_cases"] if c["id"] == args.case]
         if not matches:
             raise SystemExit(f"Unknown case id: {args.case}")
         case = matches[0]
-        res = evaluate_workflow(workflow, case["input_facts"], args.db)
+        res = evaluate_workflow(workflow, case["input_facts"], db_path)
         print(f"Case: {case['description']}")
         for step in res["states"]:
             print(f"\n== {step['title']} ==")
@@ -124,10 +128,23 @@ def main() -> None:
                 unit = res["resolved_citations"].get(key)
                 if unit:
                     print(f"   Citation [{key}] ({unit['status']}): {unit['title']}")
-    else:
-        ok = run_golden_cases(workflow, args.db)
-        if not ok:
-            raise SystemExit(1)
+        return
+
+    suites = (
+        [(args.workflow or FIXTURES_DIR / "workflow_admin_claim.json", args.db or DEFAULT_DB_PATH)]
+        if (args.workflow is not None or args.db is not None)
+        else WORKFLOW_SUITES
+    )
+
+    all_ok = True
+    for wf_path, db_path in suites:
+        workflow = json.loads(wf_path.read_text(encoding="utf-8"))
+        print(f"=== {workflow['id']} ({db_path.name}) ===")
+        ok = run_golden_cases(workflow, db_path)
+        all_ok = all_ok and ok
+
+    if not all_ok:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
