@@ -252,13 +252,6 @@ def build_pack_from_spec(spec: dict[str, Any]) -> dict[str, int]:
         conn.close()
 
 
-def build_pack(db_path: Path) -> dict[str, int]:
-    """Build the default administrative pack at db_path (backwards-compatible helper)."""
-    spec = dict(PACK_SPECS[0])
-    spec["db_path"] = db_path
-    return build_pack_from_spec(spec)
-
-
 def _js(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -388,7 +381,10 @@ def main() -> None:
     args = parser.parse_args()
 
     if args.output is not None:
-        counts = build_pack(args.output)
+        spec = dict(PACK_SPECS[0])
+        spec["db_path"] = args.output
+        counts = build_pack_from_spec(spec)
+        _sync_viewer([spec])
         print(f"Built Open Legal Graph Pack: {args.output}")
         print(
             f"  sources={counts['sources']}  "
