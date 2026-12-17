@@ -29,9 +29,9 @@ Isonoma ayuda a saltar las primeras barreras de **investigación normativa, comp
 
 ### El origen real: de la autodefensa ciudadana a la herramienta
 
-Isonoma no nació en un laboratorio, sino tras años ejerciendo derechos por cuenta propia: desde una reclamación ante el Centro Europeo del Consumidor por un teléfono defectuoso y recurrir una multa fuera de plazo, hasta **cinco años de escritos y reclamaciones ante el Ayuntamiento de Madrid**.
+Isonoma no nació en un laboratorio, sino tras años ejerciendo derechos por cuenta propia: desde una reclamación transfronteriza ante el Centro Europeo del Consumidor por un teléfono defectuoso y recurrir una multa de tráfico fuera de plazo, hasta **cinco años de escritos y reclamaciones ante el Ayuntamiento de Madrid**.
 
-Al intentar pasar esos cinco años de PDFs escaneados, fotos y resoluciones a herramientas como **NotebookLM** para fundamentar el caso ante una instancia superior, aparecieron dos muros inmediatos:
+Al intentar pasar esos cinco años de PDFs escaneados, fotos y escritos a herramientas como **NotebookLM** para fundamentar el caso ante una instancia superior, aparecieron dos muros inmediatos:
 1. **El muro de la privacidad:** Los documentos e imágenes arrastran nombres, DNI, direcciones y metadatos que no pueden subirse en crudo a nubes comerciales —mientras que un hardware doméstico modesto no puede ejecutar modelos frontera en local. De esa necesidad nació [`antiquarIO`](https://github.com/JCarrascoF/antiquarIO) para convertir y anonimizar pruebas en local antes de consultar nada.
 2. **El muro de la veracidad legal:** La IA generalista sigue inventando artículos, desconoce ordenanzas municipales o mezcla normas derogadas. **Isonoma** cierra el círculo anclando cada consulta en normativa oficial verificable y actualizada, y exportando un dossier limpio y anonimizado listo para cualquier IA local o externa.
 
