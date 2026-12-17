@@ -94,14 +94,20 @@ isonoma/
 │   │   ├── boe_ley39_2015_reformed.xml      # Reforma simulada para probar detección SHA-256
 │   │   ├── municipal_ordinance_extract.json # Extracto asistido/auditado de ordenanza de Madrid
 │   │   ├── open_doctrine_ombudsman.json     # Nodo de doctrina pública sobre conceptos indeterminados
-│   │   └── workflow_admin_claim.json        # Flujo declarativo ciudadano + 4 golden cases
+│   │   ├── workflow_admin_claim.json        # Flujo declarativo ciudadano + 4 golden cases
+│   │   ├── consumo_trlgdcu_eu_extract.json # Extracto TRLGDCU + Directiva (UE) 2019/771 sobre garantía y compraventa
+│   │   ├── workflow_consumo.json           # Flujo de garantía y cargos impuestos + 2 golden cases
+│   │   ├── arrendamientos_lau_extract.json # Extracto LAU Ley 29/1994 + reforma Ley 12/2023 de honorarios
+│   │   ├── workflow_arrendamientos.json    # Flujo de honorarios de inmobiliaria + 1 golden case
+│   │   ├── ruido_lph_ordenanza_extract.json # Extracto LPH + ordenanza municipal de ruido vecinal
+│   │   └── workflow_ruido_vecinal.json     # Flujo de ruido vecinal + 1 golden case
 │   ├── pack_utils.py              # Utilidades compartidas XML y SHA-256 (solo stdlib)
-│   ├── build_sample_pack.py       # Compila las fixtures en poc/sample_admin_pack.sqlite; sincroniza datos del visor
-│   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y los tests de regresión
+│   ├── build_sample_pack.py       # Compila los 4 packs por ámbito legal (.sqlite); sincroniza datos del visor
+│   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y las suites golden de los 4 packs
 │   ├── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
 │   └── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
 └── docs/
-    └── index.html                 # Guía ciudadana autocontenida (EN / ES), vista previa de anonimización local, exportación Clean Case Bundle (.md) y grafo
+    └── index.html                 # Guía ciudadana autocontenida (EN / ES), visor normativo de packs, vista previa de anonimización local, exportación Clean Case Bundle (.md) y grafo
 ```
 
 ---
@@ -111,10 +117,10 @@ isonoma/
 Requiere **Python 3.9+** sin dependencias externas (`sqlite3`, `xml.etree.ElementTree`, `hashlib`, `json`).
 
 ```bash
-# 1. Compilar el Open Legal Graph Pack (.sqlite) y sincronizar los datos del visor en docs/index.html
+# 1. Compilar los 4 Open Legal Graph Packs (.sqlite) y sincronizar los datos del visor en docs/index.html
 python3 poc/build_sample_pack.py
 
-# 2. Ejecutar el evaluador determinista de flujos y los 4 golden cases
+# 2. Ejecutar el evaluador determinista de flujos y los 8 golden cases
 python3 poc/evaluate_workflow.py
 
 # 3. Inspeccionar un caso ciudadano concreto con citas literales
@@ -140,10 +146,10 @@ Para explorar el prototipo interactivo ciudadano en local —incluyendo **entrad
 
 | Trimestre | Foco de Ingeniería | Entregables Verificables |
 |---|---|---|
-| **Q1** *(Jun–Ago 2027)* | **Anonimizador Local de Pruebas y Compilador `.sqlite` Multi-nivel** | Desacoplar `antiquarIO` de macOS/MLX para Linux/CPU/Docker (conversión de documentos/PDFs del caso a Markdown óptimo para IA con anonimización PII total en local); publicar especificación v1.0 de *Open Legal Graph Pack*; conectores XML deterministas (`Akoma Ntoso`, `EUR-Lex`, `BOE`), ingesta asistida de ordenanzas PDF y monitor `SHA-256` de reformas. |
-| **Q2** *(Sep–Nov 2027)* | **Jerarquías, Solapamientos, Jurisprudencia y Plazos Procedimentales** | Motor declarativo auditable para jerarquía/prioridades multi-nivel y solapamientos normativos; enlace con jurisprudencia pública y doctrina del Defensor del Pueblo para conceptos jurídicos indeterminados; máquinas de estado procedimentales con cómputo de plazos y suites de regresión (*Golden Tests*). |
-| **Q3** *(Dic 2027–Feb 2028)* | **Interfaz Ciudadana sin Jerga y Triple Salida de IA** | Stack `docker compose` llave en mano para individuos e instancias comunitarias/públicas con consulta guiada en lenguaje llano, subida y revisión local de pruebas anonimizadas, árbol interactivo de verificación normativa y **triple salida hacia IA**: modelo local, API / servidor Open MCP y exportación portable de *Clean Case Bundle (`.md`)*. |
-| **Q4** *(Mar–May 2028)* | **Validación Ciudadana Real y Guías de Adaptación** | 1–2 paquetes normativos multi-nivel auditados (derechos de consumo UE/España y procedimiento administrativo local); validación real de usabilidad con ciudadanía junto a 2–3 asociaciones, colectivos o clínicas jurídicas; guías abiertas de replicación y adaptación jurisdiccional. |
+| **Q1** *(Jun–Ago 2027)* | **Cimiento Legal: Ingesta, Jerarquía y Vigencia** | Conectores a boletines XML oficiales (`Akoma Ntoso`, `EUR-Lex`, `BOE`), ordenanzas locales y jurisprudencia pública para empaquetar leyes en `.sqlite` portables conservando títulos, artículos, jerarquía/solapamientos, procedimientos/plazos y monitor `SHA-256` de reformas. |
+| **Q2** *(Sep–Nov 2027)* | **Pruebas del Caso y Privacidad Local en Linux/Docker** | Desacoplar `antiquarIO` de macOS/MLX para Linux/CPU/Docker e integrarlo para subir documentos del caso (escritos, notificaciones, PDFs escaneados, imágenes), convertirlos a Markdown óptimo para IA y anonimizarlos por completo en local. |
+| **Q3** *(Dic 2027–Feb 2028)* | **Herramienta Ciudadana sin Jerga y Triple Salida de IA** | Stack `docker compose` llave en mano para individuos e instancias ciudadanas/de prensa/públicas con consulta en lenguaje llano, navegación legal/procedimental junto a pruebas anonimizadas y **triple salida hacia IA**: modelo local, API / servidor Open MCP y exportación de *Clean Case Bundle (`.md`)*. |
+| **Q4** *(Mar–May 2028)* | **Validación Real y Guías de Adaptación** | 1–2 paquetes normativos multi-nivel auditados (consumo UE/España, vivienda y procedimiento administrativo local); validación real con ciudadanía junto a 2–3 asociaciones ciudadanas, de consumidores o de prensa; guías abiertas de replicación y adaptación jurisdiccional. |
 
 ### Qué dejamos deliberadamente fuera
 
