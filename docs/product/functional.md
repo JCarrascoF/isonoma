@@ -11,7 +11,7 @@ Isonoma ayuda a cualquier ciudadano sin formación jurídica a consultar, compre
 
 ## 2. Capacidades principales
 
-1. **Entrada guiada sin jerga jurídica:** relato libre de la situación cotidiana + preguntas binarias posteriores que sitúan al ciudadano de forma determinista en el nodo exacto del procedimiento.
+1. **Entrada guiada sin jerga jurídica:** relato libre de la situación cotidiana, enrutamiento determinista hacia el pack normativo del ámbito correspondiente (o aviso explícito si el caso queda fuera de los packs cargados) y preguntas binarias posteriores que sitúan al ciudadano en el nodo exacto del procedimiento.
 2. **Hoja de ruta accionable:** veredicto claro, secuencia visual compacta, lista concreta de acciones y plazo clave.
 3. **Aportación de pruebas y anonimización local (`antiquarIO`):** conversión de documentos reales del caso a Markdown limpio óptimo para IA con eliminación local de datos personales (`[PERSON_1]`, `[ID_DOC_1]`, `[ADDRESS_1]`, etc.) antes de salir hacia terceros.
 4. **Triple vía segura hacia IA:** uso con modelo local, conexión vía API / Open MCP o descarga de un dossier portable autocontenido (*Clean Case Bundle*, `.md`) con relato y pruebas 100 % anonimizados junto a los artículos literales vigentes, condiciones y plazos.
