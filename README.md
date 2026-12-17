@@ -25,7 +25,15 @@ Isonoma lowers the first barriers to **legitimate citizen legal research, compre
 ### Who Runs Isonoma (Same Open Stack)
 
 - **Individuals (*self-hosters*):** Run Isonoma on your own machine or home server with zero third-party gatekeepers to research applicable rules, anonymize your documents locally, and prepare your next steps.
-- **Associations, collectives, legal clinics & public-interest instances:** Tenant unions, consumer groups, neighborhood collectives, university legal clinics, or civic institutions can deploy shared instances so non-technical citizens can navigate rules and prepare clean case bundles straight from a browser.
+- **Associations, journalists & public-interest instances:** Consumer groups, press associations, tenant unions, neighborhood collectives, or public institutions can deploy shared instances so everyday citizens and investigative journalists can navigate rules and prepare clean case bundles straight from a browser.
+
+### Origin: Born from Real Self-Advocacy
+
+Isonoma was not born in a lab—it grew out of years of exercising citizen rights firsthand: from a cross-border European Consumer Centre claim over a defective phone and disputing an out-of-time traffic fine, to **five years of administrative filings before Madrid City Council**.
+
+When trying to feed five years of scanned PDFs, photos, and filings into tools like **NotebookLM** to structure the case for a higher authority, two walls appeared immediately:
+1. **The privacy wall:** Scanned documents and images carry names, IDs, addresses, and metadata that cannot be uploaded raw to commercial clouds—while modest home hardware cannot run frontier reasoning models locally. That dilemma gave birth to [`antiquarIO`](https://github.com/JCarrascoF/antiquarIO) to convert and anonymize records locally first.
+2. **The legal-truth wall:** General-purpose AI still hallucinates statutes, misses municipal ordinances, or mixes repealed rules. **Isonoma** completes the loop by grounding every consultation in verifiable, reform-tracked official law and exporting a clean, anonymized dossier ready for any local or external AI.
 
 ---
 
