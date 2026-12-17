@@ -85,6 +85,8 @@ isonoma/
 ├── LICENSE                        # Licencia MIT
 ├── README.md                      # Documentación en inglés
 ├── README.es.md                   # Documentación en español
+├── AGENTS.md                      # Convenciones del repo: ramas, commits, flujo de definición
+├── design-tokens.json             # Tokens de diseño UI canónicos (spec design-system)
 ├── spec/
 │   ├── pack_schema.sql            # DDL SQLite: sources, normative_units, FTS5, edges, reform_checks
 │   └── workflow_schema.json       # JSON Schema (2020-12) para máquinas de estado procedimentales
@@ -105,8 +107,22 @@ isonoma/
 │   ├── build_sample_pack.py       # Compila los 4 packs por ámbito legal (.sqlite); sincroniza datos del visor
 │   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y las suites golden de los 4 packs
 │   ├── check_drift.py             # Compara hashes SHA-256 frente a actualizaciones XML
-│   └── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
+│   ├── test_check_drift_apply.py  # Test de regresión de check_drift --apply (copia temporal del pack)
+│   ├── sample_admin_pack.sqlite   # Pack compilado: procedimiento administrativo
+│   ├── sample_consumo_pack.sqlite # Pack compilado: consumo
+│   ├── sample_arrendamientos_pack.sqlite # Pack compilado: arrendamientos urbanos
+│   └── sample_propiedad-horizontal-y-ordenanzas_pack.sqlite # Pack compilado: propiedad horizontal y ruido
 └── docs/
+    ├── product/
+    │   ├── functional.md          # Definición funcional del producto (transversal)
+    │   ├── technical.md           # Definición técnica del producto (transversal)
+    │   └── spec/
+    │       ├── design-system.md   # Tokens de diseño, primitivas UI y accesibilidad
+    │       ├── guided-intake.md   # Entrada guiada multi-ámbito y enrutamiento a packs
+    │       └── pack-settings.md   # Ajustes del visor de packs (banda de packs, filtros)
+    ├── definition-flow.md         # Flujo canónico de definición (ciclo de vida de specs)
+    ├── ideas.md                   # Ideas sin evaluar
+    ├── PLAN.md                    # Trabajo activo (specs activas y pendientes)
     └── index.html                 # Guía ciudadana autocontenida (EN / ES), visor normativo de packs, vista previa de anonimización local, exportación Clean Case Bundle (.md) y grafo
 ```
 
