@@ -84,6 +84,9 @@ flowchart TB
 isonoma/
 ├── LICENSE                        # MIT License
 ├── README.md                      # Architecture specification & PoC guide
+├── README.es.md                   # Spanish documentation
+├── AGENTS.md                      # Repo conventions: branching, commits, definition flow
+├── design-tokens.json             # Canonical UI design tokens (design-system spec)
 ├── spec/
 │   ├── pack_schema.sql            # SQLite DDL: sources, normative_units, FTS5, edges, reform_checks
 │   └── workflow_schema.json       # JSON Schema (2020-12) for audited procedural state machines
@@ -104,8 +107,22 @@ isonoma/
 │   ├── build_sample_pack.py       # Compiles the 4 legal-domain packs (.sqlite); syncs viewer data
 │   ├── evaluate_workflow.py       # Runs the state machine & golden suites across all 4 packs
 │   ├── check_drift.py             # Compares SQLite SHA-256 hashes against incoming XML updates
-│   └── test_check_drift_apply.py  # Regression test for check_drift --apply (temp pack copy)
+│   ├── test_check_drift_apply.py  # Regression test for check_drift --apply (temp pack copy)
+│   ├── sample_admin_pack.sqlite   # Compiled pack: administrative procedure
+│   ├── sample_consumo_pack.sqlite # Compiled pack: consumer protection
+│   ├── sample_arrendamientos_pack.sqlite # Compiled pack: urban leases
+│   └── sample_propiedad-horizontal-y-ordenanzas_pack.sqlite # Compiled pack: condominium & noise
 └── docs/
+    ├── product/
+    │   ├── functional.md          # Functional product definition (transversal)
+    │   ├── technical.md           # Technical product definition (transversal)
+    │   └── spec/
+    │       ├── design-system.md   # Design tokens, UI primitives & a11y patterns
+    │       ├── guided-intake.md   # Multi-domain guided intake & pack routing
+    │       └── pack-settings.md   # Legal pack viewer settings (pack band, filters)
+    ├── definition-flow.md         # Canonical definition flow (spec lifecycle)
+    ├── ideas.md                   # Unvetted ideas backlog
+    ├── PLAN.md                    # Active work plan (active & pending specs)
     └── index.html                 # Self-contained citizen guide, legal pack viewer, local redaction preview, Clean Case Bundle (.md) export & graph
 ```
 
