@@ -100,7 +100,7 @@ isonoma/
 │   │   ├── arrendamientos_lau_extract.json # Extracto LAU Ley 29/1994 + reforma Ley 12/2023 de honorarios
 │   │   ├── workflow_arrendamientos.json    # Flujo de honorarios de inmobiliaria + 1 golden case
 │   │   ├── ruido_lph_ordenanza_extract.json # Extracto LPH + ordenanza municipal de ruido vecinal
-│   │   └── workflow_ruido_vecinal.json     # Flujo de ruido vecinal + 1 golden case
+│   │   └── workflow_propiedad-horizontal-y-ordenanzas.json # Flujo de ruido vecinal + 1 golden case
 │   ├── pack_utils.py              # Utilidades compartidas XML y SHA-256 (solo stdlib)
 │   ├── build_sample_pack.py       # Compila los 4 packs por ámbito legal (.sqlite); sincroniza datos del visor
 │   ├── evaluate_workflow.py       # Ejecuta la máquina de estados y las suites golden de los 4 packs

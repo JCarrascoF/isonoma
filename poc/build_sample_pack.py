@@ -58,10 +58,10 @@ PACK_SPECS: list[dict[str, Any]] = [
         "id": "propiedad-horizontal-y-ordenanzas",
         "title_es": "Propiedad horizontal y ordenanzas",
         "title_en": "Condominium & municipal ordinances",
-        "db_path": POC_DIR / "sample_convivencia_pack.sqlite",
+        "db_path": POC_DIR / "sample_propiedad-horizontal-y-ordenanzas_pack.sqlite",
         "description": "PoC: Ley de Propiedad Horizontal + Noise ordinance",
         "json_bundles": ["ruido_lph_ordenanza_extract.json"],
-        "workflow": "workflow_ruido_vecinal.json",
+        "workflow": "workflow_propiedad-horizontal-y-ordenanzas.json",
     },
 ]
 

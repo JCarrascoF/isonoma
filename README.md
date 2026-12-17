@@ -99,7 +99,7 @@ isonoma/
 │   │   ├── arrendamientos_lau_extract.json # LAU Ley 29/1994 + Ley 12/2023 agency-fee reform extract
 │   │   ├── workflow_arrendamientos.json    # Urban lease agency-fee workflow + 1 golden case
 │   │   ├── ruido_lph_ordenanza_extract.json # LPH + neighbor-noise municipal ordinance extract
-│   │   └── workflow_ruido_vecinal.json     # Neighbor-noise workflow + 1 golden case
+│   │   └── workflow_propiedad-horizontal-y-ordenanzas.json # Neighbor-noise workflow + 1 golden case
 │   ├── pack_utils.py              # Shared XML & canonical SHA-256 helpers (stdlib only)
 │   ├── build_sample_pack.py       # Compiles the 4 legal-domain packs (.sqlite); syncs viewer data
 │   ├── evaluate_workflow.py       # Runs the state machine & golden suites across all 4 packs
