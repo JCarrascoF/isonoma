@@ -1,0 +1,280 @@
+{
+  "id": "consumo_garantia_y_compraventa",
+  "title": "Consumo: garantía legal de productos y cargos impuestos en compraventa (TRLGDCU / Directiva UE 2019/771)",
+  "jurisdiction": "ES",
+  "version": "0.1.0",
+  "last_audited_at": "2026-12-17",
+  "audited_by": "Isonoma Multi-Domain PoC Audit",
+  "intake_triggers": [
+    {
+      "id": "mobile_warranty_3m",
+      "plain_prompt": "Una empresa me dice que no se hace cargo de un error en el teléfono móvil que compré hace 3 meses. El teléfono no se me ha caído ni nada.",
+      "default_facts": {
+        "issue_type": "warranty",
+        "bought_from_business": true,
+        "within_two_years": true,
+        "seller_proved_misuse": false
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "bought_from_business",
+          "question": "¿Compraste el teléfono a una tienda o empresa profesional (no a un particular)?",
+          "options": [
+            { "label": "Sí, a una empresa o tienda", "value": true },
+            { "label": "No, a un particular", "value": false }
+          ]
+        },
+        {
+          "fact_key": "within_two_years",
+          "question": "¿Han pasado menos de 2 años desde la entrega?",
+          "options": [
+            { "label": "Sí, hace menos de 2 años (por ejemplo, 3 meses)", "value": true },
+            { "label": "No, han pasado más de 2 años", "value": false }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "car_gestoria_fee",
+      "plain_prompt": "Un vendedor de coches me obliga a pagar el cambio de nombre en una gestoría.",
+      "default_facts": {
+        "issue_type": "car_gestoria",
+        "bought_from_business": true,
+        "prior_written_agreement": false
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "bought_from_business",
+          "question": "¿El vendedor del coche es un concesionario o compraventa profesional?",
+          "options": [
+            { "label": "Sí, es un vendedor profesional", "value": true },
+            { "label": "No, es una venta entre particulares", "value": false }
+          ]
+        },
+        {
+          "fact_key": "prior_written_agreement",
+          "question": "¿Ese coste de gestoría figuraba desglosado y aceptado antes de firmar o reservar?",
+          "options": [
+            { "label": "No, me lo imponen ahora sin pacto previo", "value": false },
+            { "label": "Sí, venía detallado y lo acepté por escrito", "value": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "initial_state": "consumo_intake",
+  "states": [
+    {
+      "id": "consumo_intake",
+      "title": "0. Clasificación del conflicto de consumo",
+      "plain_summary": "Comprobamos si el caso trata de garantía por defecto o de un gasto accesorio impuesto, y si el vendedor es profesional.",
+      "legal_basis": [
+        "BOE-A-2007-20555#a119",
+        "BOE-A-2007-20555#a60"
+      ],
+      "required_documents": [],
+      "deadline_rule": "El plazo general de garantía en bienes nuevos de empresa es de 3 años.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Venta entre particulares (fuera de TRLGDCU)",
+          "target_state": "private_sale_civil",
+          "condition": { "bought_from_business": false }
+        },
+        {
+          "label": "Defecto de producto en garantía (empresa)",
+          "target_state": "warranty_presumption_check",
+          "condition": { "issue_type": "warranty", "bought_from_business": true }
+        },
+        {
+          "label": "Imposición de gestoría en compraventa de vehículo",
+          "target_state": "car_gestoria_review",
+          "condition": { "issue_type": "car_gestoria", "bought_from_business": true }
+        }
+      ]
+    },
+    {
+      "id": "private_sale_civil",
+      "title": "Compraventa entre particulares (vía Código Civil)",
+      "plain_summary": "Si compraste a un particular y no a una empresa, no aplica la garantía de consumo (TRLGDCU), sino el saneamiento por vicios ocultos del Código Civil (6 meses) o el acuerdo sobre transferencia en Tráfico.",
+      "legal_basis": [
+        "BOE-A-1998-31063#a32"
+      ],
+      "required_documents": [
+        "Contrato de compraventa entre particulares o mensajes de acuerdo",
+        "Justificante de pago y pruebas del defecto o pacto de transferencia"
+      ],
+      "deadline_rule": "6 meses desde la entrega para reclamar vicios ocultos entre particulares.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "warranty_presumption_check",
+      "title": "1. Comprobación de carga de la prueba en garantía",
+      "plain_summary": "Verificamos si el fallo ha aparecido dentro de los 2 primeros años desde la entrega.",
+      "legal_basis": [
+        "BOE-A-2007-20555#a119",
+        "BOE-A-2007-20555#a121",
+        "EU-32019L0771#a11"
+      ],
+      "required_documents": [
+        "Factura o ticket de compra con fecha de entrega"
+      ],
+      "deadline_rule": "2 años de presunción legal a favor del consumidor; 3 años de garantía total.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Menos de 2 años desde la entrega: la empresa debe probar mal uso",
+          "target_state": "warranty_remedy_free",
+          "condition": { "within_two_years": true }
+        },
+        {
+          "label": "Entre 2 y 3 años: el consumidor acredita que el defecto es de origen",
+          "target_state": "warranty_year_three",
+          "condition": { "within_two_years": false }
+        }
+      ]
+    },
+    {
+      "id": "warranty_remedy_free",
+      "title": "Reparación o sustitución gratuita obligatoria",
+      "plain_summary": "A los 3 meses de la compra, la ley presume que el fallo venía de fábrica. La empresa NO puede rechazar la garantía sin probar un mal uso o golpe tuyo, y puedes exigir reparación o sustitución sin coste (o rebaja/reembolso si falla).",
+      "legal_basis": [
+        "BOE-A-2007-20555#a119",
+        "BOE-A-2007-20555#a120",
+        "BOE-A-2007-20555#a121",
+        "EU-32019L0771#a11"
+      ],
+      "required_documents": [
+        "Factura o justificante de compra",
+        "Reclamación escrita al vendedor (email, hoja de reclamaciones o burofax)",
+        "Fotos/vídeo del estado intacto del teléfono y del error"
+      ],
+      "deadline_rule": "La empresa debe responder y ejecutar la medida en plazo razonable y sin coste; si no contesta o rechaza sin prueba, reclama ante OMIC / Consumo.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "warranty_year_three",
+      "title": "Garantía entre el año 2 y el año 3",
+      "plain_summary": "El producto sigue en garantía legal hasta los 3 años, pero pasado el segundo año el vendedor puede pedir un informe que acredite que el fallo es de origen y no por desgaste o uso.",
+      "legal_basis": [
+        "BOE-A-2007-20555#a119",
+        "BOE-A-2007-20555#a120"
+      ],
+      "required_documents": [
+        "Factura de compra",
+        "Informe técnico o diagnóstico del fallo de origen"
+      ],
+      "deadline_rule": "Dentro de los 3 años desde la entrega.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "car_gestoria_review",
+      "title": "1. Revisión de imposición de gestoría en venta profesional",
+      "plain_summary": "La ley permite hacer el cambio de titularidad en Tráfico directamente pagando la tasa oficial, sin obligar a usar gestoría privada.",
+      "legal_basis": [
+        "BOE-A-1998-31063#a32",
+        "BOE-A-2007-20555#a60"
+      ],
+      "required_documents": [
+        "Oferta, presupuesto o contrato de compraventa"
+      ],
+      "deadline_rule": "El comprador dispone de 30 días para solicitar la transferencia ante Tráfico tras la entrega.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "No había pacto previo transparente",
+          "target_state": "car_gestoria_unfair",
+          "condition": { "prior_written_agreement": false }
+        },
+        {
+          "label": "Estaba informado y aceptado antes de firmar",
+          "target_state": "car_gestoria_agreed",
+          "condition": { "prior_written_agreement": true }
+        }
+      ]
+    },
+    {
+      "id": "car_gestoria_unfair",
+      "title": "Cargo no exigible: puedes tramitarlo tú o reclamar en Consumo",
+      "plain_summary": "Un concesionario o compraventa no puede imponerte por sorpresa una gestoría privada ni cobrar servicios no solicitados. Puedes exigir tramitar el cambio tú mismo en la DGT pagando solo la tasa oficial, o pedir hoja de reclamaciones.",
+      "legal_basis": [
+        "BOE-A-1998-31063#a32",
+        "BOE-A-2007-20555#a60"
+      ],
+      "required_documents": [
+        "Anuncio o presupuesto inicial sin ese sobrecoste",
+        "Hoja de reclamaciones o comunicación escrita al vendedor"
+      ],
+      "deadline_rule": "Exige desglose escrito antes de pagar; si ya pagaste bajo imposición, reclama ante OMIC / Consumo.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "car_gestoria_agreed",
+      "title": "Gasto pactado previamente en contrato",
+      "plain_summary": "Si el coste de gestoría estaba desglosado con claridad en la oferta y lo aceptaste expresamente antes de comprar, el pacto es válido, aunque puedes pedir factura desglosada de tasa DGT + honorarios.",
+      "legal_basis": [
+        "BOE-A-2007-20555#a60",
+        "BOE-A-1998-31063#a32"
+      ],
+      "required_documents": [
+        "Contrato firmado con el desglose del concepto",
+        "Factura final de la gestoría y justificante de tasa DGT"
+      ],
+      "deadline_rule": "Solicita el justificante de presentación en Tráfico.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "gc_mobile_warranty_3m",
+      "description": "Móvil con defecto a los 3 meses comprado a empresa -> Reparación/sustitución gratuita",
+      "input_facts": {
+        "issue_type": "warranty",
+        "bought_from_business": true,
+        "within_two_years": true
+      },
+      "expected_path": [
+        "consumo_intake",
+        "warranty_presumption_check",
+        "warranty_remedy_free"
+      ],
+      "expected_citations": [
+        "BOE-A-2007-20555#a119",
+        "BOE-A-2007-20555#a120",
+        "BOE-A-2007-20555#a121",
+        "EU-32019L0771#a11"
+      ]
+    },
+    {
+      "id": "gc_car_gestoria_imposed",
+      "description": "Vendedor profesional impone gestoría sin pacto previo -> Cargo no exigible",
+      "input_facts": {
+        "issue_type": "car_gestoria",
+        "bought_from_business": true,
+        "prior_written_agreement": false
+      },
+      "expected_path": [
+        "consumo_intake",
+        "car_gestoria_review",
+        "car_gestoria_unfair"
+      ],
+      "expected_citations": [
+        "BOE-A-1998-31063#a32",
+        "BOE-A-2007-20555#a60"
+      ]
+    }
+  ]
+}
