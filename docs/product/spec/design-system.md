@@ -30,9 +30,9 @@ Convenciones: `R#` = requisito, `X#` = no-requisito (out of scope), `T#` = crite
   - `serif`: títulos principales, veredicto ciudadano y texto literal oficial de leyes/doctrina.
   - `sans`: controles, preguntas de entrada guiada, listas de acción y navegación.
   - `mono`: exclusivamente `citation_key`, hashes SHA-256 y diffs de reforma.
-- **R5 (Geometría editorial plana):** radios contenidos (`4px` en controles y tarjetas, `3px` en referencias), separación por filetes finos (`1px solid`) y bordes izquierdos de énfasis (`3px`–`4px`) en lugar de sombras pesadas o tarjetas apiladas con bordes muy redondeados.
+- **R5 (Geometría editorial de cuaderno abierto y formas naturales):** en lugar de cajas cerradas apiladas, la interfaz usa una superficie continua tipo cuaderno/documento separada por filetes finos (`1px solid`), líneas de acento lateral (`2px`–`3px`), radios suaves y orgánicos en campos de escritura (`10px`–`12px`) y cápsulas (`999px`) en atajos discretos. En escritorio (`≥ 960px`), la vista ciudadana aprovecha el ancho completo (`1240px`) y, al mostrar resultados, se despliega en dos columnas tipo cuaderno abierto (izquierda: relato, prueba y desambiguación; derecha: veredicto, secuencia y dossier).
 - **R6 (Revelación progresiva ciudadana — cero muro de texto):**
-  - La vista inicial por defecto (*Guía ciudadana* / *Citizen guide*) muestra únicamente: (1) selección de situación y hechos simples, y (2) **una tarjeta de veredicto** con resumen llano, flujo compacto de 3 pasos, acciones concretas y plazo clave.
+  - La vista inicial por defecto (*Guía ciudadana* / *Citizen guide*) muestra únicamente: (1) entrada libre y ejemplos discretos, y (2) al enviar, la desambiguación y **una hoja de veredicto** con resumen llano, secuencia compacta, acciones concretas y plazo clave.
   - Los códigos de boletín (`BOE-A-*`), hashes SHA-256, textos literales y aristas del grafo quedan encapsulados en la vista secundaria (*Verificar base legal y grafo* / *Verify legal basis & graph*), accesible a 1 clic.
 
 ## §3 Cabecera estable, bilingüismo e interacción

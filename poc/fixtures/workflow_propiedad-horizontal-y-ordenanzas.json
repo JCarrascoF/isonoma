@@ -1,0 +1,143 @@
+{
+  "id": "convivencia_ruido_vecinal",
+  "title": "Convivencia y ruido vecinal: denuncia municipal y acción en comunidad (LPH / Ordenanza Acústica)",
+  "jurisdiction": "ES-MD-MADRID",
+  "version": "0.1.0",
+  "last_audited_at": "2026-12-17",
+  "audited_by": "Isonoma Multi-Domain PoC Audit",
+  "intake_triggers": [
+    {
+      "id": "neighbor_noise_complaint",
+      "plain_prompt": "Un vecino está haciendo ruido y quiero saber si puedo presentar una denuncia.",
+      "default_facts": {
+        "is_active_now": true,
+        "in_community_building": true
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "is_active_now",
+          "question": "¿El ruido está ocurriendo ahora mismo o de forma reiterada en horario nocturno?",
+          "options": [
+            { "label": "Sí, ocurre ahora o de forma reiterada", "value": true },
+            { "label": "Fue un hecho puntual ya terminado", "value": false }
+          ]
+        },
+        {
+          "fact_key": "in_community_building",
+          "question": "¿Vivís en el mismo edificio o comunidad de propietarios?",
+          "options": [
+            { "label": "Sí, en la misma comunidad", "value": true },
+            { "label": "No, viene de otro edificio o local exterior", "value": false }
+          ]
+        }
+      ]
+    }
+  ],
+  "initial_state": "noise_intake",
+  "states": [
+    {
+      "id": "noise_intake",
+      "title": "0. Valoración del episodio de ruido",
+      "plain_summary": "Sí puedes denunciar el ruido vecinal ante el Ayuntamiento / Policía Municipal, y además activar la vía de la comunidad de propietarios si compartís edificio.",
+      "legal_basis": [
+        "ES-MD-MADRID-ORD-RUIDO#a15",
+        "BOE-A-1960-10906#a7_2"
+      ],
+      "required_documents": [],
+      "deadline_rule": "La medición policial en el momento del ruido es la prueba principal para sancionar.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Ruido activo o reiterado -> Llamar a Policía Municipal para acta y medición",
+          "target_state": "police_measurement_and_report",
+          "condition": { "is_active_now": true }
+        },
+        {
+          "label": "Hecho pasado en comunidad -> Registro y requerimiento vía comunidad",
+          "target_state": "community_cessation_notice",
+          "condition": { "in_community_building": true }
+        },
+        {
+          "label": "Hecho pasado exterior -> Denuncia administrativa municipal",
+          "target_state": "municipal_admin_complaint",
+          "condition": { "default": true }
+        }
+      ]
+    },
+    {
+      "id": "police_measurement_and_report",
+      "title": "1. Denuncia inmediata: intervención policial y medición acústica",
+      "plain_summary": "Cuando el ruido esté ocurriendo, llama a la Policía Municipal para que acuda al domicilio, realice una medición con sonómetro y levante acta de denuncia administrativa conforme a la ordenanza.",
+      "legal_basis": [
+        "ES-MD-MADRID-ORD-RUIDO#a15"
+      ],
+      "required_documents": [
+        "Número de intervención o copia del acta policial de medición",
+        "Registro de fechas, horas y duración de los ruidos"
+      ],
+      "deadline_rule": "Solicita la medición mientras dura el ruido; el acta inicia el expediente sancionador municipal.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Además compartís edificio -> Reforzar con requerimiento de comunidad (art. 7.2 LPH)",
+          "target_state": "community_cessation_notice",
+          "condition": { "in_community_building": true }
+        }
+      ]
+    },
+    {
+      "id": "community_cessation_notice",
+      "title": "2. Vía complementaria en comunidad: requerimiento de cese (art. 7.2 LPH)",
+      "plain_summary": "Si el ruido persiste en el mismo edificio, pide por escrito al presidente de la comunidad que requiera formalmente al vecino el cese de la actividad molesta bajo apercibimiento de acción judicial de cesación.",
+      "legal_basis": [
+        "BOE-A-1960-10906#a7_2",
+        "ES-MD-MADRID-ORD-RUIDO#a15"
+      ],
+      "required_documents": [
+        "Escrito al presidente/administrador de la comunidad",
+        "Copia de las actas policiales o partes de incidencia"
+      ],
+      "deadline_rule": "Si el vecino ignora el requerimiento, la junta puede autorizar demanda de cesación.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "municipal_admin_complaint",
+      "title": "Denuncia administrativa ante el Ayuntamiento",
+      "plain_summary": "Si el ruido ya ha cesado y no compartís comunidad (por ejemplo, un local o edificio colindante), presenta denuncia escrita en el registro municipal solicitando inspección acústica.",
+      "legal_basis": [
+        "ES-MD-MADRID-ORD-RUIDO#a15"
+      ],
+      "required_documents": [
+        "Escrito identificando el foco emisor y horarios habituales",
+        "Justificante de registro de entrada"
+      ],
+      "deadline_rule": "El Ayuntamiento debe tramitar la inspección conforme a la ordenanza.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "gc_neighbor_noise_active_community",
+      "description": "Vecino con ruido activo en comunidad -> Acta policial + requerimiento art. 7.2 LPH",
+      "input_facts": {
+        "is_active_now": true,
+        "in_community_building": true
+      },
+      "expected_path": [
+        "noise_intake",
+        "police_measurement_and_report",
+        "community_cessation_notice"
+      ],
+      "expected_citations": [
+        "ES-MD-MADRID-ORD-RUIDO#a15",
+        "BOE-A-1960-10906#a7_2"
+      ]
+    }
+  ]
+}

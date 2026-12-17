@@ -93,14 +93,20 @@ isonoma/
 │   │   ├── boe_ley39_2015_reformed.xml     # Simulated gazette reform for SHA-256 drift testing
 │   │   ├── municipal_ordinance_extract.json # Assisted/audited Madrid municipal ordinance extract
 │   │   ├── open_doctrine_ombudsman.json     # Open doctrine node on indeterminate legal terms
-│   │   └── workflow_admin_claim.json       # Declarative citizen claim workflow + 4 golden cases
+│   │   ├── workflow_admin_claim.json       # Declarative citizen claim workflow + 4 golden cases
+│   │   ├── consumo_trlgdcu_eu_extract.json # TRLGDCU + Directive (EU) 2019/771 warranty & sales extract
+│   │   ├── workflow_consumo.json           # Consumer warranty & imposed-fee workflow + 2 golden cases
+│   │   ├── arrendamientos_lau_extract.json # LAU Ley 29/1994 + Ley 12/2023 agency-fee reform extract
+│   │   ├── workflow_arrendamientos.json    # Urban lease agency-fee workflow + 1 golden case
+│   │   ├── ruido_lph_ordenanza_extract.json # LPH + neighbor-noise municipal ordinance extract
+│   │   └── workflow_propiedad-horizontal-y-ordenanzas.json # Neighbor-noise workflow + 1 golden case
 │   ├── pack_utils.py              # Shared XML & canonical SHA-256 helpers (stdlib only)
-│   ├── build_sample_pack.py       # Compiles fixtures into poc/sample_admin_pack.sqlite; syncs viewer data
-│   ├── evaluate_workflow.py       # Runs deterministic state machine & golden regression tests
+│   ├── build_sample_pack.py       # Compiles the 4 legal-domain packs (.sqlite); syncs viewer data
+│   ├── evaluate_workflow.py       # Runs the state machine & golden suites across all 4 packs
 │   ├── check_drift.py             # Compares SQLite SHA-256 hashes against incoming XML updates
 │   └── test_check_drift_apply.py  # Regression test for check_drift --apply (temp pack copy)
 └── docs/
-    └── index.html                 # Self-contained citizen guide, local redaction preview, Clean Case Bundle (.md) export & graph viewer
+    └── index.html                 # Self-contained citizen guide, legal pack viewer, local redaction preview, Clean Case Bundle (.md) export & graph
 ```
 
 ---
@@ -110,10 +116,10 @@ isonoma/
 Requires **Python 3.9+** with zero external dependencies (`sqlite3`, `xml.etree.ElementTree`, `hashlib`, `json`).
 
 ```bash
-# 1. Compile the Open Legal Graph Pack (.sqlite) and sync viewer data in docs/index.html
+# 1. Compile the 4 Open Legal Graph Packs (.sqlite) and sync viewer data in docs/index.html
 python3 poc/build_sample_pack.py
 
-# 2. Run the declarative workflow evaluator and all 4 golden regression cases
+# 2. Run the declarative workflow evaluator and all 8 golden regression cases
 python3 poc/evaluate_workflow.py
 
 # 3. Inspect a specific citizen case with verbatim statutory citations
@@ -139,10 +145,10 @@ To explore the interactive citizen prototype locally—including **plain-languag
 
 | Quarter | Engineering Focus | Verifiable Deliverables |
 |---|---|---|
-| **Q1** *(Jun–Aug 2027)* | **Local Evidence Anonymizer & Multi-Tier `.sqlite` Pack Compiler** | Decouple `antiquarIO` from macOS/MLX for Linux/CPU/Docker (converting uploaded case documents/PDFs into AI-ready Markdown with full local PII anonymization); publish Open Legal Graph Pack v1.0 spec; deterministic XML connectors (`Akoma Ntoso`, `EUR-Lex`, `BOE`), assisted municipal PDF pipeline, and `SHA-256` reform drift monitor. |
-| **Q2** *(Sep–Nov 2027)* | **Hierarchy, Overlaps, Public Doctrine & Procedural Deadlines** | Declarative engine for multi-tier statutory hierarchy/priorities and regulatory overlaps; public jurisprudence & Ombudsman doctrine linking for indeterminate legal concepts; human-auditable procedural state machines with deadline rules and Golden Test regression suites. |
-| **Q3** *(Dec 2027–Feb 2028)* | **Zero-Jargon Citizen Hub & Triple AI Output** | Turnkey `docker compose` stack for individuals and civic/community instances featuring plain-language citizen intake, local evidence upload & anonymization review, interactive regulatory verification tree, and the **3 AI outputs**: local LLM, API / Open MCP server, and portable *Clean Case Bundle (`.md`)* export. |
-| **Q4** *(Mar–May 2028)* | **Real-World Citizen Validation & Adaptation Guides** | 1–2 audited multi-tier Legal Packs (EU/Spain consumer rights & local administrative procedure); real-world usability validation with everyday citizens alongside 2–3 associations, collectives, or legal clinics; open replication and jurisdiction-adaptation guides. |
+| **Q1** *(Jun–Aug 2027)* | **Legal Foundation: Ingestion, Hierarchy & Validity** | Build connectors to official XML gazettes (`Akoma Ntoso`, `EUR-Lex`, `BOE`), local ordinances, and public jurisprudence into portable `.sqlite` packs preserving titles, articles, hierarchy/overlaps, procedures/deadlines, and automated `SHA-256` reform drift detection. |
+| **Q2** *(Sep–Nov 2027)* | **Case Evidence & Local Privacy on Linux/Docker** | Decouple `antiquarIO` from macOS/MLX for Linux/CPU/Docker and integrate it to upload case records (filings, notices, scanned PDFs, images), convert them into AI-optimal Markdown, and fully anonymize all personal data locally. |
+| **Q3** *(Dec 2027–Feb 2028)* | **Zero-Jargon Citizen Hub & Triple AI Output** | Turnkey `docker compose` stack for individuals and civic/press/public instances featuring plain-language intake, legal/procedural navigation alongside anonymized evidence, and the **3 AI outputs**: local LLM, API / Open MCP server, and portable *Clean Case Bundle (`.md`)* export. |
+| **Q4** *(Mar–May 2028)* | **Real-World Validation & Adaptation Guides** | 1–2 audited multi-tier Legal Packs (EU/Spain consumer rights, housing & local administrative procedure); real-world usability validation with everyday citizens alongside 2–3 consumer, press, or civic associations; open replication and jurisdiction-adaptation guides. |
 
 ### Explicit Non-Goals (Anti-Hype Boundary)
 

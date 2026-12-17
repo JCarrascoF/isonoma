@@ -1,0 +1,115 @@
+{
+  "source": {
+    "id": "ES-CONSUMO-TRLGDCU-2007",
+    "title": "Texto Refundido de la Ley General para la Defensa de los Consumidores y Usuarios (RDL 1/2007) y Directiva (UE) 2019/771 (Extracto PoC)",
+    "jurisdiction_level": "state",
+    "jurisdiction_code": "ES",
+    "official_uri": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con",
+    "source_format": "xml_boe",
+    "published_at": "2007-11-30"
+  },
+  "units": [
+    {
+      "id": "trlgdcu_a119",
+      "citation_key": "BOE-A-2007-20555#a119",
+      "article_number": "119",
+      "title": "Artículo 119. Plazos de manifestación de la falta de conformidad y garantía legal.",
+      "body_text": "En el contrato de compraventa de bienes nuevos adquiridos a un empresario, el vendedor responde de las faltas de conformidad que se manifiesten en un plazo de tres años desde la entrega del bien. En bienes de segunda mano puede pactarse un plazo menor, nunca inferior a un año.",
+      "effective_from": "2022-01-01",
+      "official_url": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a119",
+      "open_textured_terms": [
+        "falta de conformidad"
+      ],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2007-20555#a120",
+          "relation_type": "cites",
+          "evidence_excerpt": "La carga de la prueba en los primeros dos años recae sobre el empresario conforme al artículo 121.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "trlgdcu_a120",
+      "citation_key": "BOE-A-2007-20555#a120",
+      "article_number": "120",
+      "title": "Artículo 120. Medidas correctoras: reparación, sustitución, rebaja o resolución.",
+      "body_text": "Si el bien no es conforme, el consumidor puede elegir entre su reparación o su sustitución gratuita, salvo que una opción resulte imposible o desproporcionada. Las medidas deben ejecutarse en plazo razonable y sin mayores inconvenientes; si fallan o persiste el defecto, procede la rebaja del precio o la resolución del contrato.",
+      "effective_from": "2022-01-01",
+      "official_url": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a120",
+      "open_textured_terms": [
+        "plazo razonable",
+        "opción desproporcionada"
+      ],
+      "edges": []
+    },
+    {
+      "id": "trlgdcu_a121",
+      "citation_key": "BOE-A-2007-20555#a121",
+      "article_number": "121",
+      "title": "Artículo 121. Carga de la prueba durante los dos primeros años.",
+      "body_text": "Salvo prueba en contrario, se presume que las faltas de conformidad que se manifiesten en los dos años siguientes a la entrega del bien ya existían cuando el bien se entregó, excepto cuando esta presunción sea incompatible con la naturaleza del bien o la índole de la falta de conformidad.",
+      "effective_from": "2022-01-01",
+      "official_url": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a121",
+      "open_textured_terms": [],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2007-20555#a119",
+          "relation_type": "implements",
+          "evidence_excerpt": "Presunción legal de origen del defecto durante los dos primeros años del plazo de garantía.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "trlgdcu_a60",
+      "citation_key": "BOE-A-2007-20555#a60",
+      "article_number": "60",
+      "title": "Artículo 60 y 89. Transparencia de precios y prohibición de cargos no solicitados.",
+      "body_text": "Antes de contratar, el empresario debe informar de forma clara y comprensible del precio total final, incluidos impuestos y gastos adicionales. Son abusivas las cláusulas que impongan al consumidor servicios accesorios no solicitados o gastos de gestión privada sin aceptación expresa previa.",
+      "effective_from": "2014-03-29",
+      "official_url": "https://www.boe.es/eli/es/rdlg/2007/11/16/1/con#a60",
+      "open_textured_terms": [
+        "precio total final",
+        "gastos adicionales"
+      ],
+      "edges": []
+    },
+    {
+      "id": "eu_dir_2019_771",
+      "citation_key": "EU-32019L0771#a11",
+      "article_number": "11",
+      "title": "Directiva (UE) 2019/771, art. 11. Presunción de falta de conformidad en la Unión.",
+      "body_text": "Cualquier falta de conformidad que se manifieste en el plazo de un año (ampliado a dos años en España) desde la entrega del bien se presume existente en el momento de la entrega, salvo prueba en contrario aportada por el vendedor.",
+      "effective_from": "2022-01-01",
+      "official_url": "https://eur-lex.europa.eu/eli/dir/2019/771/oj",
+      "open_textured_terms": [],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2007-20555#a121",
+          "relation_type": "interprets",
+          "evidence_excerpt": "La transposición española amplía la presunción mínima europea de uno a dos años.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "dgt_transferencia_vehiculo",
+      "citation_key": "BOE-A-1998-31063#a32",
+      "article_number": "32",
+      "title": "Reglamento General de Vehículos (RD 2822/1998), art. 32. Cambio de titularidad en Tráfico.",
+      "body_text": "El cambio de titularidad de un vehículo se tramita ante la Jefatura de Tráfico mediante solicitud y abono de la tasa oficial de Tráfico, pudiendo realizarlo directamente el comprador o mediante representante autorizado; la ley no obliga a contratar una gestoría privada.",
+      "effective_from": "1999-07-27",
+      "official_url": "https://www.boe.es/eli/es/rd/1998/12/23/2822/con#a32",
+      "open_textured_terms": [],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-2007-20555#a60",
+          "relation_type": "cites",
+          "evidence_excerpt": "Si un vendedor profesional impone gestoría privada como sobrecoste no informado previamente, aplica el control de transparencia de consumo.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    }
+  ]
+}

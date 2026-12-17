@@ -1,0 +1,46 @@
+{
+  "source": {
+    "id": "ES-LAU-1994-2023",
+    "title": "Ley 29/1994 de Arrendamientos Urbanos (LAU) tras reforma por Ley 12/2023 (Extracto PoC)",
+    "jurisdiction_level": "state",
+    "jurisdiction_code": "ES",
+    "official_uri": "https://www.boe.es/eli/es/l/1994/11/24/29/con",
+    "source_format": "xml_boe",
+    "published_at": "1994-11-25"
+  },
+  "units": [
+    {
+      "id": "lau_a2",
+      "citation_key": "BOE-A-1994-26003#a2",
+      "article_number": "2",
+      "title": "Artículo 2 y 3 LAU. Arrendamiento de vivienda habitual frente a uso distinto de vivienda.",
+      "body_text": "Se considera arrendamiento de vivienda el que recae sobre una edificación habitable cuyo destino primordial es satisfacer la necesidad permanente de vivienda del arrendatario. Los contratos de temporada o uso distinto se rigen prioritariamente por la voluntad de las partes.",
+      "effective_from": "1995-01-01",
+      "official_url": "https://www.boe.es/eli/es/l/1994/11/24/29/con#a2",
+      "open_textured_terms": [
+        "necesidad permanente de vivienda"
+      ],
+      "edges": [
+        {
+          "to_citation_key": "BOE-A-1994-26003#a20",
+          "relation_type": "cites",
+          "evidence_excerpt": "La regla imperativa sobre gastos de gestión inmobiliaria del art. 20.1 se aplica a los arrendamientos de vivienda habitual.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "lau_a20",
+      "citation_key": "BOE-A-1994-26003#a20",
+      "article_number": "20.1",
+      "title": "Artículo 20.1 LAU (redacción Ley 12/2023). Gastos de gestión inmobiliaria y formalización.",
+      "body_text": "En los arrendamientos de vivienda habitual, los gastos de gestión inmobiliaria y los de formalización del contrato serán a cargo del arrendador, con independencia de si el arrendador es persona física o jurídica.",
+      "effective_from": "2023-05-26",
+      "official_url": "https://www.boe.es/eli/es/l/1994/11/24/29/con#a20",
+      "open_textured_terms": [
+        "gastos de gestión inmobiliaria"
+      ],
+      "edges": []
+    }
+  ]
+}

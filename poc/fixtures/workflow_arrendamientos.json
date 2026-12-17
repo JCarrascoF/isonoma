@@ -1,0 +1,157 @@
+{
+  "id": "arrendamientos_honorarios_inmobiliaria",
+  "title": "Arrendamientos urbanos: gastos de gestión inmobiliaria en alquiler de vivienda (LAU / Ley 12/2023)",
+  "jurisdiction": "ES",
+  "version": "0.1.0",
+  "last_audited_at": "2026-12-17",
+  "audited_by": "Isonoma Multi-Domain PoC Audit",
+  "intake_triggers": [
+    {
+      "id": "agency_fee_housing",
+      "plain_prompt": "El arrendador o la inmobiliaria me quiere cobrar la cuota de inmobiliaria por alquilar un piso.",
+      "default_facts": {
+        "is_habitual_housing": true,
+        "already_paid": false
+      },
+      "clarifying_questions": [
+        {
+          "fact_key": "is_habitual_housing",
+          "question": "¿El alquiler es para tu vivienda habitual (y no un alquiler de temporada, oficina o local)?",
+          "options": [
+            { "label": "Sí, es mi vivienda habitual", "value": true },
+            { "label": "No, es alquiler de temporada o uso distinto", "value": false }
+          ]
+        },
+        {
+          "fact_key": "already_paid",
+          "question": "¿Ya has pagado esa cuota o todavía te la están exigiendo?",
+          "options": [
+            { "label": "Todavía me la están pidiendo antes de firmar", "value": false },
+            { "label": "Ya la pagué para poder entrar al piso", "value": true }
+          ]
+        }
+      ]
+    }
+  ],
+  "initial_state": "lau_intake",
+  "states": [
+    {
+      "id": "lau_intake",
+      "title": "0. Comprobación del tipo de arrendamiento",
+      "plain_summary": "La prohibición de cobrar honorarios de agencia al inquilino depende de si el contrato es de vivienda habitual.",
+      "legal_basis": [
+        "BOE-A-1994-26003#a2",
+        "BOE-A-1994-26003#a20"
+      ],
+      "required_documents": [],
+      "deadline_rule": "Regla vigente desde el 26 de mayo de 2023 (Ley 12/2023).",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Es alquiler de vivienda habitual",
+          "target_state": "agency_fee_prohibited",
+          "condition": { "is_habitual_housing": true }
+        },
+        {
+          "label": "Es alquiler de temporada o uso distinto de vivienda",
+          "target_state": "seasonal_or_commercial_lease",
+          "condition": { "default": true }
+        }
+      ]
+    },
+    {
+      "id": "agency_fee_prohibited",
+      "title": "1. Cobro ilegal en vivienda habitual: corresponde al arrendador",
+      "plain_summary": "Desde la reforma de la LAU por la Ley 12/2023, en los alquileres de vivienda habitual los gastos de gestión inmobiliaria y formalización los paga siempre el arrendador (casero), nunca el inquilino.",
+      "legal_basis": [
+        "BOE-A-1994-26003#a20"
+      ],
+      "required_documents": [
+        "Borrador de contrato, anuncio o mensajes donde reclaman la cuota"
+      ],
+      "deadline_rule": "Si aún no firmaste, puedes negarte por escrito citando el art. 20.1 LAU; si ya pagaste, dispones de 5 años para reclamar la devolución.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": [
+        {
+          "label": "Ya pagó la cuota -> Reclamación de devolución",
+          "target_state": "agency_fee_refund_claim",
+          "condition": { "already_paid": true }
+        },
+        {
+          "label": "Aún no ha pagado -> Negativa formal y denuncia en Consumo",
+          "target_state": "agency_fee_refuse_payment",
+          "condition": { "default": true }
+        }
+      ]
+    },
+    {
+      "id": "agency_fee_refuse_payment",
+      "title": "Negativa por escrito y denuncia ante Consumo",
+      "plain_summary": "Responde por escrito (email o mensaje) indicando que según el art. 20.1 de la LAU esos gastos corresponden al arrendador. Si insisten, guarda las pruebas para presentar denuncia ante Consumo / Vivienda.",
+      "legal_basis": [
+        "BOE-A-1994-26003#a20"
+      ],
+      "required_documents": [
+        "Capturas del anuncio y mensajes exigiendo la comisión",
+        "Escrito recordando la aplicación del art. 20.1 LAU"
+      ],
+      "deadline_rule": "Actúa antes de entregar cantidades sin concepto legal.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "agency_fee_refund_claim",
+      "title": "Reclamación de devolución de lo pagado indebidamente",
+      "plain_summary": "Aunque hayas pagado bajo presión para conseguir el piso, puedes reclamar por escrito (burofax o correo fehaciente) la devolución íntegra a la inmobiliaria o arrendador, y acudir a Consumo o juicio verbal si no devuelven.",
+      "legal_basis": [
+        "BOE-A-1994-26003#a20"
+      ],
+      "required_documents": [
+        "Contrato de arrendamiento de vivienda habitual",
+        "Factura o transferencia bancaria del pago de la inmobiliaria",
+        "Requerimiento fehaciente de devolución"
+      ],
+      "deadline_rule": "Plazo general de prescripción personal: 5 años desde el pago.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    },
+    {
+      "id": "seasonal_or_commercial_lease",
+      "title": "Alquiler de temporada o uso distinto: rige el pacto",
+      "plain_summary": "En alquileres de temporada reales o de locales/oficinas no aplica la prohibición imperativa del art. 20.1 LAU, aunque debe haber transparencia previa y el contrato de temporada no puede usarse en fraude de ley para encubrir una vivienda habitual.",
+      "legal_basis": [
+        "BOE-A-1994-26003#a2"
+      ],
+      "required_documents": [
+        "Contrato y acreditación del motivo temporal (estudios, traslado, etc.)"
+      ],
+      "deadline_rule": "Revisa si existe simulación de temporada sobre una vivienda permanente.",
+      "silence_rule": "not_applicable",
+      "open_textured_nodes": [],
+      "transitions": []
+    }
+  ],
+  "golden_cases": [
+    {
+      "id": "gc_lau_agency_fee_prohibited",
+      "description": "Vivienda habitual donde exigen cuota de inmobiliaria antes de firmar -> Negativa por art. 20.1 LAU",
+      "input_facts": {
+        "is_habitual_housing": true,
+        "already_paid": false
+      },
+      "expected_path": [
+        "lau_intake",
+        "agency_fee_prohibited",
+        "agency_fee_refuse_payment"
+      ],
+      "expected_citations": [
+        "BOE-A-1994-26003#a2",
+        "BOE-A-1994-26003#a20"
+      ]
+    }
+  ]
+}

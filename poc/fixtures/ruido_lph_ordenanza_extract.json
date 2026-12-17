@@ -1,0 +1,47 @@
+{
+  "source": {
+    "id": "ES-CONVIVENCIA-RUIDO-POC",
+    "title": "Ley de Propiedad Horizontal (Ley 49/1960) y Ordenanza Municipal de Protección Acústica (Extracto PoC)",
+    "jurisdiction_level": "municipal",
+    "jurisdiction_code": "ES-MD-MADRID",
+    "official_uri": "https://www.boe.es/eli/es/l/1960/07/21/49/con",
+    "source_format": "pdf_assisted",
+    "published_at": "1960-07-23"
+  },
+  "units": [
+    {
+      "id": "lph_a7_2",
+      "citation_key": "BOE-A-1960-10906#a7_2",
+      "article_number": "7.2",
+      "title": "Artículo 7.2 Ley de Propiedad Horizontal. Actividades molestas o ruidosas en comunidad.",
+      "body_text": "Al propietario y al ocupante del piso o local no les está permitido desarrollar en él actividades prohibidas en los estatutos, dañosas para la finca o que contravengan las disposiciones sobre actividades molestas o ruidosas. El presidente de la comunidad puede requerir el cese inmediato bajo apercibimiento de acción judicial de cesación.",
+      "effective_from": "1999-04-08",
+      "official_url": "https://www.boe.es/eli/es/l/1960/07/21/49/con#a7",
+      "open_textured_terms": [
+        "actividades molestas"
+      ],
+      "edges": [
+        {
+          "to_citation_key": "ES-MD-MADRID-ORD-RUIDO#a15",
+          "relation_type": "cites",
+          "evidence_excerpt": "La calificación de actividad molesta por ruido se apoya en los límites de decibelios y horarios de la ordenanza municipal.",
+          "confidence": "assisted_audited"
+        }
+      ]
+    },
+    {
+      "id": "ord_ruido_a15",
+      "citation_key": "ES-MD-MADRID-ORD-RUIDO#a15",
+      "article_number": "15",
+      "title": "Ordenanza de Protección contra la Contaminación Acústica, art. 15 y denuncia municipal.",
+      "body_text": "Superar los límites acústicos en horario nocturno o causar ruidos vecinales reiterados constituye infracción administrativa sancionable. Cualquier ciudadano puede solicitar la intervención de la Policía Municipal para medición acústica y levantar acta de denuncia administrativa ante el Ayuntamiento.",
+      "effective_from": "2011-03-07",
+      "official_url": "https://sede.madrid.es/ordenanzas/opcat-2011#art15",
+      "open_textured_terms": [
+        "ruidos vecinales reiterados",
+        "horario nocturno"
+      ],
+      "edges": []
+    }
+  ]
+}
